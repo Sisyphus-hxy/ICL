@@ -1,0 +1,241 @@
+{
+  "dataset_root": "/data2/huangxiangyun/project/icl/datasets/dexterous/handson",
+  "codebase_version": "v2.1",
+  "robot_type": "rokae_wuji1",
+  "total_episodes": 18000,
+  "total_frames": 6053555,
+  "total_duration_hours": 56.051435185185184,
+  "fps": 30,
+  "official_splits": {
+    "train_episodes": 15178,
+    "validation_episodes": 2822,
+    "train_sessions": 895,
+    "validation_sessions": 155,
+    "session_overlap": 0,
+    "demonstrator_overlap": 22
+  },
+  "file_integrity": {
+    "parquet_expected": 18000,
+    "parquet_missing": 0,
+    "videos_expected": 54000,
+    "videos_missing": 0,
+    "video_size_mismatches": 0,
+    "parquet_total_gb": 3.33,
+    "video_total_gb": 106.645
+  },
+  "episode_length_stats": {
+    "min": 25,
+    "p5": 73,
+    "p25": 155,
+    "median": 262,
+    "mean": 336.31,
+    "p75": 444,
+    "p95": 845,
+    "max": 1952
+  },
+  "active_sides_distribution": {
+    "right+left": 12079,
+    "right": 5921
+  },
+  "unique_source_tasks": 54,
+  "unique_demonstrators": 32,
+  "top_demonstrators": [
+    [
+      "luwentao",
+      3934
+    ],
+    [
+      "chengruixiang",
+      3330
+    ],
+    [
+      "lxs",
+      2795
+    ],
+    [
+      "wangyajun",
+      1305
+    ],
+    [
+      "guwanze",
+      967
+    ],
+    [
+      "zjy",
+      934
+    ],
+    [
+      "liumengyi",
+      860
+    ],
+    [
+      "zhengyuehao",
+      700
+    ],
+    [
+      "kangchuanbiao",
+      631
+    ],
+    [
+      "dk",
+      560
+    ],
+    [
+      "LXS",
+      373
+    ],
+    [
+      "collector",
+      323
+    ],
+    [
+      "wl",
+      317
+    ],
+    [
+      "waqngyajun",
+      213
+    ],
+    [
+      "duxuezhi",
+      189
+    ],
+    [
+      "wangayjun",
+      116
+    ],
+    [
+      "WANGYAJUN",
+      96
+    ],
+    [
+      "wyj",
+      58
+    ],
+    [
+      "dx",
+      55
+    ],
+    [
+      "HERONGYAN",
+      39
+    ]
+  ],
+  "render_metadata_18k_audit": {
+    "audited_entries": 18000,
+    "unique_tables": 4,
+    "tables": {
+      "Wood051": 4542,
+      "Wood095": 4515,
+      "Plastic010": 4472,
+      "Wood049": 4471
+    },
+    "unique_palettes": 3,
+    "palettes": {
+      "blue": 5893,
+      "slate": 6046,
+      "neutral": 6061
+    },
+    "context_variants": {
+      "2": 5948,
+      "0": 6000,
+      "1": 6052
+    },
+    "camera_randomization_enabled_episodes": 18000,
+    "frame_count_mismatch_episodes": 0,
+    "fps_mismatch_episodes": 0,
+    "black_frame_episodes": 346,
+    "flat_white_frame_episodes": 0,
+    "max_restore_error": 3.5762786865234375e-07,
+    "max_render_state_drift": 0.0
+  },
+  "direct_3view_decode_sync_audit": {
+    "sampled_episodes": 538,
+    "sampled_tasks": 54,
+    "passed_episodes": 538,
+    "failed_episodes": 0,
+    "failures": [],
+    "total_decoded_camera_frames": 596559,
+    "total_dropped_frames": 0,
+    "max_front_vs_wrist_left_pts_diff_s": 0.0,
+    "max_front_vs_wrist_right_pts_diff_s": 0.0,
+    "max_wrist_left_vs_wrist_right_pts_diff_s": 0.0,
+    "max_front_vs_parquet_ts_diff_s": 1.7801920577653618e-06,
+    "max_parquet_ts_vs_30hz_grid_s": 1.7801920577653618e-06,
+    "bimanual_sample_kinematics": {
+      "count": 387,
+      "mean_r_palm_speed_mps": 0.1157,
+      "mean_l_palm_speed_mps": 0.0798,
+      "mean_r_hand_vel_rps": 1.7126,
+      "mean_l_hand_vel_rps": 1.2265
+    },
+    "unimanual_right_sample_kinematics": {
+      "count": 151,
+      "mean_r_palm_speed_mps": 0.1792,
+      "mean_l_palm_speed_mps": 0.0001,
+      "mean_r_hand_vel_rps": 2.6339,
+      "mean_l_hand_vel_rps": 0.0037,
+      "max_inactive_left_act_minus_state": 0.0
+    }
+  },
+  "camera_and_annotation_audit": {
+    "has_depth": false,
+    "cameras": {
+      "front": {
+        "role": "static_head_main_view",
+        "device": "Orbbec Gemini 336",
+        "resolution": [
+          854,
+          480
+        ],
+        "projection": "pinhole",
+        "extrinsics": "fixed world pose + per-episode mount jitter (\u00b12mm, \u00b10.3deg)",
+        "calibration_status": "single-pose RGB-D/CAD registration; full_robot_extrinsic_calibration=false"
+      },
+      "wrist_left": {
+        "role": "moving_palm_mounted_left_hand_view",
+        "device": "Realtek 0bda:5883 (180deg fisheye rectified to 114.6deg HFOV pinhole)",
+        "resolution": [
+          848,
+          480
+        ],
+        "projection": "pinhole (pre-rectified)",
+        "extrinsics": "fixed camera_to_palm transform (time-varying in world frame!) + per-episode jitter",
+        "calibration_status": "estimated; manual landmarks and nominal intrinsics"
+      },
+      "wrist_right": {
+        "role": "moving_palm_mounted_right_hand_view",
+        "device": "Realtek 0bda:5883 (180deg fisheye rectified to 115.6deg HFOV pinhole)",
+        "resolution": [
+          848,
+          480
+        ],
+        "projection": "pinhole (pre-rectified)",
+        "extrinsics": "fixed camera_to_palm transform (time-varying in world frame!) + per-episode jitter",
+        "calibration_status": "estimated; manual landmarks and nominal intrinsics"
+      }
+    },
+    "geometric_supervision_decision": "DO NOT copy LIBERO's fixed-camera LinearCVCCA: wrist_left and wrist_right are palm-mounted moving cameras whose world extrinsics vary frame-by-frame with robot palm pose (unavailable during pure-RGB pretraining) and whose calibration is estimated rather than full-robot calibrated. Use calibration-free synchronized multi-view consistency + cross-demo reuse instead.",
+    "state_action_schema": {
+      "schema_id": "handson.policy.world_palm_command_eef52.v1",
+      "state_dim": 52,
+      "action_dim": 52,
+      "side_order": [
+        "right",
+        "left"
+      ],
+      "pose_frame": "simulation_world",
+      "per_side_layout": [
+        "palm_xyz_m3",
+        "palm_rotvec_rad3",
+        "hand_control_rad20"
+      ],
+      "state_semantics": "current_measured",
+      "action_semantics": "absolute_controller_command",
+      "inactive_side_target": "measured_state_hold",
+      "fps": 30,
+      "use_delta_state_actions": false
+    }
+  },
+  "elapsed_s": 117.31
+}
