@@ -1,0 +1,1547 @@
+{
+  "audit": {
+    "experiment": "e30_zs_strict_zero_shot_chain_to_combination",
+    "protocol_invariants": {
+      "encoder_frozen": true,
+      "policy_frozen": true,
+      "no_combination_finetuning_or_lora": true,
+      "no_stat_or_normalizer_refitting": true,
+      "no_bn_or_ema_updates": true,
+      "no_encoder_policy_cross_swapping": true,
+      "inference_context": "Official Combination test task Demos only (no task ID / layout ID / GT action)",
+      "preprocessing": "Original Chain BPPVisualEncoder (CLIP ViT-B/16, OpenGL vertical flip, 224->CenterCrop212->224)"
+    },
+    "matched_systems": {
+      "A_base/seed_42": {
+        "policy_ckpt": "/data2/huangxiangyun/project/icl/exp/e29/outputs/downstream/policies/s5/A_base/seed_42/best.pt",
+        "encoder_ckpt": "/data2/huangxiangyun/project/icl/exp/e29/outputs/encoders/A_base/seed_42/last_ema.pt",
+        "arch_key": "X_Res_Vis",
+        "global_step": 21448,
+        "chain_s5_train_episodes": 700,
+        "use_reuse": false,
+        "use_compat": false,
+        "chain_latent_std_s_c": 0.395357,
+        "chain_action_normalizer_scale": [
+          1.06667,
+          1.06667,
+          1.06667,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "chain_action_normalizer_offset": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "policy_params": 156095370,
+        "encoder_params": 42547200,
+        "policy_sha256": "8cd7d5be8d3f925a97a78168786bc9fbb3a2a96395ff78c7feaca12d27fd6c1b",
+        "encoder_sha256": "6862a7a8c5f55176ab57b7ab8764118e92d224b9d04c137e96b8938b4b46978c",
+        "strict_matched_pair_verified": true,
+        "zero_combination_training_verified": true
+      },
+      "A_base/seed_101": {
+        "policy_ckpt": "/data2/huangxiangyun/project/icl/exp/e29/outputs/downstream/policies/s5/A_base/seed_101/best.pt",
+        "encoder_ckpt": "/data2/huangxiangyun/project/icl/exp/e29/outputs/encoders/A_base/seed_101/last_ema.pt",
+        "arch_key": "X_Res_Vis",
+        "global_step": 32178,
+        "chain_s5_train_episodes": 700,
+        "use_reuse": false,
+        "use_compat": false,
+        "chain_latent_std_s_c": 0.396796,
+        "chain_action_normalizer_scale": [
+          1.06667,
+          1.06667,
+          1.06667,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "chain_action_normalizer_offset": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "policy_params": 156095370,
+        "encoder_params": 42547200,
+        "policy_sha256": "02f66ecfc568b64da8a21ba9eb3aaae5cb04dcb542226488f9a6d5771598fa33",
+        "encoder_sha256": "d2427cbdb6f26c286bf01b1106e7ec8b303b2720e3b8a8e370901344bb48b960",
+        "strict_matched_pair_verified": true,
+        "zero_combination_training_verified": true
+      },
+      "A_base/seed_202": {
+        "policy_ckpt": "/data2/huangxiangyun/project/icl/exp/e29/outputs/downstream/policies/s5/A_base/seed_202/best.pt",
+        "encoder_ckpt": "/data2/huangxiangyun/project/icl/exp/e29/outputs/encoders/A_base/seed_202/last_ema.pt",
+        "arch_key": "X_Res_Vis",
+        "global_step": 32172,
+        "chain_s5_train_episodes": 700,
+        "use_reuse": false,
+        "use_compat": false,
+        "chain_latent_std_s_c": 0.396335,
+        "chain_action_normalizer_scale": [
+          1.06667,
+          1.06667,
+          1.06667,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "chain_action_normalizer_offset": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "policy_params": 156095370,
+        "encoder_params": 42547200,
+        "policy_sha256": "c7bf978acac3dd99b58ca60bc50dc14358686b806da61922e556de34455e805a",
+        "encoder_sha256": "07bc14cc3083dc9ced19ae231d1a141bc1dc8bc1fd97a8bbde6c0693bafb5981",
+        "strict_matched_pair_verified": true,
+        "zero_combination_training_verified": true
+      },
+      "B_reuse/seed_42": {
+        "policy_ckpt": "/data2/huangxiangyun/project/icl/exp/e29/outputs/downstream/policies/s5/B_reuse/seed_42/best.pt",
+        "encoder_ckpt": "/data2/huangxiangyun/project/icl/exp/e29/outputs/encoders/B_reuse/seed_42/last_ema.pt",
+        "arch_key": "X_Res_Vis",
+        "global_step": 29491,
+        "chain_s5_train_episodes": 700,
+        "use_reuse": true,
+        "use_compat": false,
+        "chain_latent_std_s_c": 0.388715,
+        "chain_action_normalizer_scale": [
+          1.06667,
+          1.06667,
+          1.06667,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "chain_action_normalizer_offset": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "policy_params": 156095370,
+        "encoder_params": 42547200,
+        "policy_sha256": "5bc3dafb4881d576012422228dbcaf842fdd3fba074ffe59f9a5200af3c4f0cf",
+        "encoder_sha256": "ccf25df1936991d220dc6f8ae269e3c167f94a205b4114aba1198630b8a6dde3",
+        "strict_matched_pair_verified": true,
+        "zero_combination_training_verified": true
+      },
+      "B_reuse/seed_101": {
+        "policy_ckpt": "/data2/huangxiangyun/project/icl/exp/e29/outputs/downstream/policies/s5/B_reuse/seed_101/best.pt",
+        "encoder_ckpt": "/data2/huangxiangyun/project/icl/exp/e29/outputs/encoders/B_reuse/seed_101/last_ema.pt",
+        "arch_key": "X_Res_Vis",
+        "global_step": 21448,
+        "chain_s5_train_episodes": 700,
+        "use_reuse": true,
+        "use_compat": false,
+        "chain_latent_std_s_c": 0.389618,
+        "chain_action_normalizer_scale": [
+          1.06667,
+          1.06667,
+          1.06667,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "chain_action_normalizer_offset": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "policy_params": 156095370,
+        "encoder_params": 42547200,
+        "policy_sha256": "857c3ab4e83e57010260532b608d77de8d4d2cbcd0403152f8afa8903a4fdd55",
+        "encoder_sha256": "56e49387d603eb6424cf2a101739765c439a4920be285b4f5ad1e93ee53a242f",
+        "strict_matched_pair_verified": true,
+        "zero_combination_training_verified": true
+      },
+      "B_reuse/seed_202": {
+        "policy_ckpt": "/data2/huangxiangyun/project/icl/exp/e29/outputs/downstream/policies/s5/B_reuse/seed_202/best.pt",
+        "encoder_ckpt": "/data2/huangxiangyun/project/icl/exp/e29/outputs/encoders/B_reuse/seed_202/last_ema.pt",
+        "arch_key": "X_Res_Vis",
+        "global_step": 24129,
+        "chain_s5_train_episodes": 700,
+        "use_reuse": true,
+        "use_compat": false,
+        "chain_latent_std_s_c": 0.39047,
+        "chain_action_normalizer_scale": [
+          1.06667,
+          1.06667,
+          1.06667,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "chain_action_normalizer_offset": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "policy_params": 156095370,
+        "encoder_params": 42547200,
+        "policy_sha256": "93876e844585c864bd319686203620ba25b992090e1118de1df6da03a8191f3a",
+        "encoder_sha256": "695ae0864d4e822c94e560a2808d778e8bcee0c980bbafd9434635226c40397d",
+        "strict_matched_pair_verified": true,
+        "zero_combination_training_verified": true
+      }
+    },
+    "reused_100pct_chain_references": {
+      "bpp_scratch_s42": {
+        "summary_path": "/data2/huangxiangyun/project/icl/exp/e30/outputs/combination/zero_shot_chain_ref/bpp_scratch_s42/default/test_summary.json",
+        "trials": 500,
+        "successes": 20,
+        "success_rate_pct": 4.0,
+        "failure_types": {
+          "grasped_wrong_place_or_drop": 109,
+          "success": 20,
+          "never_grasped_approach_fail": 238,
+          "wrong_bowl_grasped": 133
+        }
+      },
+      "xresvis_g2_s42": {
+        "summary_path": "/data2/huangxiangyun/project/icl/exp/e30/outputs/combination/zero_shot_chain_ref/xresvis_g2_s42/default/test_summary.json",
+        "trials": 500,
+        "successes": 20,
+        "success_rate_pct": 4.0,
+        "failure_types": {
+          "grasped_wrong_place_or_drop": 95,
+          "success": 20,
+          "wrong_bowl_grasped": 86,
+          "never_grasped_approach_fail": 299
+        }
+      }
+    }
+  },
+  "zero_shot_results": {
+    "default": {
+      "shared_seeds": [
+        42,
+        101
+      ],
+      "a_micro_mean_std": [
+        0.7,
+        0.1
+      ],
+      "b_micro_mean_std": [
+        0.9,
+        0.5
+      ],
+      "a_macro_mean_std": [
+        0.7,
+        0.1
+      ],
+      "b_macro_mean_std": [
+        0.9,
+        0.5
+      ],
+      "per_seed": {
+        "42": {
+          "n_paired": 500,
+          "a_sr_pct": 0.6,
+          "b_sr_pct": 1.4,
+          "delta_pp": 0.8,
+          "ci95_pp": [
+            -0.4,
+            2.0
+          ],
+          "wins": 7,
+          "losses": 3,
+          "ties": 490,
+          "mcnemar_p": 0.34375,
+          "a_macro_sr_pct": 0.6,
+          "b_macro_sr_pct": 1.4,
+          "delta_macro_pp": 0.8
+        },
+        "101": {
+          "n_paired": 500,
+          "a_sr_pct": 0.8,
+          "b_sr_pct": 0.4,
+          "delta_pp": -0.4,
+          "ci95_pp": [
+            -1.4,
+            0.6
+          ],
+          "wins": 2,
+          "losses": 4,
+          "ties": 494,
+          "mcnemar_p": 0.6875,
+          "a_macro_sr_pct": 0.8,
+          "b_macro_sr_pct": 0.4,
+          "delta_macro_pp": -0.4
+        }
+      },
+      "pooled_paired": {
+        "n_paired": 1000,
+        "a_sr_pct": 0.7,
+        "b_sr_pct": 0.9,
+        "delta_pp": 0.2,
+        "ci95_pp": [
+          -0.6,
+          1.0
+        ],
+        "wins": 9,
+        "losses": 7,
+        "ties": 984,
+        "mcnemar_p": 0.803619384765625
+      },
+      "per_task": {
+        "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_cookie_box": {
+          "n_paired": 100,
+          "a_sr_pct": 7.0,
+          "b_sr_pct": 2.0,
+          "delta_pp": -5.0,
+          "ci95_pp": [
+            -11.0,
+            1.0
+          ],
+          "wins": 2,
+          "losses": 7,
+          "ties": 91,
+          "mcnemar_p": 0.1796875
+        },
+        "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate": {
+          "n_paired": 100,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 100,
+          "mcnemar_p": 1.0
+        },
+        "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_in_the_black_bowl_next_to_the_ramekin": {
+          "n_paired": 100,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 1.0,
+          "delta_pp": 1.0,
+          "ci95_pp": [
+            0.0,
+            3.0
+          ],
+          "wins": 1,
+          "losses": 0,
+          "ties": 99,
+          "mcnemar_p": 1.0
+        },
+        "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_stove": {
+          "n_paired": 100,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 100,
+          "mcnemar_p": 1.0
+        },
+        "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_in_the_black_bowl_on_the_wooden_cabinet": {
+          "n_paired": 100,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 100,
+          "mcnemar_p": 1.0
+        },
+        "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_wooden_cabinet": {
+          "n_paired": 100,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 6.0,
+          "delta_pp": 6.0,
+          "ci95_pp": [
+            2.0,
+            11.0
+          ],
+          "wins": 6,
+          "losses": 0,
+          "ties": 94,
+          "mcnemar_p": 0.03125
+        },
+        "pick_up_the_black_bowl_on_the_plate_and_place_it_in_the_black_bowl_on_the_table_center": {
+          "n_paired": 100,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 100,
+          "mcnemar_p": 1.0
+        },
+        "pick_up_the_black_bowl_on_the_plate_and_place_it_on_the_table_center": {
+          "n_paired": 100,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 100,
+          "mcnemar_p": 1.0
+        },
+        "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_ramekin": {
+          "n_paired": 100,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 100,
+          "mcnemar_p": 1.0
+        },
+        "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_between_the_plate_and_the_ramekin": {
+          "n_paired": 100,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 100,
+          "mcnemar_p": 1.0
+        }
+      },
+      "per_category": {
+        "bowl_in_bowl_stacking": {
+          "n_paired": 300,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.33,
+          "delta_pp": 0.33,
+          "ci95_pp": [
+            0.0,
+            1.0
+          ],
+          "wins": 1,
+          "losses": 0,
+          "ties": 299,
+          "mcnemar_p": 1.0
+        },
+        "drawer_articulation": {
+          "n_paired": 100,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 100,
+          "mcnemar_p": 1.0
+        },
+        "novel_obj_cookie_box_target": {
+          "n_paired": 100,
+          "a_sr_pct": 7.0,
+          "b_sr_pct": 2.0,
+          "delta_pp": -5.0,
+          "ci95_pp": [
+            -11.0,
+            0.0
+          ],
+          "wins": 2,
+          "losses": 7,
+          "ties": 91,
+          "mcnemar_p": 0.1796875
+        },
+        "novel_obj_ramekin": {
+          "n_paired": 200,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 200,
+          "mcnemar_p": 1.0
+        },
+        "rearranged_cabinet": {
+          "n_paired": 100,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 6.0,
+          "delta_pp": 6.0,
+          "ci95_pp": [
+            2.0,
+            11.0
+          ],
+          "wins": 6,
+          "losses": 0,
+          "ties": 94,
+          "mcnemar_p": 0.03125
+        },
+        "rearranged_stove": {
+          "n_paired": 100,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 100,
+          "mcnemar_p": 1.0
+        },
+        "table_or_plate": {
+          "n_paired": 100,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 100,
+          "mcnemar_p": 1.0
+        }
+      },
+      "failure_counts_a": {
+        "grasped_wrong_place_or_drop": 140,
+        "success": 7,
+        "wrong_bowl_grasped": 175,
+        "never_grasped_approach_fail": 678
+      },
+      "failure_counts_b": {
+        "grasped_wrong_place_or_drop": 187,
+        "success": 9,
+        "wrong_bowl_grasped": 165,
+        "never_grasped_approach_fail": 639
+      }
+    },
+    "shifted": {
+      "shared_seeds": [
+        42
+      ],
+      "a_micro_mean_std": [
+        1.0,
+        0.0
+      ],
+      "b_micro_mean_std": [
+        0.8,
+        0.0
+      ],
+      "a_macro_mean_std": [
+        1.0,
+        0.0
+      ],
+      "b_macro_mean_std": [
+        0.8,
+        0.0
+      ],
+      "per_seed": {
+        "42": {
+          "n_paired": 500,
+          "a_sr_pct": 1.0,
+          "b_sr_pct": 0.8,
+          "delta_pp": -0.2,
+          "ci95_pp": [
+            -1.0,
+            0.6
+          ],
+          "wins": 2,
+          "losses": 3,
+          "ties": 495,
+          "mcnemar_p": 1.0,
+          "a_macro_sr_pct": 1.0,
+          "b_macro_sr_pct": 0.8,
+          "delta_macro_pp": -0.2
+        }
+      },
+      "pooled_paired": {
+        "n_paired": 500,
+        "a_sr_pct": 1.0,
+        "b_sr_pct": 0.8,
+        "delta_pp": -0.2,
+        "ci95_pp": [
+          -1.0,
+          0.6
+        ],
+        "wins": 2,
+        "losses": 3,
+        "ties": 495,
+        "mcnemar_p": 1.0
+      },
+      "per_task": {
+        "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_cookie_box": {
+          "n_paired": 50,
+          "a_sr_pct": 10.0,
+          "b_sr_pct": 8.0,
+          "delta_pp": -2.0,
+          "ci95_pp": [
+            -10.05,
+            6.0
+          ],
+          "wins": 2,
+          "losses": 3,
+          "ties": 45,
+          "mcnemar_p": 1.0
+        },
+        "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate": {
+          "n_paired": 50,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 50,
+          "mcnemar_p": 1.0
+        },
+        "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_in_the_black_bowl_next_to_the_ramekin": {
+          "n_paired": 50,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 50,
+          "mcnemar_p": 1.0
+        },
+        "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_stove": {
+          "n_paired": 50,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 50,
+          "mcnemar_p": 1.0
+        },
+        "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_in_the_black_bowl_on_the_wooden_cabinet": {
+          "n_paired": 50,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 50,
+          "mcnemar_p": 1.0
+        },
+        "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_wooden_cabinet": {
+          "n_paired": 50,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 50,
+          "mcnemar_p": 1.0
+        },
+        "pick_up_the_black_bowl_on_the_plate_and_place_it_in_the_black_bowl_on_the_table_center": {
+          "n_paired": 50,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 50,
+          "mcnemar_p": 1.0
+        },
+        "pick_up_the_black_bowl_on_the_plate_and_place_it_on_the_table_center": {
+          "n_paired": 50,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 50,
+          "mcnemar_p": 1.0
+        },
+        "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_ramekin": {
+          "n_paired": 50,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 50,
+          "mcnemar_p": 1.0
+        },
+        "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_between_the_plate_and_the_ramekin": {
+          "n_paired": 50,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 50,
+          "mcnemar_p": 1.0
+        }
+      },
+      "per_category": {
+        "bowl_in_bowl_stacking": {
+          "n_paired": 150,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 150,
+          "mcnemar_p": 1.0
+        },
+        "drawer_articulation": {
+          "n_paired": 50,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 50,
+          "mcnemar_p": 1.0
+        },
+        "novel_obj_cookie_box_target": {
+          "n_paired": 50,
+          "a_sr_pct": 10.0,
+          "b_sr_pct": 8.0,
+          "delta_pp": -2.0,
+          "ci95_pp": [
+            -10.0,
+            6.0
+          ],
+          "wins": 2,
+          "losses": 3,
+          "ties": 45,
+          "mcnemar_p": 1.0
+        },
+        "novel_obj_ramekin": {
+          "n_paired": 100,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 100,
+          "mcnemar_p": 1.0
+        },
+        "rearranged_cabinet": {
+          "n_paired": 50,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 50,
+          "mcnemar_p": 1.0
+        },
+        "rearranged_stove": {
+          "n_paired": 50,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 50,
+          "mcnemar_p": 1.0
+        },
+        "table_or_plate": {
+          "n_paired": 50,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 50,
+          "mcnemar_p": 1.0
+        }
+      },
+      "failure_counts_a": {
+        "grasped_wrong_place_or_drop": 63,
+        "success": 5,
+        "wrong_bowl_grasped": 100,
+        "never_grasped_approach_fail": 332
+      },
+      "failure_counts_b": {
+        "grasped_wrong_place_or_drop": 63,
+        "success": 4,
+        "wrong_bowl_grasped": 82,
+        "never_grasped_approach_fail": 351
+      }
+    },
+    "counterfactual": {
+      "shared_seeds": [
+        42
+      ],
+      "a_micro_mean_std": [
+        0.5,
+        0.0
+      ],
+      "b_micro_mean_std": [
+        1.0,
+        0.0
+      ],
+      "a_macro_mean_std": [
+        0.5,
+        0.0
+      ],
+      "b_macro_mean_std": [
+        1.0,
+        0.0
+      ],
+      "per_seed": {
+        "42": {
+          "n_paired": 200,
+          "a_sr_pct": 0.5,
+          "b_sr_pct": 1.0,
+          "delta_pp": 0.5,
+          "ci95_pp": [
+            -1.0,
+            2.5
+          ],
+          "wins": 2,
+          "losses": 1,
+          "ties": 197,
+          "mcnemar_p": 1.0,
+          "a_macro_sr_pct": 0.5,
+          "b_macro_sr_pct": 1.0,
+          "delta_macro_pp": 0.5
+        }
+      },
+      "pooled_paired": {
+        "n_paired": 200,
+        "a_sr_pct": 0.5,
+        "b_sr_pct": 1.0,
+        "delta_pp": 0.5,
+        "ci95_pp": [
+          -1.0,
+          2.0
+        ],
+        "wins": 2,
+        "losses": 1,
+        "ties": 197,
+        "mcnemar_p": 1.0
+      },
+      "per_task": {
+        "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_cookie_box": {
+          "n_paired": 20,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 10.0,
+          "delta_pp": 10.0,
+          "ci95_pp": [
+            0.0,
+            25.0
+          ],
+          "wins": 2,
+          "losses": 0,
+          "ties": 18,
+          "mcnemar_p": 0.5
+        },
+        "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate": {
+          "n_paired": 20,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 20,
+          "mcnemar_p": 1.0
+        },
+        "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_in_the_black_bowl_next_to_the_ramekin": {
+          "n_paired": 20,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 20,
+          "mcnemar_p": 1.0
+        },
+        "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_stove": {
+          "n_paired": 20,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 20,
+          "mcnemar_p": 1.0
+        },
+        "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_in_the_black_bowl_on_the_wooden_cabinet": {
+          "n_paired": 20,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 20,
+          "mcnemar_p": 1.0
+        },
+        "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_wooden_cabinet": {
+          "n_paired": 20,
+          "a_sr_pct": 5.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": -5.0,
+          "ci95_pp": [
+            -15.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 1,
+          "ties": 19,
+          "mcnemar_p": 1.0
+        },
+        "pick_up_the_black_bowl_on_the_plate_and_place_it_in_the_black_bowl_on_the_table_center": {
+          "n_paired": 20,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 20,
+          "mcnemar_p": 1.0
+        },
+        "pick_up_the_black_bowl_on_the_plate_and_place_it_on_the_table_center": {
+          "n_paired": 20,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 20,
+          "mcnemar_p": 1.0
+        },
+        "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_ramekin": {
+          "n_paired": 20,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 20,
+          "mcnemar_p": 1.0
+        },
+        "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_between_the_plate_and_the_ramekin": {
+          "n_paired": 20,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 20,
+          "mcnemar_p": 1.0
+        }
+      },
+      "per_category": {
+        "bowl_in_bowl_stacking": {
+          "n_paired": 60,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 60,
+          "mcnemar_p": 1.0
+        },
+        "drawer_articulation": {
+          "n_paired": 20,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 20,
+          "mcnemar_p": 1.0
+        },
+        "novel_obj_cookie_box_target": {
+          "n_paired": 20,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 10.0,
+          "delta_pp": 10.0,
+          "ci95_pp": [
+            0.0,
+            25.0
+          ],
+          "wins": 2,
+          "losses": 0,
+          "ties": 18,
+          "mcnemar_p": 0.5
+        },
+        "novel_obj_ramekin": {
+          "n_paired": 40,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 40,
+          "mcnemar_p": 1.0
+        },
+        "rearranged_cabinet": {
+          "n_paired": 20,
+          "a_sr_pct": 5.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": -5.0,
+          "ci95_pp": [
+            -15.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 1,
+          "ties": 19,
+          "mcnemar_p": 1.0
+        },
+        "rearranged_stove": {
+          "n_paired": 20,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 20,
+          "mcnemar_p": 1.0
+        },
+        "table_or_plate": {
+          "n_paired": 20,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 20,
+          "mcnemar_p": 1.0
+        }
+      },
+      "failure_counts_a": {
+        "grasped_wrong_place_or_drop": 25,
+        "never_grasped_approach_fail": 133,
+        "wrong_bowl_grasped": 41,
+        "success": 1
+      },
+      "failure_counts_b": {
+        "grasped_wrong_place_or_drop": 20,
+        "never_grasped_approach_fail": 141,
+        "success": 2,
+        "wrong_bowl_grasped": 37
+      }
+    },
+    "no_demo": {
+      "shared_seeds": [
+        42
+      ],
+      "a_micro_mean_std": [
+        0.0,
+        0.0
+      ],
+      "b_micro_mean_std": [
+        0.0,
+        0.0
+      ],
+      "a_macro_mean_std": [
+        0.0,
+        0.0
+      ],
+      "b_macro_mean_std": [
+        0.0,
+        0.0
+      ],
+      "per_seed": {
+        "42": {
+          "n_paired": 200,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 200,
+          "mcnemar_p": 1.0,
+          "a_macro_sr_pct": 0.0,
+          "b_macro_sr_pct": 0.0,
+          "delta_macro_pp": 0.0
+        }
+      },
+      "pooled_paired": {
+        "n_paired": 200,
+        "a_sr_pct": 0.0,
+        "b_sr_pct": 0.0,
+        "delta_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 0,
+        "ties": 200,
+        "mcnemar_p": 1.0
+      },
+      "per_task": {
+        "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_cookie_box": {
+          "n_paired": 20,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 20,
+          "mcnemar_p": 1.0
+        },
+        "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate": {
+          "n_paired": 20,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 20,
+          "mcnemar_p": 1.0
+        },
+        "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_in_the_black_bowl_next_to_the_ramekin": {
+          "n_paired": 20,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 20,
+          "mcnemar_p": 1.0
+        },
+        "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_stove": {
+          "n_paired": 20,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 20,
+          "mcnemar_p": 1.0
+        },
+        "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_in_the_black_bowl_on_the_wooden_cabinet": {
+          "n_paired": 20,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 20,
+          "mcnemar_p": 1.0
+        },
+        "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_wooden_cabinet": {
+          "n_paired": 20,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 20,
+          "mcnemar_p": 1.0
+        },
+        "pick_up_the_black_bowl_on_the_plate_and_place_it_in_the_black_bowl_on_the_table_center": {
+          "n_paired": 20,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 20,
+          "mcnemar_p": 1.0
+        },
+        "pick_up_the_black_bowl_on_the_plate_and_place_it_on_the_table_center": {
+          "n_paired": 20,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 20,
+          "mcnemar_p": 1.0
+        },
+        "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_ramekin": {
+          "n_paired": 20,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 20,
+          "mcnemar_p": 1.0
+        },
+        "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_between_the_plate_and_the_ramekin": {
+          "n_paired": 20,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 20,
+          "mcnemar_p": 1.0
+        }
+      },
+      "per_category": {
+        "bowl_in_bowl_stacking": {
+          "n_paired": 60,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 60,
+          "mcnemar_p": 1.0
+        },
+        "drawer_articulation": {
+          "n_paired": 20,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 20,
+          "mcnemar_p": 1.0
+        },
+        "novel_obj_cookie_box_target": {
+          "n_paired": 20,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 20,
+          "mcnemar_p": 1.0
+        },
+        "novel_obj_ramekin": {
+          "n_paired": 40,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 40,
+          "mcnemar_p": 1.0
+        },
+        "rearranged_cabinet": {
+          "n_paired": 20,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 20,
+          "mcnemar_p": 1.0
+        },
+        "rearranged_stove": {
+          "n_paired": 20,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 20,
+          "mcnemar_p": 1.0
+        },
+        "table_or_plate": {
+          "n_paired": 20,
+          "a_sr_pct": 0.0,
+          "b_sr_pct": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 20,
+          "mcnemar_p": 1.0
+        }
+      },
+      "failure_counts_a": {
+        "grasped_wrong_place_or_drop": 16,
+        "never_grasped_approach_fail": 153,
+        "wrong_bowl_grasped": 31
+      },
+      "failure_counts_b": {
+        "never_grasped_approach_fail": 186,
+        "grasped_wrong_place_or_drop": 5,
+        "wrong_bowl_grasped": 9
+      }
+    },
+    "pooled_valid": {
+      "n_paired": 1500,
+      "a_sr_pct": 0.8,
+      "b_sr_pct": 0.87,
+      "delta_pp": 0.07,
+      "ci95_pp": [
+        -0.53,
+        0.67
+      ],
+      "wins": 11,
+      "losses": 10,
+      "ties": 1479,
+      "mcnemar_p": 1.0
+    }
+  }
+}
