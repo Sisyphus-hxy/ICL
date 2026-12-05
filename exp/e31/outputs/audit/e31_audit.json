@@ -1,0 +1,329 @@
+{
+  "experiment": "e31_target_domain_action_efficiency_scaling",
+  "unified_training_protocol": {
+    "total_steps": 20000,
+    "val_every_steps": 2000,
+    "batch_size": 256,
+    "lr": 0.00015,
+    "min_lr": 1e-05,
+    "warmup_steps": 500,
+    "rationale_vs_e22_32178": "E30 completed all 6 5% A_base & B_reuse Combination runs (8,400 closed-loop trials) using total_steps=20,000 (val_every=2,000, bs=256, cosine lr 1.5e-4->1e-5, warmup=500, EMA=0.999). On Combination's 100% pool (6,090 eps = 1,068,046 starts = 4,172 batches/epoch), 20,000 steps = 4.79 full epochs (vs E22's 32,178 steps = 6.00 epochs on Chain's 1.37M starts). Using fixed 20,000 steps across all E31 groups & budgets guarantees 100% bit-identical config consistency with reused E30 5% A/B runs; a 32,178-step sensitivity audit at 100% seed 42 will verify convergence stability."
+  },
+  "subsets_summary": {
+    "pct005": {
+      "pct_label": 5,
+      "num_episodes": 369,
+      "pct_of_nominal_7380": 5.0,
+      "pct_of_available_6090": 6.0591,
+      "num_starts": 66875,
+      "tasks_covered": 164,
+      "tasks_with_cross_demo": 164,
+      "full_134_min_max_eps": [
+        2,
+        3
+      ],
+      "cov_30_min_max_eps": [
+        2,
+        2
+      ],
+      "matches_e30_s5_exactly": true
+    },
+    "pct010": {
+      "pct_label": 10,
+      "num_episodes": 738,
+      "pct_of_nominal_7380": 10.0,
+      "pct_of_available_6090": 12.1182,
+      "num_starts": 131223,
+      "tasks_covered": 164,
+      "tasks_with_cross_demo": 164,
+      "full_134_min_max_eps": [
+        5,
+        6
+      ],
+      "cov_30_min_max_eps": [
+        2,
+        2
+      ],
+      "matches_e30_s5_exactly": false
+    },
+    "pct025": {
+      "pct_label": 25,
+      "num_episodes": 1845,
+      "pct_of_nominal_7380": 25.0,
+      "pct_of_available_6090": 30.2956,
+      "num_starts": 325016,
+      "tasks_covered": 164,
+      "tasks_with_cross_demo": 164,
+      "full_134_min_max_eps": [
+        13,
+        14
+      ],
+      "cov_30_min_max_eps": [
+        2,
+        2
+      ],
+      "matches_e30_s5_exactly": false
+    },
+    "pct050": {
+      "pct_label": 50,
+      "num_episodes": 3690,
+      "pct_of_nominal_7380": 50.0,
+      "pct_of_available_6090": 60.5911,
+      "num_starts": 647839,
+      "tasks_covered": 164,
+      "tasks_with_cross_demo": 164,
+      "full_134_min_max_eps": [
+        27,
+        28
+      ],
+      "cov_30_min_max_eps": [
+        2,
+        2
+      ],
+      "matches_e30_s5_exactly": false
+    },
+    "pct100": {
+      "pct_label": 100,
+      "num_episodes": 6090,
+      "pct_of_nominal_7380": 82.5203,
+      "pct_of_available_6090": 100.0,
+      "num_starts": 1068046,
+      "tasks_covered": 164,
+      "tasks_with_cross_demo": 164,
+      "full_134_min_max_eps": [
+        45,
+        45
+      ],
+      "cov_30_min_max_eps": [
+        2,
+        2
+      ],
+      "matches_e30_s5_exactly": false
+    }
+  },
+  "e30_5pct_reuse_audit": {
+    "A_base/seed_42": {
+      "config_bit_identical_to_e31": true,
+      "best_step": 14000,
+      "best_val_cross_mse10": 0.030152,
+      "eval_protocols": {
+        "default": {
+          "trials": 500,
+          "successes": 170,
+          "sr_pct": 34.0
+        },
+        "shifted": {
+          "trials": 500,
+          "successes": 165,
+          "sr_pct": 33.0
+        },
+        "counterfactual": {
+          "trials": 200,
+          "successes": 4,
+          "sr_pct": 2.0
+        },
+        "no_demo": {
+          "trials": 200,
+          "successes": 1,
+          "sr_pct": 0.5
+        }
+      }
+    },
+    "A_base/seed_101": {
+      "config_bit_identical_to_e31": true,
+      "best_step": 4000,
+      "best_val_cross_mse10": 0.029429,
+      "eval_protocols": {
+        "default": {
+          "trials": 500,
+          "successes": 145,
+          "sr_pct": 29.0
+        },
+        "shifted": {
+          "trials": 500,
+          "successes": 133,
+          "sr_pct": 26.6
+        },
+        "counterfactual": {
+          "trials": 200,
+          "successes": 8,
+          "sr_pct": 4.0
+        },
+        "no_demo": {
+          "trials": 200,
+          "successes": 0,
+          "sr_pct": 0.0
+        }
+      }
+    },
+    "A_base/seed_202": {
+      "config_bit_identical_to_e31": true,
+      "best_step": 6000,
+      "best_val_cross_mse10": 0.029022,
+      "eval_protocols": {
+        "default": {
+          "trials": 500,
+          "successes": 145,
+          "sr_pct": 29.0
+        },
+        "shifted": {
+          "trials": 500,
+          "successes": 147,
+          "sr_pct": 29.4
+        },
+        "counterfactual": {
+          "trials": 200,
+          "successes": 4,
+          "sr_pct": 2.0
+        },
+        "no_demo": {
+          "trials": 200,
+          "successes": 1,
+          "sr_pct": 0.5
+        }
+      }
+    },
+    "B_reuse/seed_42": {
+      "config_bit_identical_to_e31": true,
+      "best_step": 20000,
+      "best_val_cross_mse10": 0.028659,
+      "eval_protocols": {
+        "default": {
+          "trials": 500,
+          "successes": 167,
+          "sr_pct": 33.4
+        },
+        "shifted": {
+          "trials": 500,
+          "successes": 158,
+          "sr_pct": 31.6
+        },
+        "counterfactual": {
+          "trials": 200,
+          "successes": 3,
+          "sr_pct": 1.5
+        },
+        "no_demo": {
+          "trials": 200,
+          "successes": 4,
+          "sr_pct": 2.0
+        }
+      }
+    },
+    "B_reuse/seed_101": {
+      "config_bit_identical_to_e31": true,
+      "best_step": 10000,
+      "best_val_cross_mse10": 0.028959,
+      "eval_protocols": {
+        "default": {
+          "trials": 500,
+          "successes": 180,
+          "sr_pct": 36.0
+        },
+        "shifted": {
+          "trials": 500,
+          "successes": 157,
+          "sr_pct": 31.4
+        },
+        "counterfactual": {
+          "trials": 200,
+          "successes": 2,
+          "sr_pct": 1.0
+        },
+        "no_demo": {
+          "trials": 200,
+          "successes": 0,
+          "sr_pct": 0.0
+        }
+      }
+    },
+    "B_reuse/seed_202": {
+      "config_bit_identical_to_e31": true,
+      "best_step": 16000,
+      "best_val_cross_mse10": 0.029108,
+      "eval_protocols": {
+        "default": {
+          "trials": 500,
+          "successes": 153,
+          "sr_pct": 30.6
+        },
+        "shifted": {
+          "trials": 500,
+          "successes": 154,
+          "sr_pct": 30.8
+        },
+        "counterfactual": {
+          "trials": 200,
+          "successes": 0,
+          "sr_pct": 0.0
+        },
+        "no_demo": {
+          "trials": 200,
+          "successes": 1,
+          "sr_pct": 0.5
+        }
+      }
+    }
+  },
+  "architecture_audit": {
+    "X_Res_Vis": {
+      "arch_key": "X_Res_Vis",
+      "modules": {
+        "reader": {
+          "total": 17739264,
+          "trainable": 17739264
+        },
+        "spatial_adapter": {
+          "total": 28956672,
+          "trainable": 28956672
+        },
+        "visual_skip_cond": {
+          "total": 2363904,
+          "trainable": 2363904
+        },
+        "action_decoder": {
+          "total": 107035530,
+          "trainable": 107035530
+        }
+      },
+      "icl_head_trainable": 46695936,
+      "decoder_total_trainable": 109399434,
+      "policy_total": 156095370,
+      "policy_trainable": 156095370
+    },
+    "BPP_Scratch": {
+      "arch_key": "BPP_Scratch",
+      "modules": {
+        "reader": {
+          "total": 44937216,
+          "trainable": 44937216
+        },
+        "spatial_adapter": {
+          "total": 0,
+          "trainable": 0
+        },
+        "visual_skip_cond": {
+          "total": 2363904,
+          "trainable": 2363904
+        },
+        "action_decoder": {
+          "total": 107035530,
+          "trainable": 107035530
+        }
+      },
+      "icl_head_trainable": 44937216,
+      "decoder_total_trainable": 109399434,
+      "policy_total": 154336650,
+      "policy_trainable": 154336650
+    },
+    "param_diff_pct": -1.127,
+    "visual_input_match": "IDENTICAL: dual-camera frozen CLIP ViT-B/16 h_q = [t-1, t] -> (4, 768)",
+    "action_output_match": "IDENTICAL: 109.40M VisualSkipConditioner + ConditionalUnet1D -> (16, 10) -> 12x7D exec",
+    "demo_input_difference": "SUBSTANTIVE DIFFERENCE IDENTIFIED: BPP_Scratch reads stride-16 visual anchors h_mem ([t-1, t] every 16 frames = 2/16 frames) via 4L ReferenceReader (adapter=none, lam_align=0), whereas X_Res_Vis additionally reads frozen LocalBehaviorEncoder tokens b_mem computed over all 16 frames of each stride-16 window + 3L ResidualTransformer (lam_align=0.1). MITIGATION: Add matched random-init control D_rand_xres (frozen random-init 42.55M LocalBehaviorEncoder + 156.10M X_Res_Vis) to isolate Chain video pretraining from architecture and 16-frame window input."
+  },
+  "random_init_encoder_ckpts": {
+    "seed_42": "/data2/huangxiangyun/project/icl/exp/e31/outputs/encoders/D_rand_xres/seed_42/init.pt",
+    "seed_101": "/data2/huangxiangyun/project/icl/exp/e31/outputs/encoders/D_rand_xres/seed_101/init.pt",
+    "seed_202": "/data2/huangxiangyun/project/icl/exp/e31/outputs/encoders/D_rand_xres/seed_202/init.pt"
+  }
+}
