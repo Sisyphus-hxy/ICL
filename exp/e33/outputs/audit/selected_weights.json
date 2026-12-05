@@ -1,0 +1,28 @@
+{
+  "selection_split": "S5_cal_val (140 eps; zero val_v100 and zero libero_unseen contact)",
+  "calibration_steps": 3000,
+  "calibration_seed": 42,
+  "selected": {
+    "B_mean": {
+      "selected_tag": "B_mean_0.15",
+      "reg_type": "mean_centering",
+      "lambda_geo_reg": 0.15,
+      "rationale": "Eliminates cone collapse (Aniso 0.4997->0.0026, Unif -1.903->-3.658) while achieving best centered xScene same-beh (0.7841), best W/B centered (0.6297), best xScene/Same-Scene centered (0.7977), highest Action R2 (0.9065), and highest dv_r2 (0.6953) with balanced grad ratio (0.49x)."
+    },
+    "C_unif": {
+      "selected_tag": "C_unif_0.005",
+      "reg_type": "uniformity",
+      "lambda_geo_reg": 0.005,
+      "unif_t": 2.0,
+      "rationale": "Eliminates cone collapse (Aniso 0.4997->0.0348, Unif -1.903->-3.654) while maximizing Effective Rank (108.2), token diversity (0.927), correlation reduction (|r|=0.084), Action R2 (0.9009), and dv_r2 (0.6899) at clean 0.19x grad ratio (0.015 degrades ActR2/eRank/TokCos; 0.0015 leaves Aniso=0.224)."
+    },
+    "D_vicreg": {
+      "selected_tag": "D_vicreg_0.03",
+      "reg_type": "vicreg",
+      "lambda_geo_reg": 0.03,
+      "vic_std_target": 1.0,
+      "vic_cov_weight": 0.04,
+      "rationale": "Best Aniso (0.4474) and Unif (-2.121) among D candidates, +54.1 Effective Rank (94.4->148.5), lowest Inter-Token Cosine across entire sweep (0.891), -32% correlation redundancy (|r|=0.074), highest visual-trap raw AUROC (0.7508), and preserves Action R2/dv_r2 at 0.30x grad ratio (0.10/0.30 degrade dv_r2 and worsen Aniso)."
+    }
+  }
+}
