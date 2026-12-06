@@ -1,0 +1,870 @@
+{
+  "config": {
+    "experiment": "e34_phase_c_ablation",
+    "group": "A_multi_reuse",
+    "reuse_mode": "cross",
+    "mean_mode": "none",
+    "init_ckpt": "/data2/huangxiangyun/project/icl/exp/e29/outputs/encoders/B_reuse/seed_42/last_ema.pt",
+    "cv_geo_ckpt": "/data2/huangxiangyun/project/icl/exp/e34/outputs/cache/cv_geo_cca_multi.pt",
+    "lambda_vid": 0.25,
+    "lambda_reuse": 0.25,
+    "lambda_mean": 0.0,
+    "allow_cross_dataset_donors": true,
+    "uses_actions": false,
+    "uses_task_or_layout_ids": false,
+    "uses_depth": false,
+    "uses_manual_pairs": false,
+    "dataset_id_usage": "logging_only",
+    "dataset_balanced_sampling": true,
+    "batch_size": 256,
+    "batch_splits": {
+      "chain": 86,
+      "combination": 86,
+      "rlbench": 84
+    },
+    "train_episodes": {
+      "chain": 13995,
+      "combination": 6090,
+      "rlbench": 1800,
+      "total": 21885
+    },
+    "total_steps": 32184,
+    "eval_every": 4023,
+    "lr": 0.0002,
+    "weight_decay": 1e-05,
+    "lr_warmup_proportion": 0.05,
+    "rel_warmup_steps": 500,
+    "clip_grad_norm": 0.5,
+    "ema_decay": 0.999,
+    "seed": 42,
+    "encoder_params": 42547200,
+    "trainable_params": 78996481,
+    "device_name": "NVIDIA RTX A6000"
+  },
+  "best_step": 32184,
+  "best_mean_dv_mse": 0.070921,
+  "total_elapsed_sec": 3775.4,
+  "history": [
+    {
+      "step": 0,
+      "train": null,
+      "val": {
+        "per_dataset": {
+          "chain": {
+            "val_dv_mse": 0.060634,
+            "val_dv_r2": 0.8119,
+            "erank_full": 119.69,
+            "erank_op": 115.76,
+            "erank_res": 230.99,
+            "aniso_op": 0.32774
+          },
+          "combination": {
+            "val_dv_mse": 0.107998,
+            "val_dv_r2": 0.5943,
+            "erank_full": 131.81,
+            "erank_op": 128.17,
+            "erank_res": 173.99,
+            "aniso_op": 0.37508
+          },
+          "rlbench": {
+            "val_dv_mse": 0.158725,
+            "val_dv_r2": 0.4969,
+            "erank_full": 148.61,
+            "erank_op": 144.8,
+            "erank_res": 172.44,
+            "aniso_op": 0.44702
+          }
+        },
+        "mean_val_dv_mse": 0.109119,
+        "mean_val_dv_r2": 0.6344,
+        "pooled_erank_op": 116.16,
+        "pooled_aniso_op": 0.35178,
+        "centroid_cos": {
+          "ch_co": 0.924,
+          "ch_rl": 0.7923,
+          "co_rl": 0.901
+        },
+        "cross_dataset_donor_matrix": [
+          [
+            0.5192,
+            0.3095,
+            0.1713
+          ],
+          [
+            0.1044,
+            0.4265,
+            0.469
+          ],
+          [
+            0.0105,
+            0.1215,
+            0.8679
+          ]
+        ],
+        "cross_dataset_donor_frac": 0.3955,
+        "raw_cosine_donor_matrix": [
+          [
+            0.7517,
+            0.2142,
+            0.0341
+          ],
+          [
+            0.1623,
+            0.7097,
+            0.128
+          ],
+          [
+            0.0173,
+            0.0587,
+            0.924
+          ]
+        ],
+        "raw_cosine_xds_frac": 0.2048
+      }
+    },
+    {
+      "step": 4023,
+      "elapsed_sec": 478.4,
+      "train": {
+        "lam_loss": 0.148808,
+        "vid_loss": 0.021153,
+        "reuse_loss": 0.256422,
+        "mean_loss": 0.0,
+        "total_loss": 0.213452,
+        "batch_aniso": 0.29771,
+        "batch_aniso_chain": 0.33614,
+        "batch_aniso_combo": 0.28133,
+        "batch_aniso_rlbench": 0.38253,
+        "batch_centroid_cos_ch_co": 0.9154,
+        "batch_centroid_cos_ch_rl": 0.7583,
+        "batch_centroid_cos_co_rl": 0.8178,
+        "lr": 0.00019693956192899585,
+        "steps_per_sec": 8.53
+      },
+      "val": {
+        "per_dataset": {
+          "chain": {
+            "val_dv_mse": 0.070395,
+            "val_dv_r2": 0.7816,
+            "erank_full": 117.27,
+            "erank_op": 114.86,
+            "erank_res": 202.92,
+            "aniso_op": 0.32432
+          },
+          "combination": {
+            "val_dv_mse": 0.074424,
+            "val_dv_r2": 0.7204,
+            "erank_full": 111.16,
+            "erank_op": 109.35,
+            "erank_res": 178.03,
+            "aniso_op": 0.25982
+          },
+          "rlbench": {
+            "val_dv_mse": 0.098268,
+            "val_dv_r2": 0.6885,
+            "erank_full": 143.11,
+            "erank_op": 141.23,
+            "erank_res": 185.49,
+            "aniso_op": 0.36838
+          }
+        },
+        "mean_val_dv_mse": 0.081029,
+        "mean_val_dv_r2": 0.7302,
+        "pooled_erank_op": 110.61,
+        "pooled_aniso_op": 0.27502,
+        "centroid_cos": {
+          "ch_co": 0.9339,
+          "ch_rl": 0.7262,
+          "co_rl": 0.7572
+        },
+        "cross_dataset_donor_matrix": [
+          [
+            0.6511,
+            0.2756,
+            0.0732
+          ],
+          [
+            0.2559,
+            0.5582,
+            0.186
+          ],
+          [
+            0.0923,
+            0.1858,
+            0.7218
+          ]
+        ],
+        "cross_dataset_donor_frac": 0.3563,
+        "raw_cosine_donor_matrix": [
+          [
+            0.8135,
+            0.1754,
+            0.0112
+          ],
+          [
+            0.3276,
+            0.6444,
+            0.028
+          ],
+          [
+            0.0212,
+            0.0118,
+            0.967
+          ]
+        ],
+        "raw_cosine_xds_frac": 0.1917
+      }
+    },
+    {
+      "step": 8046,
+      "elapsed_sec": 971.9,
+      "train": {
+        "lam_loss": 0.136578,
+        "vid_loss": 0.016435,
+        "reuse_loss": 0.242727,
+        "mean_loss": 0.0,
+        "total_loss": 0.201369,
+        "batch_aniso": 0.27745,
+        "batch_aniso_chain": 0.35069,
+        "batch_aniso_combo": 0.26355,
+        "batch_aniso_rlbench": 0.36607,
+        "batch_centroid_cos_ch_co": 0.9139,
+        "batch_centroid_cos_ch_rl": 0.6828,
+        "batch_centroid_cos_co_rl": 0.7029,
+        "lr": 0.00017891305444632795,
+        "steps_per_sec": 8.34
+      },
+      "val": {
+        "per_dataset": {
+          "chain": {
+            "val_dv_mse": 0.069037,
+            "val_dv_r2": 0.7858,
+            "erank_full": 117.21,
+            "erank_op": 115.2,
+            "erank_res": 194.65,
+            "aniso_op": 0.33998
+          },
+          "combination": {
+            "val_dv_mse": 0.069986,
+            "val_dv_r2": 0.7371,
+            "erank_full": 112.86,
+            "erank_op": 111.33,
+            "erank_res": 180.44,
+            "aniso_op": 0.26401
+          },
+          "rlbench": {
+            "val_dv_mse": 0.092131,
+            "val_dv_r2": 0.708,
+            "erank_full": 147.06,
+            "erank_op": 145.43,
+            "erank_res": 193.42,
+            "aniso_op": 0.3614
+          }
+        },
+        "mean_val_dv_mse": 0.077051,
+        "mean_val_dv_r2": 0.7436,
+        "pooled_erank_op": 109.63,
+        "pooled_aniso_op": 0.27054,
+        "centroid_cos": {
+          "ch_co": 0.9311,
+          "ch_rl": 0.6814,
+          "co_rl": 0.6852
+        },
+        "cross_dataset_donor_matrix": [
+          [
+            0.6352,
+            0.288,
+            0.0768
+          ],
+          [
+            0.2662,
+            0.5502,
+            0.1836
+          ],
+          [
+            0.1049,
+            0.1932,
+            0.7019
+          ]
+        ],
+        "cross_dataset_donor_frac": 0.3709,
+        "raw_cosine_donor_matrix": [
+          [
+            0.8272,
+            0.1678,
+            0.005
+          ],
+          [
+            0.3351,
+            0.6535,
+            0.0114
+          ],
+          [
+            0.0199,
+            0.0101,
+            0.97
+          ]
+        ],
+        "raw_cosine_xds_frac": 0.1831
+      }
+    },
+    {
+      "step": 12069,
+      "elapsed_sec": 1462.0,
+      "train": {
+        "lam_loss": 0.13126,
+        "vid_loss": 0.015045,
+        "reuse_loss": 0.235784,
+        "mean_loss": 0.0,
+        "total_loss": 0.193967,
+        "batch_aniso": 0.25228,
+        "batch_aniso_chain": 0.34764,
+        "batch_aniso_combo": 0.24082,
+        "batch_aniso_rlbench": 0.34672,
+        "batch_centroid_cos_ch_co": 0.8982,
+        "batch_centroid_cos_ch_rl": 0.6127,
+        "batch_centroid_cos_co_rl": 0.6126,
+        "lr": 0.00014759355026967402,
+        "steps_per_sec": 8.34
+      },
+      "val": {
+        "per_dataset": {
+          "chain": {
+            "val_dv_mse": 0.067986,
+            "val_dv_r2": 0.789,
+            "erank_full": 115.99,
+            "erank_op": 114.15,
+            "erank_res": 190.66,
+            "aniso_op": 0.29585
+          },
+          "combination": {
+            "val_dv_mse": 0.067632,
+            "val_dv_r2": 0.746,
+            "erank_full": 113.14,
+            "erank_op": 111.71,
+            "erank_res": 179.46,
+            "aniso_op": 0.19974
+          },
+          "rlbench": {
+            "val_dv_mse": 0.088982,
+            "val_dv_r2": 0.7179,
+            "erank_full": 149.31,
+            "erank_op": 147.78,
+            "erank_res": 195.76,
+            "aniso_op": 0.30609
+          }
+        },
+        "mean_val_dv_mse": 0.074867,
+        "mean_val_dv_r2": 0.751,
+        "pooled_erank_op": 107.72,
+        "pooled_aniso_op": 0.2011,
+        "centroid_cos": {
+          "ch_co": 0.898,
+          "ch_rl": 0.5302,
+          "co_rl": 0.4968
+        },
+        "cross_dataset_donor_matrix": [
+          [
+            0.6342,
+            0.2854,
+            0.0805
+          ],
+          [
+            0.2643,
+            0.5533,
+            0.1824
+          ],
+          [
+            0.1129,
+            0.1821,
+            0.705
+          ]
+        ],
+        "cross_dataset_donor_frac": 0.3692,
+        "raw_cosine_donor_matrix": [
+          [
+            0.8537,
+            0.1431,
+            0.0032
+          ],
+          [
+            0.3248,
+            0.6699,
+            0.0054
+          ],
+          [
+            0.0178,
+            0.0068,
+            0.9754
+          ]
+        ],
+        "raw_cosine_xds_frac": 0.167
+      }
+    },
+    {
+      "step": 16092,
+      "elapsed_sec": 1942.3,
+      "train": {
+        "lam_loss": 0.12737,
+        "vid_loss": 0.014087,
+        "reuse_loss": 0.230465,
+        "mean_loss": 0.0,
+        "total_loss": 0.188508,
+        "batch_aniso": 0.23966,
+        "batch_aniso_chain": 0.35343,
+        "batch_aniso_combo": 0.23828,
+        "batch_aniso_rlbench": 0.32673,
+        "batch_centroid_cos_ch_co": 0.8876,
+        "batch_centroid_cos_ch_rl": 0.5688,
+        "batch_centroid_cos_co_rl": 0.5452,
+        "lr": 0.00010825685665803074,
+        "steps_per_sec": 8.51
+      },
+      "val": {
+        "per_dataset": {
+          "chain": {
+            "val_dv_mse": 0.066882,
+            "val_dv_r2": 0.7925,
+            "erank_full": 114.87,
+            "erank_op": 113.14,
+            "erank_res": 189.88,
+            "aniso_op": 0.33485
+          },
+          "combination": {
+            "val_dv_mse": 0.065961,
+            "val_dv_r2": 0.7522,
+            "erank_full": 112.84,
+            "erank_op": 111.47,
+            "erank_res": 180.0,
+            "aniso_op": 0.22986
+          },
+          "rlbench": {
+            "val_dv_mse": 0.086731,
+            "val_dv_r2": 0.7251,
+            "erank_full": 150.34,
+            "erank_op": 148.86,
+            "erank_res": 196.93,
+            "aniso_op": 0.31756
+          }
+        },
+        "mean_val_dv_mse": 0.073191,
+        "mean_val_dv_r2": 0.7566,
+        "pooled_erank_op": 106.05,
+        "pooled_aniso_op": 0.22354,
+        "centroid_cos": {
+          "ch_co": 0.8993,
+          "ch_rl": 0.5442,
+          "co_rl": 0.5
+        },
+        "cross_dataset_donor_matrix": [
+          [
+            0.6231,
+            0.2909,
+            0.086
+          ],
+          [
+            0.2683,
+            0.5434,
+            0.1883
+          ],
+          [
+            0.1294,
+            0.1921,
+            0.6785
+          ]
+        ],
+        "cross_dataset_donor_frac": 0.385,
+        "raw_cosine_donor_matrix": [
+          [
+            0.8625,
+            0.1354,
+            0.0021
+          ],
+          [
+            0.332,
+            0.6648,
+            0.0032
+          ],
+          [
+            0.0173,
+            0.0066,
+            0.976
+          ]
+        ],
+        "raw_cosine_xds_frac": 0.1655
+      }
+    },
+    {
+      "step": 20115,
+      "elapsed_sec": 2393.7,
+      "train": {
+        "lam_loss": 0.12434,
+        "vid_loss": 0.013337,
+        "reuse_loss": 0.226158,
+        "mean_loss": 0.0,
+        "total_loss": 0.184214,
+        "batch_aniso": 0.21516,
+        "batch_aniso_chain": 0.34843,
+        "batch_aniso_combo": 0.2213,
+        "batch_aniso_rlbench": 0.31357,
+        "batch_centroid_cos_ch_co": 0.8658,
+        "batch_centroid_cos_ch_rl": 0.4826,
+        "batch_centroid_cos_co_rl": 0.4229,
+        "lr": 6.75292858458025e-05,
+        "steps_per_sec": 9.01
+      },
+      "val": {
+        "per_dataset": {
+          "chain": {
+            "val_dv_mse": 0.066107,
+            "val_dv_r2": 0.7949,
+            "erank_full": 112.68,
+            "erank_op": 111.04,
+            "erank_res": 188.4,
+            "aniso_op": 0.32833
+          },
+          "combination": {
+            "val_dv_mse": 0.064901,
+            "val_dv_r2": 0.7562,
+            "erank_full": 111.64,
+            "erank_op": 110.34,
+            "erank_res": 179.18,
+            "aniso_op": 0.21207
+          },
+          "rlbench": {
+            "val_dv_mse": 0.085346,
+            "val_dv_r2": 0.7295,
+            "erank_full": 149.93,
+            "erank_op": 148.51,
+            "erank_res": 195.69,
+            "aniso_op": 0.30973
+          }
+        },
+        "mean_val_dv_mse": 0.072118,
+        "mean_val_dv_r2": 0.7602,
+        "pooled_erank_op": 102.23,
+        "pooled_aniso_op": 0.1978,
+        "centroid_cos": {
+          "ch_co": 0.8742,
+          "ch_rl": 0.4394,
+          "co_rl": 0.3512
+        },
+        "cross_dataset_donor_matrix": [
+          [
+            0.6123,
+            0.2961,
+            0.0916
+          ],
+          [
+            0.2639,
+            0.5449,
+            0.1911
+          ],
+          [
+            0.1285,
+            0.1994,
+            0.6721
+          ]
+        ],
+        "cross_dataset_donor_frac": 0.3902,
+        "raw_cosine_donor_matrix": [
+          [
+            0.875,
+            0.1243,
+            0.0007
+          ],
+          [
+            0.3181,
+            0.6804,
+            0.0016
+          ],
+          [
+            0.0082,
+            0.0043,
+            0.9875
+          ]
+        ],
+        "raw_cosine_xds_frac": 0.1524
+      }
+    },
+    {
+      "step": 24138,
+      "elapsed_sec": 2848.1,
+      "train": {
+        "lam_loss": 0.12185,
+        "vid_loss": 0.012747,
+        "reuse_loss": 0.222504,
+        "mean_loss": 0.0,
+        "total_loss": 0.180663,
+        "batch_aniso": 0.21435,
+        "batch_aniso_chain": 0.35625,
+        "batch_aniso_combo": 0.23204,
+        "batch_aniso_rlbench": 0.32183,
+        "batch_centroid_cos_ch_co": 0.8543,
+        "batch_centroid_cos_ch_rl": 0.4376,
+        "batch_centroid_cos_co_rl": 0.372,
+        "lr": 3.227144496522562e-05,
+        "steps_per_sec": 9.01
+      },
+      "val": {
+        "per_dataset": {
+          "chain": {
+            "val_dv_mse": 0.065565,
+            "val_dv_r2": 0.7966,
+            "erank_full": 110.52,
+            "erank_op": 108.96,
+            "erank_res": 186.45,
+            "aniso_op": 0.35045
+          },
+          "combination": {
+            "val_dv_mse": 0.064177,
+            "val_dv_r2": 0.7589,
+            "erank_full": 110.11,
+            "erank_op": 108.86,
+            "erank_res": 177.11,
+            "aniso_op": 0.24122
+          },
+          "rlbench": {
+            "val_dv_mse": 0.084502,
+            "val_dv_r2": 0.7321,
+            "erank_full": 148.25,
+            "erank_op": 146.88,
+            "erank_res": 192.82,
+            "aniso_op": 0.33414
+          }
+        },
+        "mean_val_dv_mse": 0.071415,
+        "mean_val_dv_r2": 0.7625,
+        "pooled_erank_op": 99.17,
+        "pooled_aniso_op": 0.21696,
+        "centroid_cos": {
+          "ch_co": 0.8712,
+          "ch_rl": 0.4433,
+          "co_rl": 0.3718
+        },
+        "cross_dataset_donor_matrix": [
+          [
+            0.6056,
+            0.3002,
+            0.0942
+          ],
+          [
+            0.2671,
+            0.5387,
+            0.1942
+          ],
+          [
+            0.125,
+            0.2001,
+            0.6749
+          ]
+        ],
+        "cross_dataset_donor_frac": 0.3936,
+        "raw_cosine_donor_matrix": [
+          [
+            0.8755,
+            0.124,
+            0.0005
+          ],
+          [
+            0.3122,
+            0.6871,
+            0.0007
+          ],
+          [
+            0.0052,
+            0.0031,
+            0.9917
+          ]
+        ],
+        "raw_cosine_xds_frac": 0.1486
+      }
+    },
+    {
+      "step": 28161,
+      "elapsed_sec": 3302.3,
+      "train": {
+        "lam_loss": 0.120214,
+        "vid_loss": 0.012375,
+        "reuse_loss": 0.220066,
+        "mean_loss": 0.0,
+        "total_loss": 0.178324,
+        "batch_aniso": 0.22442,
+        "batch_aniso_chain": 0.3739,
+        "batch_aniso_combo": 0.24669,
+        "batch_aniso_rlbench": 0.33793,
+        "batch_centroid_cos_ch_co": 0.8555,
+        "batch_centroid_cos_ch_rl": 0.4297,
+        "batch_centroid_cos_co_rl": 0.3629,
+        "lr": 8.422558718106143e-06,
+        "steps_per_sec": 9.01
+      },
+      "val": {
+        "per_dataset": {
+          "chain": {
+            "val_dv_mse": 0.065258,
+            "val_dv_r2": 0.7975,
+            "erank_full": 108.97,
+            "erank_op": 107.46,
+            "erank_res": 185.15,
+            "aniso_op": 0.36484
+          },
+          "combination": {
+            "val_dv_mse": 0.063801,
+            "val_dv_r2": 0.7603,
+            "erank_full": 109.02,
+            "erank_op": 107.81,
+            "erank_res": 175.6,
+            "aniso_op": 0.24969
+          },
+          "rlbench": {
+            "val_dv_mse": 0.084027,
+            "val_dv_r2": 0.7336,
+            "erank_full": 146.9,
+            "erank_op": 145.56,
+            "erank_res": 190.43,
+            "aniso_op": 0.34819
+          }
+        },
+        "mean_val_dv_mse": 0.071029,
+        "mean_val_dv_r2": 0.7638,
+        "pooled_erank_op": 96.14,
+        "pooled_aniso_op": 0.22168,
+        "centroid_cos": {
+          "ch_co": 0.8684,
+          "ch_rl": 0.4211,
+          "co_rl": 0.3427
+        },
+        "cross_dataset_donor_matrix": [
+          [
+            0.6071,
+            0.2961,
+            0.0968
+          ],
+          [
+            0.2676,
+            0.5389,
+            0.1936
+          ],
+          [
+            0.1251,
+            0.1937,
+            0.6812
+          ]
+        ],
+        "cross_dataset_donor_frac": 0.3909,
+        "raw_cosine_donor_matrix": [
+          [
+            0.8836,
+            0.1161,
+            0.0003
+          ],
+          [
+            0.3122,
+            0.6875,
+            0.0003
+          ],
+          [
+            0.0031,
+            0.0022,
+            0.9947
+          ]
+        ],
+        "raw_cosine_xds_frac": 0.1447
+      }
+    },
+    {
+      "step": 32184,
+      "elapsed_sec": 3775.4,
+      "train": {
+        "lam_loss": 0.119317,
+        "vid_loss": 0.012187,
+        "reuse_loss": 0.218827,
+        "mean_loss": 0.0,
+        "total_loss": 0.17707,
+        "batch_aniso": 0.22288,
+        "batch_aniso_chain": 0.37844,
+        "batch_aniso_combo": 0.24836,
+        "batch_aniso_rlbench": 0.34362,
+        "batch_centroid_cos_ch_co": 0.8521,
+        "batch_centroid_cos_ch_rl": 0.4068,
+        "batch_centroid_cos_co_rl": 0.332,
+        "lr": 0.0,
+        "steps_per_sec": 8.7
+      },
+      "val": {
+        "per_dataset": {
+          "chain": {
+            "val_dv_mse": 0.065179,
+            "val_dv_r2": 0.7978,
+            "erank_full": 108.21,
+            "erank_op": 106.72,
+            "erank_res": 184.54,
+            "aniso_op": 0.36846
+          },
+          "combination": {
+            "val_dv_mse": 0.063687,
+            "val_dv_r2": 0.7608,
+            "erank_full": 108.36,
+            "erank_op": 107.16,
+            "erank_res": 174.75,
+            "aniso_op": 0.25139
+          },
+          "rlbench": {
+            "val_dv_mse": 0.083897,
+            "val_dv_r2": 0.7341,
+            "erank_full": 146.25,
+            "erank_op": 144.94,
+            "erank_res": 189.24,
+            "aniso_op": 0.35343
+          }
+        },
+        "mean_val_dv_mse": 0.070921,
+        "mean_val_dv_r2": 0.7642,
+        "pooled_erank_op": 94.66,
+        "pooled_aniso_op": 0.221,
+        "centroid_cos": {
+          "ch_co": 0.8663,
+          "ch_rl": 0.4048,
+          "co_rl": 0.3209
+        },
+        "cross_dataset_donor_matrix": [
+          [
+            0.6073,
+            0.2946,
+            0.0981
+          ],
+          [
+            0.2653,
+            0.5401,
+            0.1945
+          ],
+          [
+            0.1261,
+            0.1923,
+            0.6816
+          ]
+        ],
+        "cross_dataset_donor_frac": 0.3903,
+        "raw_cosine_donor_matrix": [
+          [
+            0.8856,
+            0.1142,
+            0.0002
+          ],
+          [
+            0.3104,
+            0.6893,
+            0.0003
+          ],
+          [
+            0.0023,
+            0.002,
+            0.9957
+          ]
+        ],
+        "raw_cosine_xds_frac": 0.1431
+      }
+    }
+  ]
+}

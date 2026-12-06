@@ -1,0 +1,667 @@
+{
+  "chain": {
+    "dataset": "LIBERO Goal Chain",
+    "train_suites": {
+      "libero_goal_chain_firststep_view": 1050,
+      "libero_goal_chain_secondstep_view": 7300,
+      "libero_goal_chain_selected_inverse_view": 7200
+    },
+    "num_train_tasks": 311,
+    "num_val_tasks": 311,
+    "num_test_tasks": 10,
+    "trajectories": {
+      "train": 13995,
+      "val": 1555,
+      "test": 500,
+      "s5_action_labeled": 700
+    },
+    "rgb_frames": {
+      "train": 3266802,
+      "val": 362537,
+      "test": 159125
+    },
+    "cameras": [
+      "agentview_rgb",
+      "eye_in_hand_rgb"
+    ],
+    "resolution": [
+      128,
+      128
+    ],
+    "image_convention": "opengl",
+    "obs_keys_sample": [
+      "agentview_rgb",
+      "ee_ori",
+      "ee_pos",
+      "ee_states",
+      "eye_in_hand_rgb",
+      "gripper_states",
+      "joint_states"
+    ],
+    "has_depth": false,
+    "has_intrinsics_extrinsics_in_hdf5": false,
+    "cache_paths": {
+      "clip_cache": "/data2/huangxiangyun/project/icl/exp/e9/outputs/dense_clip_cache/frame_features.npy",
+      "motion_cache": "/data2/huangxiangyun/project/icl/exp/e16/outputs/motion_cache/motion_features.npy",
+      "episodes_json": "/data2/huangxiangyun/project/icl/exp/e5/outputs/cache/episodes.json"
+    }
+  },
+  "combination": {
+    "dataset": "LIBERO Spatial Combination",
+    "raw_paths": {
+      "train_full_50demo_dir": "/data2/huangxiangyun/project/icl/bpp/datasets/libero/libero_spatial_selected_combinations_inverse_view",
+      "train_coverage_2demo_dir": "/data2/huangxiangyun/project/icl/bpp/datasets/libero_coverage/libero_spatial_selected_combinations_inverse_view",
+      "test_dir": "/data2/huangxiangyun/project/icl/bpp/datasets/libero/libero_spatial_selected_combinations_view"
+    },
+    "num_train_tasks_total": 164,
+    "num_train_tasks_full_50demo": 134,
+    "num_train_tasks_coverage_2demo_only": 30,
+    "num_test_tasks": 10,
+    "trajectories": {
+      "nominal_target_164x45": 7380,
+      "actual_available_train": 6090,
+      "actual_train_breakdown": {
+        "full_tasks_134x45": 6030,
+        "coverage_tasks_30x2": 60
+      },
+      "raw_disk_full_50demo_total": 6700,
+      "raw_disk_cov_only_total": 60,
+      "val": 670,
+      "test": 500,
+      "s5_action_labeled": 369
+    },
+    "note_on_7380_vs_6090": "On disk, 134 of the 164 training tasks have full 50-demo HDF5 files (45 train + 5 val = 6,030 train + 670 val), while the remaining 30 tasks exist only in `libero_coverage` with 2 demos each (60 train, 0 val). Thus actual unique available training trajectories = 6,090 (vs nominal 164x45 = 7,380). We strictly use the 6,090 real training trajectories without duplication.",
+    "rgb_frames": {
+      "train": 1074136,
+      "val": 118227,
+      "test": 98715
+    },
+    "cameras": [
+      "agentview_rgb",
+      "eye_in_hand_rgb"
+    ],
+    "resolution": [
+      128,
+      128
+    ],
+    "image_convention": "opengl",
+    "obs_keys_sample": [
+      "agentview_rgb",
+      "ee_ori",
+      "ee_pos",
+      "ee_states",
+      "eye_in_hand_rgb",
+      "gripper_states",
+      "joint_states"
+    ],
+    "has_depth": false,
+    "has_intrinsics_extrinsics_in_hdf5": false,
+    "cache_paths": {
+      "clip_cache": "/data2/huangxiangyun/project/icl/exp/e30/outputs/cache/combination/frame_features.npy",
+      "episodes_json": "/data2/huangxiangyun/project/icl/exp/e30/outputs/cache/combination/episodes.json"
+    }
+  },
+  "rlbench": {
+    "dataset": "RLBench-18 PerAct",
+    "archive_root": "/data2/huangxiangyun/project/icl/datasets/rlbench/peract/archives",
+    "num_tasks": 18,
+    "tasks": [
+      "close_jar",
+      "insert_onto_square_peg",
+      "light_bulb_in",
+      "meat_off_grill",
+      "open_drawer",
+      "place_cups",
+      "place_shape_in_shape_sorter",
+      "place_wine_at_rack_location",
+      "push_buttons",
+      "put_groceries_in_cupboard",
+      "put_item_in_drawer",
+      "put_money_in_safe",
+      "reach_and_drag",
+      "slide_block_to_color_target",
+      "stack_blocks",
+      "stack_cups",
+      "sweep_to_dustpan_of_size",
+      "turn_tap"
+    ],
+    "trajectories": {
+      "train": 1800,
+      "val": 450,
+      "test": 450,
+      "total": 2700,
+      "s5_action_labeled": 90
+    },
+    "rgb_frames": {
+      "train": 375567,
+      "val": 95831,
+      "test": 92374
+    },
+    "cameras_in_archive": [
+      "front",
+      "left_shoulder",
+      "overhead",
+      "right_shoulder",
+      "wrist"
+    ],
+    "cameras_used_by_encoder": [
+      "front_rgb",
+      "wrist_rgb"
+    ],
+    "modalities_in_archive": [
+      "depth",
+      "mask",
+      "rgb"
+    ],
+    "resolution": [
+      128,
+      128
+    ],
+    "image_convention": "opencv (upright, no vertical flip)",
+    "camera_intrinsics_extrinsics_depth": {
+      "sample_task": "close_jar",
+      "sample_ep0_obs_len": 173,
+      "misc_keys": [
+        "front_camera_extrinsics",
+        "front_camera_far",
+        "front_camera_intrinsics",
+        "front_camera_near",
+        "left_shoulder_camera_extrinsics",
+        "left_shoulder_camera_far",
+        "left_shoulder_camera_intrinsics",
+        "left_shoulder_camera_near",
+        "overhead_camera_extrinsics",
+        "overhead_camera_far",
+        "overhead_camera_intrinsics",
+        "overhead_camera_near",
+        "right_shoulder_camera_extrinsics",
+        "right_shoulder_camera_far",
+        "right_shoulder_camera_intrinsics",
+        "right_shoulder_camera_near",
+        "wrist_camera_extrinsics",
+        "wrist_camera_far",
+        "wrist_camera_intrinsics",
+        "wrist_camera_near"
+      ],
+      "front_camera_intrinsics_shape": [
+        3,
+        3
+      ],
+      "front_camera_extrinsics_shape": [
+        4,
+        4
+      ],
+      "front_camera_near_far": [
+        0.009999999776482582,
+        4.5
+      ],
+      "wrist_camera_intrinsics_shape": [
+        3,
+        3
+      ],
+      "wrist_camera_extrinsics_shape": [
+        4,
+        4
+      ],
+      "wrist_camera_near_far": [
+        0.009999999776482582,
+        3.5
+      ],
+      "has_depth_pngs": true,
+      "depth_encoding": "24-bit RGB-packed PNG + per-camera near/far in obs.misc"
+    },
+    "corrupt_or_incomplete_episodes": [],
+    "missing_front_or_wrist_episodes": [],
+    "all_1800_train_complete": true,
+    "e18_810_cache_audit": {
+      "cache_dir": "/data2/huangxiangyun/project/icl/exp/e18/outputs/generalization_cache/rlbench_18",
+      "e30_cache_dir": "/data2/huangxiangyun/project/icl/exp/e30/outputs/cache/rlbench",
+      "total_episodes": 810,
+      "by_split": {
+        "train": 270,
+        "val": 270,
+        "test": 270
+      },
+      "num_tasks": 18,
+      "train_ep_index_range": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "val_ep_index_range": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "test_ep_index_range": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "total_frames": 167254,
+      "frames_by_split": {
+        "train": 55862,
+        "val": 56758,
+        "test": 54634
+      }
+    },
+    "unpacked_val_dir": {
+      "path": "/data2/huangxiangyun/project/icl/datasets/rlbench/peract/val",
+      "tasks": [
+        "close_jar",
+        "open_drawer",
+        "place_shape_in_shape_sorter",
+        "push_buttons",
+        "slide_block_to_color_target"
+      ],
+      "num_episodes": 130
+    },
+    "overlap_810_vs_1800": {
+      "e18_total_episodes": 810,
+      "e18_train_episodes": 270,
+      "peract_archive_train_episodes": 1800,
+      "e18_train_subset_of_peract_train": true,
+      "overlap_train_episodes": 270,
+      "overlap_val_episodes": 270,
+      "overlap_test_episodes": 270,
+      "additional_unused_peract_train_episodes": 1530,
+      "explanation": "E18's 810-episode RGB-D cache (`exp/e18/outputs/generalization_cache/rlbench_18`) is a strict prefix subset extracted directly from `datasets/rlbench/peract/archives/{train,val,test}/*.zip`: specifically episode0..episode14 (15 episodes/task x 18 tasks = 270 train + 270 val + 270 test = 810). All 1,800 official PerAct train demos (episode0..episode99 x 18 tasks), 450 val demos, and 450 test demos are intact and verified on disk in `datasets/rlbench/peract/archives/`. E18's 270 train episodes are 100% contained in (overlap=270/270) the 1,800 PerAct train demos; the remaining 1,530 train demos (episode15..episode99 x 18 tasks) are freshly available for E34 Phase B pretraining. In addition, `datasets/rlbench/peract/val/` contains 125 unpacked val episodes (5 tasks x 25 episodes) which are unpacked copies of `archives/val/{task}.zip` and are NEVER used for training."
+    },
+    "per_task_summary": {
+      "close_jar": {
+        "train": {
+          "episodes": 100,
+          "frames": 16622,
+          "e18_overlap": 15
+        },
+        "val": {
+          "episodes": 25,
+          "frames": 4173,
+          "e18_overlap": 15
+        },
+        "test": {
+          "episodes": 25,
+          "frames": 4159,
+          "e18_overlap": 15
+        }
+      },
+      "insert_onto_square_peg": {
+        "train": {
+          "episodes": 100,
+          "frames": 17726,
+          "e18_overlap": 15
+        },
+        "val": {
+          "episodes": 25,
+          "frames": 4308,
+          "e18_overlap": 15
+        },
+        "test": {
+          "episodes": 25,
+          "frames": 4605,
+          "e18_overlap": 15
+        }
+      },
+      "light_bulb_in": {
+        "train": {
+          "episodes": 100,
+          "frames": 23695,
+          "e18_overlap": 15
+        },
+        "val": {
+          "episodes": 25,
+          "frames": 6156,
+          "e18_overlap": 15
+        },
+        "test": {
+          "episodes": 25,
+          "frames": 5888,
+          "e18_overlap": 15
+        }
+      },
+      "meat_off_grill": {
+        "train": {
+          "episodes": 100,
+          "frames": 12503,
+          "e18_overlap": 15
+        },
+        "val": {
+          "episodes": 25,
+          "frames": 3177,
+          "e18_overlap": 15
+        },
+        "test": {
+          "episodes": 25,
+          "frames": 3525,
+          "e18_overlap": 15
+        }
+      },
+      "open_drawer": {
+        "train": {
+          "episodes": 100,
+          "frames": 10872,
+          "e18_overlap": 15
+        },
+        "val": {
+          "episodes": 25,
+          "frames": 2669,
+          "e18_overlap": 15
+        },
+        "test": {
+          "episodes": 25,
+          "frames": 2680,
+          "e18_overlap": 15
+        }
+      },
+      "place_cups": {
+        "train": {
+          "episodes": 100,
+          "frames": 42471,
+          "e18_overlap": 15
+        },
+        "val": {
+          "episodes": 25,
+          "frames": 11343,
+          "e18_overlap": 15
+        },
+        "test": {
+          "episodes": 25,
+          "frames": 9865,
+          "e18_overlap": 15
+        }
+      },
+      "place_shape_in_shape_sorter": {
+        "train": {
+          "episodes": 100,
+          "frames": 16080,
+          "e18_overlap": 15
+        },
+        "val": {
+          "episodes": 25,
+          "frames": 3943,
+          "e18_overlap": 15
+        },
+        "test": {
+          "episodes": 25,
+          "frames": 4108,
+          "e18_overlap": 15
+        }
+      },
+      "place_wine_at_rack_location": {
+        "train": {
+          "episodes": 100,
+          "frames": 19028,
+          "e18_overlap": 15
+        },
+        "val": {
+          "episodes": 25,
+          "frames": 4916,
+          "e18_overlap": 15
+        },
+        "test": {
+          "episodes": 25,
+          "frames": 4796,
+          "e18_overlap": 15
+        }
+      },
+      "push_buttons": {
+        "train": {
+          "episodes": 100,
+          "frames": 10901,
+          "e18_overlap": 15
+        },
+        "val": {
+          "episodes": 25,
+          "frames": 2860,
+          "e18_overlap": 15
+        },
+        "test": {
+          "episodes": 25,
+          "frames": 2486,
+          "e18_overlap": 15
+        }
+      },
+      "put_groceries_in_cupboard": {
+        "train": {
+          "episodes": 100,
+          "frames": 20436,
+          "e18_overlap": 15
+        },
+        "val": {
+          "episodes": 25,
+          "frames": 5214,
+          "e18_overlap": 15
+        },
+        "test": {
+          "episodes": 25,
+          "frames": 5398,
+          "e18_overlap": 15
+        }
+      },
+      "put_item_in_drawer": {
+        "train": {
+          "episodes": 100,
+          "frames": 39712,
+          "e18_overlap": 15
+        },
+        "val": {
+          "episodes": 25,
+          "frames": 9873,
+          "e18_overlap": 15
+        },
+        "test": {
+          "episodes": 25,
+          "frames": 9724,
+          "e18_overlap": 15
+        }
+      },
+      "put_money_in_safe": {
+        "train": {
+          "episodes": 100,
+          "frames": 17441,
+          "e18_overlap": 15
+        },
+        "val": {
+          "episodes": 25,
+          "frames": 4400,
+          "e18_overlap": 15
+        },
+        "test": {
+          "episodes": 25,
+          "frames": 4404,
+          "e18_overlap": 15
+        }
+      },
+      "reach_and_drag": {
+        "train": {
+          "episodes": 100,
+          "frames": 16842,
+          "e18_overlap": 15
+        },
+        "val": {
+          "episodes": 25,
+          "frames": 4133,
+          "e18_overlap": 15
+        },
+        "test": {
+          "episodes": 25,
+          "frames": 4013,
+          "e18_overlap": 15
+        }
+      },
+      "slide_block_to_color_target": {
+        "train": {
+          "episodes": 100,
+          "frames": 15072,
+          "e18_overlap": 15
+        },
+        "val": {
+          "episodes": 25,
+          "frames": 3486,
+          "e18_overlap": 15
+        },
+        "test": {
+          "episodes": 25,
+          "frames": 3444,
+          "e18_overlap": 15
+        }
+      },
+      "stack_blocks": {
+        "train": {
+          "episodes": 100,
+          "frames": 47393,
+          "e18_overlap": 15
+        },
+        "val": {
+          "episodes": 25,
+          "frames": 13101,
+          "e18_overlap": 15
+        },
+        "test": {
+          "episodes": 25,
+          "frames": 10925,
+          "e18_overlap": 15
+        }
+      },
+      "stack_cups": {
+        "train": {
+          "episodes": 100,
+          "frames": 22673,
+          "e18_overlap": 15
+        },
+        "val": {
+          "episodes": 25,
+          "frames": 5499,
+          "e18_overlap": 15
+        },
+        "test": {
+          "episodes": 25,
+          "frames": 5730,
+          "e18_overlap": 15
+        }
+      },
+      "sweep_to_dustpan_of_size": {
+        "train": {
+          "episodes": 100,
+          "frames": 12018,
+          "e18_overlap": 15
+        },
+        "val": {
+          "episodes": 25,
+          "frames": 3063,
+          "e18_overlap": 15
+        },
+        "test": {
+          "episodes": 25,
+          "frames": 2956,
+          "e18_overlap": 15
+        }
+      },
+      "turn_tap": {
+        "train": {
+          "episodes": 100,
+          "frames": 14082,
+          "e18_overlap": 15
+        },
+        "val": {
+          "episodes": 25,
+          "frames": 3517,
+          "e18_overlap": 15
+        },
+        "test": {
+          "episodes": 25,
+          "frames": 3668,
+          "e18_overlap": 15
+        }
+      }
+    },
+    "audit_elapsed_sec": 77.58
+  },
+  "checkpoints": {
+    "e33_B_mean_s42": {
+      "path": "/data2/huangxiangyun/project/icl/exp/e33/outputs/encoders/B_mean/seed_42/last_ema.pt",
+      "step": 32184,
+      "lambda_reuse": 0.25,
+      "lambda_geo_reg": 0.15,
+      "reg_type": "mean_centering",
+      "params": 42547200,
+      "output_shape": [
+        2,
+        4,
+        768
+      ]
+    },
+    "e33_B_mean_s101": {
+      "path": "/data2/huangxiangyun/project/icl/exp/e33/outputs/encoders/B_mean/seed_101/last_ema.pt",
+      "step": 32184,
+      "lambda_reuse": 0.25,
+      "lambda_geo_reg": 0.15,
+      "reg_type": "mean_centering",
+      "params": 42547200,
+      "output_shape": [
+        2,
+        4,
+        768
+      ]
+    },
+    "e33_B_mean_s202": {
+      "path": "/data2/huangxiangyun/project/icl/exp/e33/outputs/encoders/B_mean/seed_202/last_ema.pt",
+      "step": 32184,
+      "lambda_reuse": 0.25,
+      "lambda_geo_reg": 0.15,
+      "reg_type": "mean_centering",
+      "params": 42547200,
+      "output_shape": [
+        2,
+        4,
+        768
+      ]
+    },
+    "e29_B_reuse_s42_init": {
+      "path": "/data2/huangxiangyun/project/icl/exp/e29/outputs/encoders/B_reuse/seed_42/last_ema.pt",
+      "step": 32184,
+      "has_full_model_sd": true,
+      "has_local_encoder_sd": true,
+      "has_reuse_module_sd": true,
+      "config_use_reuse": true,
+      "config_use_compat": false
+    }
+  },
+  "total_audit_sec": 111.55
+}

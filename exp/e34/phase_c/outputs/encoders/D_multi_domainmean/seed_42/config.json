@@ -1,0 +1,42 @@
+{
+  "experiment": "e34_phase_c_ablation",
+  "group": "D_multi_domainmean",
+  "reuse_mode": "cross",
+  "mean_mode": "per_domain",
+  "init_ckpt": "/data2/huangxiangyun/project/icl/exp/e29/outputs/encoders/B_reuse/seed_42/last_ema.pt",
+  "cv_geo_ckpt": "/data2/huangxiangyun/project/icl/exp/e34/outputs/cache/cv_geo_cca_multi.pt",
+  "lambda_vid": 0.25,
+  "lambda_reuse": 0.25,
+  "lambda_mean": 0.1,
+  "allow_cross_dataset_donors": true,
+  "uses_actions": false,
+  "uses_task_or_layout_ids": false,
+  "uses_depth": false,
+  "uses_manual_pairs": false,
+  "dataset_id_usage": "per_domain_mean_loss_only",
+  "dataset_balanced_sampling": true,
+  "batch_size": 256,
+  "batch_splits": {
+    "chain": 86,
+    "combination": 86,
+    "rlbench": 84
+  },
+  "train_episodes": {
+    "chain": 13995,
+    "combination": 6090,
+    "rlbench": 1800,
+    "total": 21885
+  },
+  "total_steps": 32184,
+  "eval_every": 4023,
+  "lr": 0.0002,
+  "weight_decay": 1e-05,
+  "lr_warmup_proportion": 0.05,
+  "rel_warmup_steps": 500,
+  "clip_grad_norm": 0.5,
+  "ema_decay": 0.999,
+  "seed": 42,
+  "encoder_params": 42547200,
+  "trainable_params": 78996481,
+  "device_name": "NVIDIA RTX A6000"
+}
