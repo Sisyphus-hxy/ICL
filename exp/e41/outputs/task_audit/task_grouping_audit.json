@@ -1,0 +1,389 @@
+{
+  "datasets": [
+    "libero_chain",
+    "libero_combination",
+    "rlbench"
+  ],
+  "droid_excluded": true,
+  "total_train_episodes": 10000,
+  "total_val_episodes": 2495,
+  "total_train_tasks": 493,
+  "batch_protocol": {
+    "global_batch_size": 256,
+    "tasks_per_batch": {
+      "libero_chain": 9,
+      "libero_combination": 4,
+      "rlbench": 3
+    },
+    "clips_per_task": 16,
+    "clips_per_dataset": {
+      "libero_chain": 144,
+      "libero_combination": 64,
+      "rlbench": 48
+    },
+    "effective_top_k_donors": 8,
+    "silent_fallback_allowed": false
+  },
+  "per_dataset": {
+    "libero_chain": {
+      "num_train_episodes": 5714,
+      "num_val_episodes": 1555,
+      "num_train_tasks": 311,
+      "num_val_tasks": 311,
+      "train_val_task_overlap": 311,
+      "train_val_episode_overlap": 0,
+      "missing_task_mappings": 0,
+      "single_episode_tasks": 0,
+      "tasks_with_lt_16_eps": 0,
+      "episodes_in_tasks_lt_16_eps": 0,
+      "train_eps_per_task": {
+        "min": 18,
+        "p10": 18.0,
+        "median": 18.0,
+        "mean": 18.37,
+        "max": 19,
+        "histogram": {
+          "18": 195,
+          "19": 116
+        }
+      },
+      "val_eps_per_task": {
+        "min": 5,
+        "median": 5.0,
+        "max": 5,
+        "histogram": {
+          "5": 311
+        }
+      },
+      "cross_layout_stats": {
+        "tasks_spanning_multi_layouts": 311,
+        "min_distinct_layouts_per_task": 18,
+        "mean_distinct_layouts_per_task": 18.37,
+        "max_distinct_layouts_per_task": 19
+      }
+    },
+    "libero_combination": {
+      "num_train_episodes": 2486,
+      "num_val_episodes": 670,
+      "num_train_tasks": 164,
+      "num_val_tasks": 134,
+      "train_val_task_overlap": 134,
+      "train_val_episode_overlap": 0,
+      "missing_task_mappings": 0,
+      "single_episode_tasks": 0,
+      "tasks_with_lt_16_eps": 30,
+      "episodes_in_tasks_lt_16_eps": 60,
+      "train_eps_per_task": {
+        "min": 2,
+        "p10": 2.0,
+        "median": 18.0,
+        "mean": 15.16,
+        "max": 19,
+        "histogram": {
+          "2": 30,
+          "18": 120,
+          "19": 14
+        }
+      },
+      "val_eps_per_task": {
+        "min": 5,
+        "median": 5.0,
+        "max": 5,
+        "histogram": {
+          "5": 134
+        }
+      },
+      "split_group_counts": {
+        "train_full": 2426,
+        "train_cov2": 60
+      },
+      "unseen_test_tasks_count": 10,
+      "train_vs_unseen_test_task_overlap": 0,
+      "val_vs_unseen_test_task_overlap": 0
+    },
+    "rlbench": {
+      "num_train_episodes": 1800,
+      "num_val_episodes": 270,
+      "num_train_tasks": 18,
+      "num_val_tasks": 18,
+      "train_val_task_overlap": 18,
+      "train_val_episode_overlap": 0,
+      "missing_task_mappings": 0,
+      "single_episode_tasks": 0,
+      "tasks_with_lt_16_eps": 0,
+      "episodes_in_tasks_lt_16_eps": 0,
+      "train_eps_per_task": {
+        "min": 100,
+        "p10": 100.0,
+        "median": 100.0,
+        "mean": 100.0,
+        "max": 100,
+        "histogram": {
+          "100": 18
+        }
+      },
+      "val_eps_per_task": {
+        "min": 15,
+        "median": 15.0,
+        "max": 15,
+        "histogram": {
+          "15": 18
+        }
+      }
+    }
+  },
+  "low_episode_groups_lt_16": {
+    "count_tasks": 30,
+    "count_episodes": 60,
+    "pct_of_train_episodes": 0.6,
+    "handling_policy": "Balanced clip sampling across all distinct episodes of the task (8+8 for 2-ep train_cov2 tasks), guaranteeing >= 8 cross-episode same-task donors per query with ZERO cross-task fallback and ZERO same-episode leakage. Task draw weight proportional to episode count ensures exact uniform per-episode draw rate.",
+    "tasks": [
+      {
+        "dataset": "libero_combination",
+        "task_id": 1046,
+        "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_stove",
+        "num_train_episodes": 2,
+        "min_cross_ep_donors_in_batch": 8
+      },
+      {
+        "dataset": "libero_combination",
+        "task_id": 1048,
+        "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_table_center",
+        "num_train_episodes": 2,
+        "min_cross_ep_donors_in_batch": 8
+      },
+      {
+        "dataset": "libero_combination",
+        "task_id": 1049,
+        "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_table_center_2",
+        "num_train_episodes": 2,
+        "min_cross_ep_donors_in_batch": 8
+      },
+      {
+        "dataset": "libero_combination",
+        "task_id": 1050,
+        "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_table_center_3",
+        "num_train_episodes": 2,
+        "min_cross_ep_donors_in_batch": 8
+      },
+      {
+        "dataset": "libero_combination",
+        "task_id": 1051,
+        "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_wooden_cabinet",
+        "num_train_episodes": 2,
+        "min_cross_ep_donors_in_batch": 8
+      },
+      {
+        "dataset": "libero_combination",
+        "task_id": 1052,
+        "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_wooden_cabinet_2",
+        "num_train_episodes": 2,
+        "min_cross_ep_donors_in_batch": 8
+      },
+      {
+        "dataset": "libero_combination",
+        "task_id": 1053,
+        "task_name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_wooden_cabinet_3",
+        "num_train_episodes": 2,
+        "min_cross_ep_donors_in_batch": 8
+      },
+      {
+        "dataset": "libero_combination",
+        "task_id": 1063,
+        "task_name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_ramekin",
+        "num_train_episodes": 2,
+        "min_cross_ep_donors_in_batch": 8
+      },
+      {
+        "dataset": "libero_combination",
+        "task_id": 1068,
+        "task_name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_between_the_plate_and_the_ramekin",
+        "num_train_episodes": 2,
+        "min_cross_ep_donors_in_batch": 8
+      },
+      {
+        "dataset": "libero_combination",
+        "task_id": 1069,
+        "task_name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_between_the_plate_and_the_ramekin_2",
+        "num_train_episodes": 2,
+        "min_cross_ep_donors_in_batch": 8
+      },
+      {
+        "dataset": "libero_combination",
+        "task_id": 1073,
+        "task_name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_next_to_the_plate",
+        "num_train_episodes": 2,
+        "min_cross_ep_donors_in_batch": 8
+      },
+      {
+        "dataset": "libero_combination",
+        "task_id": 1075,
+        "task_name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_cookie_box",
+        "num_train_episodes": 2,
+        "min_cross_ep_donors_in_batch": 8
+      },
+      {
+        "dataset": "libero_combination",
+        "task_id": 1076,
+        "task_name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_cookie_box_2",
+        "num_train_episodes": 2,
+        "min_cross_ep_donors_in_batch": 8
+      },
+      {
+        "dataset": "libero_combination",
+        "task_id": 1079,
+        "task_name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_2",
+        "num_train_episodes": 2,
+        "min_cross_ep_donors_in_batch": 8
+      },
+      {
+        "dataset": "libero_combination",
+        "task_id": 1080,
+        "task_name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_3",
+        "num_train_episodes": 2,
+        "min_cross_ep_donors_in_batch": 8
+      },
+      {
+        "dataset": "libero_combination",
+        "task_id": 1084,
+        "task_name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_stove",
+        "num_train_episodes": 2,
+        "min_cross_ep_donors_in_batch": 8
+      },
+      {
+        "dataset": "libero_combination",
+        "task_id": 1091,
+        "task_name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_between_the_plate_and_the_ramekin_2",
+        "num_train_episodes": 2,
+        "min_cross_ep_donors_in_batch": 8
+      },
+      {
+        "dataset": "libero_combination",
+        "task_id": 1096,
+        "task_name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_next_to_the_plate_2",
+        "num_train_episodes": 2,
+        "min_cross_ep_donors_in_batch": 8
+      },
+      {
+        "dataset": "libero_combination",
+        "task_id": 1103,
+        "task_name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_stove_2",
+        "num_train_episodes": 2,
+        "min_cross_ep_donors_in_batch": 8
+      },
+      {
+        "dataset": "libero_combination",
+        "task_id": 1116,
+        "task_name": "pick_up_the_black_bowl_on_the_plate_and_place_it_on_the_ramekin",
+        "num_train_episodes": 2,
+        "min_cross_ep_donors_in_batch": 8
+      },
+      {
+        "dataset": "libero_combination",
+        "task_id": 1117,
+        "task_name": "pick_up_the_black_bowl_on_the_plate_and_place_it_on_the_ramekin_2",
+        "num_train_episodes": 2,
+        "min_cross_ep_donors_in_batch": 8
+      },
+      {
+        "dataset": "libero_combination",
+        "task_id": 1118,
+        "task_name": "pick_up_the_black_bowl_on_the_plate_and_place_it_on_the_stove",
+        "num_train_episodes": 2,
+        "min_cross_ep_donors_in_batch": 8
+      },
+      {
+        "dataset": "libero_combination",
+        "task_id": 1134,
+        "task_name": "pick_up_the_black_bowl_on_the_stove_and_place_it_next_to_the_plate",
+        "num_train_episodes": 2,
+        "min_cross_ep_donors_in_batch": 8
+      },
+      {
+        "dataset": "libero_combination",
+        "task_id": 1149,
+        "task_name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_next_to_the_plate_3",
+        "num_train_episodes": 2,
+        "min_cross_ep_donors_in_batch": 8
+      },
+      {
+        "dataset": "libero_combination",
+        "task_id": 1150,
+        "task_name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_next_to_the_ramekin",
+        "num_train_episodes": 2,
+        "min_cross_ep_donors_in_batch": 8
+      },
+      {
+        "dataset": "libero_combination",
+        "task_id": 1151,
+        "task_name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_next_to_the_ramekin_2",
+        "num_train_episodes": 2,
+        "min_cross_ep_donors_in_batch": 8
+      },
+      {
+        "dataset": "libero_combination",
+        "task_id": 1152,
+        "task_name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_next_to_the_ramekin_3",
+        "num_train_episodes": 2,
+        "min_cross_ep_donors_in_batch": 8
+      },
+      {
+        "dataset": "libero_combination",
+        "task_id": 1155,
+        "task_name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_2",
+        "num_train_episodes": 2,
+        "min_cross_ep_donors_in_batch": 8
+      },
+      {
+        "dataset": "libero_combination",
+        "task_id": 1157,
+        "task_name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_ramekin",
+        "num_train_episodes": 2,
+        "min_cross_ep_donors_in_batch": 8
+      },
+      {
+        "dataset": "libero_combination",
+        "task_id": 1159,
+        "task_name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_ramekin_3",
+        "num_train_episodes": 2,
+        "min_cross_ep_donors_in_batch": 8
+      }
+    ]
+  },
+  "batch_simulation_500_steps": {
+    "total_queries_checked": 128000,
+    "min_same_task_cross_ep_donors": 8,
+    "mean_same_task_cross_ep_donors": 14.956,
+    "max_same_task_cross_ep_donors": 15,
+    "pct_queries_ge_top_k": 100.0,
+    "sampling_coverage_500_steps": {
+      "libero_chain": {
+        "num_samples": 5714,
+        "num_tasks": 311,
+        "total_draws": 72000,
+        "unique_seen": 5714,
+        "coverage_pct": 100.0,
+        "mean_repeat_rate": 12.6006,
+        "max_draws_single_sample": 25
+      },
+      "libero_combination": {
+        "num_samples": 2486,
+        "num_tasks": 164,
+        "total_draws": 32000,
+        "unique_seen": 2472,
+        "coverage_pct": 99.44,
+        "mean_repeat_rate": 12.8721,
+        "max_draws_single_sample": 32
+      },
+      "rlbench": {
+        "num_samples": 1800,
+        "num_tasks": 18,
+        "total_draws": 24000,
+        "unique_seen": 1800,
+        "coverage_pct": 100.0,
+        "mean_repeat_rate": 13.3333,
+        "max_draws_single_sample": 27
+      }
+    }
+  }
+}

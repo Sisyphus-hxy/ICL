@@ -1,0 +1,291 @@
+{
+  "experiment": "e40_cross_view_behavior_reuse",
+  "diag_8k_rounds": {
+    "round1_cross_ep_nce": [
+      "raw_clip",
+      "e37_0x",
+      "e38_b",
+      "e40_base",
+      "e40_a",
+      "e40_b",
+      "e40_c"
+    ],
+    "round2_zero_repulsion": [
+      "raw_clip",
+      "e37_0x",
+      "e38_b",
+      "e40_base",
+      "e40_a",
+      "e40_b",
+      "e40_c"
+    ],
+    "round3_balanced_v3": [
+      "raw_clip",
+      "e37_0x",
+      "e38_b",
+      "e40_base",
+      "e40_a",
+      "e40_b",
+      "e40_c"
+    ]
+  },
+  "full_24k_models": [
+    "raw_clip",
+    "e37_0x",
+    "e38_b",
+    "e40_base",
+    "e40_a",
+    "e40_b",
+    "e40_c"
+  ],
+  "downstream_and_closed_loop": {
+    "bc_5pct": {
+      "e40_base": {
+        "best_step": 16000,
+        "best_val_mse10": 0.03021,
+        "action7_mae": 0.06236,
+        "grip_acc_pct": 94.35,
+        "align_cos_sim": 0.5852,
+        "wrong_demo_ratio": 1.414,
+        "no_demo_ratio": 2.0
+      },
+      "e40_a": {
+        "best_step": 20000,
+        "best_val_mse10": 0.03058,
+        "action7_mae": 0.06161,
+        "grip_acc_pct": 94.2,
+        "align_cos_sim": 0.6254,
+        "wrong_demo_ratio": 1.357,
+        "no_demo_ratio": 1.924
+      },
+      "e40_b": {
+        "best_step": 8000,
+        "best_val_mse10": 0.03135,
+        "action7_mae": 0.06569,
+        "grip_acc_pct": 93.95,
+        "align_cos_sim": 0.6282,
+        "wrong_demo_ratio": 1.434,
+        "no_demo_ratio": 2.073
+      },
+      "e40_c": {
+        "best_step": 16000,
+        "best_val_mse10": 0.02952,
+        "action7_mae": 0.06178,
+        "grip_acc_pct": 94.52,
+        "align_cos_sim": 0.6217,
+        "wrong_demo_ratio": 1.462,
+        "no_demo_ratio": 2.026
+      }
+    },
+    "closed_loop": {
+      "e40_base": {
+        "default": {
+          "trials": 500,
+          "successes": 103,
+          "sr_pct": 20.6,
+          "fails": {
+            "never_grasped_approach_fail": 51,
+            "grasped_wrong_place_or_drop": 341,
+            "success": 103,
+            "wrong_bowl_grasped": 5
+          }
+        },
+        "shifted": {
+          "trials": 500,
+          "successes": 69,
+          "sr_pct": 13.8,
+          "fails": {
+            "success": 69,
+            "grasped_wrong_place_or_drop": 390,
+            "never_grasped_approach_fail": 37,
+            "wrong_bowl_grasped": 4
+          }
+        },
+        "counterfactual": {
+          "trials": 200,
+          "successes": 2,
+          "sr_pct": 1.0,
+          "fails": {
+            "never_grasped_approach_fail": 113,
+            "wrong_bowl_grasped": 39,
+            "grasped_wrong_place_or_drop": 46,
+            "success": 2
+          }
+        },
+        "no_demo": {
+          "trials": 200,
+          "successes": 7,
+          "sr_pct": 3.5,
+          "fails": {
+            "wrong_bowl_grasped": 74,
+            "grasped_wrong_place_or_drop": 65,
+            "never_grasped_approach_fail": 54,
+            "success": 7
+          }
+        },
+        "def_shf_pct": 17.2
+      },
+      "e40_a": {
+        "default": {
+          "trials": 500,
+          "successes": 102,
+          "sr_pct": 20.4,
+          "fails": {
+            "grasped_wrong_place_or_drop": 347,
+            "success": 102,
+            "never_grasped_approach_fail": 49,
+            "wrong_bowl_grasped": 2
+          }
+        },
+        "shifted": {
+          "trials": 500,
+          "successes": 93,
+          "sr_pct": 18.6,
+          "fails": {
+            "success": 93,
+            "grasped_wrong_place_or_drop": 349,
+            "never_grasped_approach_fail": 54,
+            "wrong_bowl_grasped": 4
+          }
+        },
+        "counterfactual": {
+          "trials": 200,
+          "successes": 1,
+          "sr_pct": 0.5,
+          "fails": {
+            "never_grasped_approach_fail": 108,
+            "wrong_bowl_grasped": 35,
+            "grasped_wrong_place_or_drop": 56,
+            "success": 1
+          }
+        },
+        "no_demo": {
+          "trials": 200,
+          "successes": 8,
+          "sr_pct": 4.0,
+          "fails": {
+            "wrong_bowl_grasped": 56,
+            "never_grasped_approach_fail": 61,
+            "grasped_wrong_place_or_drop": 75,
+            "success": 8
+          }
+        },
+        "def_shf_pct": 19.5
+      },
+      "e40_b": {
+        "default": {
+          "trials": 500,
+          "successes": 106,
+          "sr_pct": 21.2,
+          "fails": {
+            "grasped_wrong_place_or_drop": 342,
+            "success": 106,
+            "never_grasped_approach_fail": 48,
+            "wrong_bowl_grasped": 4
+          }
+        },
+        "shifted": {
+          "trials": 500,
+          "successes": 107,
+          "sr_pct": 21.4,
+          "fails": {
+            "grasped_wrong_place_or_drop": 350,
+            "success": 107,
+            "never_grasped_approach_fail": 36,
+            "wrong_bowl_grasped": 7
+          }
+        },
+        "counterfactual": {
+          "trials": 200,
+          "successes": 1,
+          "sr_pct": 0.5,
+          "fails": {
+            "never_grasped_approach_fail": 111,
+            "wrong_bowl_grasped": 34,
+            "grasped_wrong_place_or_drop": 54,
+            "success": 1
+          }
+        },
+        "no_demo": {
+          "trials": 200,
+          "successes": 8,
+          "sr_pct": 4.0,
+          "fails": {
+            "wrong_bowl_grasped": 57,
+            "grasped_wrong_place_or_drop": 59,
+            "never_grasped_approach_fail": 76,
+            "success": 8
+          }
+        },
+        "def_shf_pct": 21.3
+      },
+      "e40_c": {
+        "default": {
+          "trials": 500,
+          "successes": 111,
+          "sr_pct": 22.2,
+          "fails": {
+            "grasped_wrong_place_or_drop": 339,
+            "success": 111,
+            "never_grasped_approach_fail": 45,
+            "wrong_bowl_grasped": 5
+          }
+        },
+        "shifted": {
+          "trials": 500,
+          "successes": 92,
+          "sr_pct": 18.4,
+          "fails": {
+            "grasped_wrong_place_or_drop": 361,
+            "success": 92,
+            "never_grasped_approach_fail": 41,
+            "wrong_bowl_grasped": 6
+          }
+        },
+        "counterfactual": {
+          "trials": 200,
+          "successes": 2,
+          "sr_pct": 1.0,
+          "fails": {
+            "never_grasped_approach_fail": 113,
+            "wrong_bowl_grasped": 33,
+            "grasped_wrong_place_or_drop": 52,
+            "success": 2
+          }
+        },
+        "no_demo": {
+          "trials": 200,
+          "successes": 4,
+          "sr_pct": 2.0,
+          "fails": {
+            "wrong_bowl_grasped": 62,
+            "grasped_wrong_place_or_drop": 66,
+            "never_grasped_approach_fail": 68,
+            "success": 4
+          }
+        },
+        "def_shf_pct": 20.3
+      }
+    },
+    "references": {
+      "e37_0x": {
+        "bc_mse10": 0.03049,
+        "bc_grip": 94.17,
+        "default": 20.2,
+        "shifted": 18.4,
+        "def_shf": 19.3,
+        "cf": 0.5,
+        "no_demo": 4.0
+      },
+      "e38_b": {
+        "bc_mse10": 0.03059,
+        "bc_grip": 94.15,
+        "default": 25.0,
+        "shifted": 22.8,
+        "def_shf": 23.9,
+        "cf": 0.5,
+        "no_demo": 1.0
+      }
+    }
+  }
+}

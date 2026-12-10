@@ -1,0 +1,161 @@
+{
+  "manifest": {
+    "total_train_samples": 60000,
+    "total_val_samples": 5495,
+    "train_counts": {
+      "droid": 50000,
+      "droid_underlying_episodes": 25000,
+      "droid_left_wrist": 25000,
+      "droid_right_wrist": 25000,
+      "libero_gen_total": 8200,
+      "libero_chain": 5714,
+      "libero_combination": 2486,
+      "rlbench": 1800,
+      "total": 60000
+    },
+    "val_counts": {
+      "droid": 3000,
+      "droid_underlying_episodes": 1500,
+      "libero_chain": 1555,
+      "libero_combination": 670,
+      "rlbench": 270
+    },
+    "anti_leakage": {
+      "train_val_episode_overlap": 0,
+      "droid_shared_episode_id_verified": true,
+      "uses_actions_or_labels_in_training": false
+    },
+    "droid_meta_filter": {
+      "total_raw_episodes": 95658,
+      "dropped_short_or_long": 1306,
+      "dropped_desync": 0,
+      "dropped_no_action_label": 226,
+      "dropped_len_mismatch": 0,
+      "meta_clean_episodes": 94126
+    },
+    "droid_visual_audit": {
+      "candidates_scanned": 26500,
+      "dropped_nonfinite": 0,
+      "dropped_zero_norm": 0,
+      "dropped_static_cam": 0,
+      "dropped_duplicate": 0,
+      "verified_train": 25000,
+      "verified_val": 1500
+    },
+    "elapsed_sec": 697.1
+  },
+  "repr_eval_highlights": {
+    "e37_stage1_E0": {
+      "chain_xsc_map": 15.07,
+      "chain_xobj_map": 11.75,
+      "chain_hn_auroc": 0.59045,
+      "unseen_hn_auroc": 0.1366,
+      "chain_act_r2": 0.84782,
+      "combo_act_r2": 0.7663,
+      "rlb_vel_r2": 0.7316,
+      "pooled_erank": 121.36,
+      "pooled_aniso": 0.3369,
+      "pooled_xds_knn1": 1.52,
+      "droid_lr_r1": 100.0,
+      "droid_lr_margin": 0.4897,
+      "droid_sym_util_spearman": 0.0312
+    },
+    "e37_ablation_lam_only": {
+      "chain_xsc_map": 11.386,
+      "chain_xobj_map": 9.374,
+      "chain_hn_auroc": 0.55305,
+      "unseen_hn_auroc": 0.1305,
+      "chain_act_r2": 0.81747,
+      "combo_act_r2": 0.7669,
+      "rlb_vel_r2": 0.7631,
+      "pooled_erank": 254.97,
+      "pooled_aniso": 0.22091,
+      "pooled_xds_knn1": 2.05,
+      "droid_lr_r1": 100.0,
+      "droid_lr_margin": 0.4454,
+      "droid_sym_util_spearman": 0.0492
+    },
+    "e37_ablation_lam_reuse": {
+      "chain_xsc_map": 17.856,
+      "chain_xobj_map": 12.962,
+      "chain_hn_auroc": 0.68939,
+      "unseen_hn_auroc": 0.11529,
+      "chain_act_r2": 0.86761,
+      "combo_act_r2": 0.7862,
+      "rlb_vel_r2": 0.779,
+      "pooled_erank": 166.4,
+      "pooled_aniso": 0.2177,
+      "pooled_xds_knn1": 1.15,
+      "droid_lr_r1": 100.0,
+      "droid_lr_margin": 0.4753,
+      "droid_sym_util_spearman": 0.1718
+    },
+    "e37_full_metric": {
+      "chain_xsc_map": 8.669,
+      "chain_xobj_map": 7.518,
+      "chain_hn_auroc": 0.62394,
+      "unseen_hn_auroc": 0.31853,
+      "chain_act_r2": 0.85737,
+      "combo_act_r2": 0.7794,
+      "rlb_vel_r2": 0.7761,
+      "pooled_erank": 26.17,
+      "pooled_aniso": 0.03167,
+      "pooled_xds_knn1": 9.57,
+      "droid_lr_r1": 99.75,
+      "droid_lr_margin": 0.8257,
+      "droid_sym_util_spearman": 0.4129
+    },
+    "e37_ablation_no_anchor": {
+      "chain_xsc_map": 7.965,
+      "chain_xobj_map": 6.235,
+      "chain_hn_auroc": 0.55208,
+      "unseen_hn_auroc": 0.41472,
+      "chain_act_r2": 0.79869,
+      "combo_act_r2": 0.7329,
+      "rlb_vel_r2": 0.7176,
+      "pooled_erank": 12.86,
+      "pooled_aniso": 0.1821,
+      "pooled_xds_knn1": 3.38,
+      "droid_lr_r1": 95.75,
+      "droid_lr_margin": 0.7043,
+      "droid_sym_util_spearman": 0.0777
+    }
+  },
+  "closed_loop_combination": {
+    "e37_full_metric": {
+      "default": 0.222,
+      "shifted": 0.188,
+      "counterfactual": 0.0,
+      "no_demo": 0.015
+    },
+    "e37_ablation_lam_reuse": {
+      "default": 0.202,
+      "shifted": 0.184,
+      "counterfactual": 0.005,
+      "no_demo": 0.04
+    },
+    "e37_ablation_lam_only": {
+      "default": 0.17,
+      "shifted": 0.174,
+      "counterfactual": 0.015,
+      "no_demo": 0.03
+    }
+  },
+  "closed_loop_rlbench": {
+    "e37_full_metric": {
+      "success_rate": 0.016666666666666666,
+      "successes": 3,
+      "trials": 180
+    },
+    "e37_ablation_lam_reuse": {
+      "success_rate": 0.005555555555555556,
+      "successes": 1,
+      "trials": 180
+    },
+    "e37_ablation_lam_only": {
+      "success_rate": 0.005555555555555556,
+      "successes": 1,
+      "trials": 180
+    }
+  }
+}
