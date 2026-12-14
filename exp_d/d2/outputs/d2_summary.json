@@ -1,0 +1,2281 @@
+{
+  "seed": 42,
+  "stage1_shared": {
+    "experiment": "d2_dino_spatial_behavior_encoder",
+    "run_name": "stage1_shared",
+    "stage": "stage1",
+    "variant": null,
+    "sampling": "random",
+    "reuse_active": false,
+    "top_k_donors": 16,
+    "global_router_only": true,
+    "hard_task_mask": false,
+    "metric_loss_enabled": false,
+    "dynamic_input_enabled": false,
+    "dynamic_target_enabled": true,
+    "static_alpha": 0.5,
+    "uses_clip_e0": false,
+    "seed": 42,
+    "start_step": 0,
+    "stop_step": 4000,
+    "total_steps": 16000,
+    "stage1_end": 4000,
+    "stage2_end": 8000,
+    "batch_size_global": 256,
+    "world_size": 2,
+    "encoder_params": 42573312,
+    "total_trainable_params": 54626753,
+    "num_spatial_tokens": 32,
+    "embed_dim": 768,
+    "anchor_e0_sha256": "7da3f4dfc0de06bb",
+    "target_y_rms": 0.725292,
+    "lr": 0.0002,
+    "weight_decay": 0.01,
+    "ema_decay": 0.999,
+    "device_name": "2x NVIDIA RTX A6000"
+  },
+  "resources": {
+    "dino4_base": {
+      "label": "DINO-4 Base (D1 Single)",
+      "encoder_params": 7400064,
+      "policy_params": 37575147,
+      "tokens_per_chunk": 4,
+      "combo_max_mem_tokens": 92,
+      "chain_max_mem_tokens": 144,
+      "pretrain_peak_vram_gib": 51.69,
+      "combo_policy_vram_gib": 5.54,
+      "chain_policy_vram_gib": 10.0
+    },
+    "dino32_base": {
+      "label": "DINO-32 Base",
+      "encoder_params": 42573312,
+      "policy_params": 37539051,
+      "tokens_per_chunk": 32,
+      "combo_max_mem_tokens": 736,
+      "chain_max_mem_tokens": 1152,
+      "pretrain_peak_vram_gib": 59.48,
+      "combo_policy_vram_gib": 11.51,
+      "chain_policy_vram_gib": 18.49
+    },
+    "dino32_e38b": {
+      "label": "DINO-32 E38-B",
+      "encoder_params": 42573312,
+      "policy_params": 37539051,
+      "tokens_per_chunk": 32,
+      "combo_max_mem_tokens": 736,
+      "chain_max_mem_tokens": 1152,
+      "pretrain_peak_vram_gib": 60.9,
+      "combo_policy_vram_gib": 11.51,
+      "chain_policy_vram_gib": 18.49
+    },
+    "dino32_e38b_e41": {
+      "label": "DINO-32 E38-B + E41",
+      "encoder_params": 42573312,
+      "policy_params": 37539051,
+      "tokens_per_chunk": 32,
+      "combo_max_mem_tokens": 736,
+      "chain_max_mem_tokens": 1152,
+      "pretrain_peak_vram_gib": 60.9,
+      "combo_policy_vram_gib": 11.51,
+      "chain_policy_vram_gib": 18.49
+    }
+  },
+  "pretrain": {
+    "dino4_base": {
+      "metrics": {
+        "config": {
+          "arm": "single",
+          "arm_name": "d1_4x4_parity_single",
+          "use_cross_reuse": false,
+          "seed": 42,
+          "total_steps": 16000,
+          "batch_trajs": 256,
+          "chunks_per_step": 512,
+          "dropout": 0.0,
+          "lr": 0.0003,
+          "min_lr": 1e-05,
+          "warmup_steps": 500,
+          "weight_decay": 0.01,
+          "grad_clip": 1.0,
+          "ema_decay": 0.999,
+          "lambda_var": 1.0,
+          "lambda_cov": 0.04,
+          "lambda_self_dyn": 1.0,
+          "lambda_inv_dyn": 1.0,
+          "lambda_x_reuse": 0.0,
+          "lambda_neg_margin": 0.0,
+          "lambda_proj_nce": 0.0,
+          "queue_size": 0,
+          "top_k_borrow": 0,
+          "retr_temp": 0.0,
+          "neg_max_cos_q": 0.0,
+          "neg_margin": 0.0,
+          "encoder_params": 7400064,
+          "aux_params": 21247488,
+          "total_train_eps": 20085,
+          "total_train_pairs": 260614,
+          "uses_actions": false,
+          "uses_task_labels": false,
+          "device_name": "NVIDIA RTX 6000D"
+        },
+        "elapsed_sec": 332.0,
+        "peak_vram_gib": 51.69,
+        "history": [
+          {
+            "step": 500,
+            "elapsed_sec": 17.2,
+            "it_per_sec": 39.58,
+            "lr": 0.0003,
+            "peak_vram_gib": 51.69,
+            "total": 1.34624,
+            "l_vic": 1.15111,
+            "l_self_dyn": 0.11886,
+            "l_inv_dyn": 0.07627,
+            "std_ctx": 0.6729,
+            "std_op": 0.3656
+          },
+          {
+            "step": 1000,
+            "elapsed_sec": 27.5,
+            "it_per_sec": 48.6,
+            "lr": 0.0002992560518918248,
+            "peak_vram_gib": 51.69,
+            "total": 0.92105,
+            "l_vic": 0.59149,
+            "l_self_dyn": 0.19314,
+            "l_inv_dyn": 0.13642,
+            "std_ctx": 0.9652,
+            "std_op": 0.7203
+          },
+          {
+            "step": 1500,
+            "elapsed_sec": 37.6,
+            "it_per_sec": 49.4,
+            "lr": 0.00029703184148161167,
+            "peak_vram_gib": 51.69,
+            "total": 0.76863,
+            "l_vic": 0.47075,
+            "l_self_dyn": 0.17495,
+            "l_inv_dyn": 0.12293,
+            "std_ctx": 0.9879,
+            "std_op": 0.8357
+          },
+          {
+            "step": 2000,
+            "elapsed_sec": 47.7,
+            "it_per_sec": 49.38,
+            "lr": 0.00029335019217800707,
+            "peak_vram_gib": 51.69,
+            "total": 0.66846,
+            "l_vic": 0.39659,
+            "l_self_dyn": 0.16413,
+            "l_inv_dyn": 0.10775,
+            "std_ctx": 0.9995,
+            "std_op": 0.8934
+          },
+          {
+            "step": 2500,
+            "elapsed_sec": 57.8,
+            "it_per_sec": 49.75,
+            "lr": 0.0002882488826849334,
+            "peak_vram_gib": 51.69,
+            "total": 0.5975,
+            "l_vic": 0.34862,
+            "l_self_dyn": 0.15294,
+            "l_inv_dyn": 0.09593,
+            "std_ctx": 1.0061,
+            "std_op": 0.9259
+          },
+          {
+            "step": 3000,
+            "elapsed_sec": 67.9,
+            "it_per_sec": 49.35,
+            "lr": 0.00028178025934096437,
+            "peak_vram_gib": 51.69,
+            "total": 0.54983,
+            "l_vic": 0.3197,
+            "l_self_dyn": 0.14331,
+            "l_inv_dyn": 0.08682,
+            "std_ctx": 1.0102,
+            "std_op": 0.9433
+          },
+          {
+            "step": 3500,
+            "elapsed_sec": 78.0,
+            "it_per_sec": 49.47,
+            "lr": 0.00027401069897505507,
+            "peak_vram_gib": 51.69,
+            "total": 0.50881,
+            "l_vic": 0.29651,
+            "l_self_dyn": 0.13328,
+            "l_inv_dyn": 0.07902,
+            "std_ctx": 1.0123,
+            "std_op": 0.9548
+          },
+          {
+            "step": 4000,
+            "elapsed_sec": 88.2,
+            "it_per_sec": 49.19,
+            "lr": 0.00026501992779045467,
+            "peak_vram_gib": 51.69,
+            "total": 0.4811,
+            "l_vic": 0.28185,
+            "l_self_dyn": 0.12611,
+            "l_inv_dyn": 0.07314,
+            "std_ctx": 1.0151,
+            "std_op": 0.9626
+          },
+          {
+            "step": 4500,
+            "elapsed_sec": 98.3,
+            "it_per_sec": 49.39,
+            "lr": 0.00025490020326597454,
+            "peak_vram_gib": 51.69,
+            "total": 0.45102,
+            "l_vic": 0.2664,
+            "l_self_dyn": 0.11739,
+            "l_inv_dyn": 0.06724,
+            "std_ctx": 1.0154,
+            "std_op": 0.9688
+          },
+          {
+            "step": 5000,
+            "elapsed_sec": 108.6,
+            "it_per_sec": 48.76,
+            "lr": 0.00024375536746941111,
+            "peak_vram_gib": 51.69,
+            "total": 0.42816,
+            "l_vic": 0.25559,
+            "l_self_dyn": 0.11003,
+            "l_inv_dyn": 0.06254,
+            "std_ctx": 1.0172,
+            "std_op": 0.9741
+          },
+          {
+            "step": 5500,
+            "elapsed_sec": 118.7,
+            "it_per_sec": 49.45,
+            "lr": 0.00023169978149740952,
+            "peak_vram_gib": 51.69,
+            "total": 0.41092,
+            "l_vic": 0.24752,
+            "l_self_dyn": 0.10435,
+            "l_inv_dyn": 0.05905,
+            "std_ctx": 1.0183,
+            "std_op": 0.9777
+          },
+          {
+            "step": 6000,
+            "elapsed_sec": 128.9,
+            "it_per_sec": 49.1,
+            "lr": 0.00021885715197585698,
+            "peak_vram_gib": 51.69,
+            "total": 0.39445,
+            "l_vic": 0.23995,
+            "l_self_dyn": 0.09882,
+            "l_inv_dyn": 0.05568,
+            "std_ctx": 1.0189,
+            "std_op": 0.9805
+          },
+          {
+            "step": 6500,
+            "elapsed_sec": 139.0,
+            "it_per_sec": 49.23,
+            "lr": 0.00020535926166249892,
+            "peak_vram_gib": 51.69,
+            "total": 0.37739,
+            "l_vic": 0.23216,
+            "l_self_dyn": 0.09262,
+            "l_inv_dyn": 0.05262,
+            "std_ctx": 1.0191,
+            "std_op": 0.9835
+          },
+          {
+            "step": 7000,
+            "elapsed_sec": 149.1,
+            "it_per_sec": 49.75,
+            "lr": 0.00019134461717751445,
+            "peak_vram_gib": 51.69,
+            "total": 0.36597,
+            "l_vic": 0.22739,
+            "l_self_dyn": 0.08845,
+            "l_inv_dyn": 0.05014,
+            "std_ctx": 1.0202,
+            "std_op": 0.9858
+          },
+          {
+            "step": 7500,
+            "elapsed_sec": 159.1,
+            "it_per_sec": 49.95,
+            "lr": 0.0001769570277381636,
+            "peak_vram_gib": 51.69,
+            "total": 0.35436,
+            "l_vic": 0.22234,
+            "l_self_dyn": 0.08403,
+            "l_inv_dyn": 0.04799,
+            "std_ctx": 1.0203,
+            "std_op": 0.9875
+          },
+          {
+            "step": 8000,
+            "elapsed_sec": 169.3,
+            "it_per_sec": 49.26,
+            "lr": 0.00016234412948161331,
+            "peak_vram_gib": 51.69,
+            "total": 0.34353,
+            "l_vic": 0.21764,
+            "l_self_dyn": 0.08,
+            "l_inv_dyn": 0.04588,
+            "std_ctx": 1.0205,
+            "std_op": 0.9888
+          },
+          {
+            "step": 8500,
+            "elapsed_sec": 179.4,
+            "it_per_sec": 49.09,
+            "lr": 0.00014765587051838666,
+            "peak_vram_gib": 51.69,
+            "total": 0.33449,
+            "l_vic": 0.21359,
+            "l_self_dyn": 0.07658,
+            "l_inv_dyn": 0.04431,
+            "std_ctx": 1.0218,
+            "std_op": 0.9909
+          },
+          {
+            "step": 9000,
+            "elapsed_sec": 189.5,
+            "it_per_sec": 49.79,
+            "lr": 0.0001330429722618364,
+            "peak_vram_gib": 51.69,
+            "total": 0.32443,
+            "l_vic": 0.20923,
+            "l_self_dyn": 0.07273,
+            "l_inv_dyn": 0.04247,
+            "std_ctx": 1.0217,
+            "std_op": 0.9928
+          },
+          {
+            "step": 9500,
+            "elapsed_sec": 199.6,
+            "it_per_sec": 49.64,
+            "lr": 0.00011865538282248548,
+            "peak_vram_gib": 51.69,
+            "total": 0.31645,
+            "l_vic": 0.20597,
+            "l_self_dyn": 0.06944,
+            "l_inv_dyn": 0.04104,
+            "std_ctx": 1.0218,
+            "std_op": 0.9941
+          },
+          {
+            "step": 10000,
+            "elapsed_sec": 209.6,
+            "it_per_sec": 49.74,
+            "lr": 0.00010464073833750106,
+            "peak_vram_gib": 51.69,
+            "total": 0.30836,
+            "l_vic": 0.20223,
+            "l_self_dyn": 0.06629,
+            "l_inv_dyn": 0.03984,
+            "std_ctx": 1.0222,
+            "std_op": 0.9955
+          },
+          {
+            "step": 10500,
+            "elapsed_sec": 220.1,
+            "it_per_sec": 47.56,
+            "lr": 9.1142848024143e-05,
+            "peak_vram_gib": 51.69,
+            "total": 0.30271,
+            "l_vic": 0.20083,
+            "l_self_dyn": 0.06339,
+            "l_inv_dyn": 0.03849,
+            "std_ctx": 1.0228,
+            "std_op": 0.9963
+          },
+          {
+            "step": 11000,
+            "elapsed_sec": 230.5,
+            "it_per_sec": 48.27,
+            "lr": 7.830021850259048e-05,
+            "peak_vram_gib": 51.69,
+            "total": 0.29427,
+            "l_vic": 0.19597,
+            "l_self_dyn": 0.06087,
+            "l_inv_dyn": 0.03742,
+            "std_ctx": 1.0222,
+            "std_op": 0.9971
+          },
+          {
+            "step": 11500,
+            "elapsed_sec": 240.7,
+            "it_per_sec": 49.1,
+            "lr": 6.624463253058887e-05,
+            "peak_vram_gib": 51.69,
+            "total": 0.28888,
+            "l_vic": 0.19415,
+            "l_self_dyn": 0.05832,
+            "l_inv_dyn": 0.03641,
+            "std_ctx": 1.022,
+            "std_op": 0.9977
+          },
+          {
+            "step": 12000,
+            "elapsed_sec": 250.9,
+            "it_per_sec": 49.08,
+            "lr": 5.5099796734025436e-05,
+            "peak_vram_gib": 51.69,
+            "total": 0.28349,
+            "l_vic": 0.19199,
+            "l_self_dyn": 0.05609,
+            "l_inv_dyn": 0.03542,
+            "std_ctx": 1.0222,
+            "std_op": 0.9988
+          },
+          {
+            "step": 12500,
+            "elapsed_sec": 261.0,
+            "it_per_sec": 49.46,
+            "lr": 4.498007220954532e-05,
+            "peak_vram_gib": 51.69,
+            "total": 0.27842,
+            "l_vic": 0.18972,
+            "l_self_dyn": 0.05401,
+            "l_inv_dyn": 0.03469,
+            "std_ctx": 1.0219,
+            "std_op": 0.9994
+          },
+          {
+            "step": 13000,
+            "elapsed_sec": 271.0,
+            "it_per_sec": 49.69,
+            "lr": 3.598930102494497e-05,
+            "peak_vram_gib": 51.69,
+            "total": 0.27463,
+            "l_vic": 0.1878,
+            "l_self_dyn": 0.05272,
+            "l_inv_dyn": 0.03411,
+            "std_ctx": 1.0221,
+            "std_op": 0.9999
+          },
+          {
+            "step": 13500,
+            "elapsed_sec": 281.1,
+            "it_per_sec": 49.83,
+            "lr": 2.8219740659035597e-05,
+            "peak_vram_gib": 51.69,
+            "total": 0.27244,
+            "l_vic": 0.1874,
+            "l_self_dyn": 0.05139,
+            "l_inv_dyn": 0.03365,
+            "std_ctx": 1.0221,
+            "std_op": 1.0003
+          },
+          {
+            "step": 14000,
+            "elapsed_sec": 291.3,
+            "it_per_sec": 48.82,
+            "lr": 2.1751117315066562e-05,
+            "peak_vram_gib": 51.69,
+            "total": 0.26934,
+            "l_vic": 0.18633,
+            "l_self_dyn": 0.04998,
+            "l_inv_dyn": 0.03304,
+            "std_ctx": 1.0216,
+            "std_op": 1.0002
+          },
+          {
+            "step": 14500,
+            "elapsed_sec": 301.5,
+            "it_per_sec": 49.33,
+            "lr": 1.6649807821992922e-05,
+            "peak_vram_gib": 51.69,
+            "total": 0.26576,
+            "l_vic": 0.18418,
+            "l_self_dyn": 0.04903,
+            "l_inv_dyn": 0.03255,
+            "std_ctx": 1.0217,
+            "std_op": 1.0015
+          },
+          {
+            "step": 15000,
+            "elapsed_sec": 311.7,
+            "it_per_sec": 48.77,
+            "lr": 1.2968158518388301e-05,
+            "peak_vram_gib": 51.69,
+            "total": 0.26532,
+            "l_vic": 0.18485,
+            "l_self_dyn": 0.04823,
+            "l_inv_dyn": 0.03224,
+            "std_ctx": 1.0215,
+            "std_op": 1.0008
+          },
+          {
+            "step": 15500,
+            "elapsed_sec": 321.9,
+            "it_per_sec": 49.39,
+            "lr": 1.0743948108175205e-05,
+            "peak_vram_gib": 51.69,
+            "total": 0.26326,
+            "l_vic": 0.18331,
+            "l_self_dyn": 0.04774,
+            "l_inv_dyn": 0.03221,
+            "std_ctx": 1.0216,
+            "std_op": 1.0007
+          },
+          {
+            "step": 16000,
+            "elapsed_sec": 332.0,
+            "it_per_sec": 49.49,
+            "lr": 1e-05,
+            "peak_vram_gib": 51.69,
+            "total": 0.26311,
+            "l_vic": 0.18349,
+            "l_self_dyn": 0.04756,
+            "l_inv_dyn": 0.03206,
+            "std_ctx": 1.0213,
+            "std_op": 1.0013
+          }
+        ]
+      },
+      "gate": {
+        "arm_name": "d1_4x4_parity_single",
+        "all_gates_passed": true,
+        "gate_checks": {
+          "parity_err_ok": true,
+          "static_err_ok": true,
+          "std_ctx_ok": true,
+          "std_op_ok": true,
+          "erank_op_ok": true
+        },
+        "max_parity_err_l2": 0.0,
+        "max_static_err_l2": 0.0,
+        "eval_std_ctx_pooled": 1.0158,
+        "eval_std_op_pooled": 0.9617,
+        "eval_std_ctx_combo": 1.0229,
+        "eval_std_op_combo": 0.9774,
+        "erank_op_cov": 194.5,
+        "erank_op_svd": 372.78,
+        "erank_ctx_cov": 238.11,
+        "erank_op_combo_cov": 132.69,
+        "xray_combo_test_to_val": {
+          "z_ctx": {
+            "pick_a_at1": 99.4,
+            "pick_a_at5": 99.8,
+            "trans_b_at1": 0.4,
+            "trans_b_at5": 1.8,
+            "trans_a_leak": 70.8,
+            "place_b_at1": 32.6,
+            "place_b_at5": 65.0,
+            "place_a_leak": 16.4
+          },
+          "z_op": {
+            "pick_a_at1": 98.4,
+            "pick_a_at5": 99.0,
+            "trans_b_at1": 0.8,
+            "trans_b_at5": 4.2,
+            "trans_a_leak": 77.6,
+            "place_b_at1": 23.8,
+            "place_b_at5": 51.2,
+            "place_a_leak": 19.2
+          }
+        },
+        "xray_combo_val_loo": {
+          "z_ctx": {
+            "pick_a_at1": 99.25,
+            "pick_a_at5": 99.85,
+            "trans_b_at1": 21.04,
+            "trans_b_at5": 62.39,
+            "trans_a_leak": 89.7,
+            "place_b_at1": 42.69,
+            "place_b_at5": 78.81,
+            "place_a_leak": 60.6
+          },
+          "z_op": {
+            "pick_a_at1": 99.1,
+            "pick_a_at5": 99.7,
+            "trans_b_at1": 22.99,
+            "trans_b_at5": 61.79,
+            "trans_a_leak": 90.9,
+            "place_b_at1": 35.07,
+            "place_b_at5": 71.94,
+            "place_a_leak": 53.88
+          }
+        },
+        "arm2_reuse_diagnostics": null,
+        "elapsed_sec": 34.1
+      }
+    },
+    "dino32_base": {
+      "step": 16000,
+      "stage": "lam_only_cont",
+      "elapsed_sec": 2124.4,
+      "it_per_sec": 6.14,
+      "peak_vram_gib": 59.48,
+      "train_avg": {
+        "tot": 2.01405,
+        "lam": 2.01405,
+        "reu": 0.0,
+        "reu_soft": 0.0,
+        "reu_null": 0.0,
+        "reu_gain": 0.0,
+        "reu_r2": 0.0,
+        "st_w": 0.0,
+        "anc": 0.0,
+        "reg": 0.0
+      },
+      "lambda_anchor_calib": 0.25,
+      "val": {
+        "per_benchmark": {
+          "chain": {
+            "z_op": {
+              "std_mean": 0.6448,
+              "std_min": 0.5428,
+              "erank_tok": 124.47,
+              "erank_clip": 138.97,
+              "aniso": 0.5634
+            },
+            "z_ctx": {
+              "std_mean": 0.5598,
+              "std_min": 0.4737,
+              "erank_tok": 148.21,
+              "erank_clip": 116.17,
+              "aniso": 0.276
+            },
+            "reuse_soft_r2": -0.8592,
+            "reuse_top1_r2": -0.8592,
+            "reuse_null_r2": -0.8409,
+            "reuse_self_r2": -0.8647,
+            "reuse_soft_loss": 1.5845,
+            "reuse_null_loss": 1.57095,
+            "reuse_gain_over_null": -0.01355,
+            "val_same_task_w_frac": 0.0028
+          },
+          "combination": {
+            "z_op": {
+              "std_mean": 0.6593,
+              "std_min": 0.5778,
+              "erank_tok": 122.38,
+              "erank_clip": 143.47,
+              "aniso": 0.5591
+            },
+            "z_ctx": {
+              "std_mean": 0.5607,
+              "std_min": 0.474,
+              "erank_tok": 149.49,
+              "erank_clip": 125.37,
+              "aniso": 0.3079
+            },
+            "reuse_soft_r2": -0.9905,
+            "reuse_top1_r2": -0.9907,
+            "reuse_null_r2": -0.9646,
+            "reuse_self_r2": -0.9933,
+            "reuse_soft_loss": 1.54699,
+            "reuse_null_loss": 1.52952,
+            "reuse_gain_over_null": -0.01747,
+            "val_same_task_w_frac": 0.0054
+          }
+        },
+        "pooled_z_op": {
+          "std_mean": 0.655,
+          "std_min": 0.5725,
+          "erank_tok": 137.74,
+          "erank_clip": 229.51,
+          "aniso": 0.5443
+        },
+        "pooled_z_ctx": {
+          "std_mean": 0.5645,
+          "std_min": 0.4931,
+          "erank_tok": 172.6,
+          "erank_clip": 191.34,
+          "aniso": 0.2574
+        },
+        "mean_reuse_soft_r2": -0.9248,
+        "mean_reuse_null_r2": -0.9027,
+        "mean_reuse_gain_over_null": -0.01551
+      }
+    },
+    "dino32_e38b": {
+      "step": 16000,
+      "stage": "stage3_reuse_dominant",
+      "elapsed_sec": 3118.7,
+      "it_per_sec": 4.11,
+      "peak_vram_gib": 60.9,
+      "train_avg": {
+        "tot": 1.07706,
+        "lam": 2.20565,
+        "reu": 0.79213,
+        "reu_soft": 0.50552,
+        "reu_null": 0.66898,
+        "reu_gain": 0.16346,
+        "reu_r2": 0.3759,
+        "st_w": 0.01589,
+        "anc": 0.15543,
+        "reg": 0.00392
+      },
+      "lambda_anchor_calib": 0.41284,
+      "val": {
+        "per_benchmark": {
+          "chain": {
+            "z_op": {
+              "std_mean": 0.773,
+              "std_min": 0.6392,
+              "erank_tok": 160.52,
+              "erank_clip": 103.28,
+              "aniso": 0.2532
+            },
+            "z_ctx": {
+              "std_mean": 0.661,
+              "std_min": 0.5322,
+              "erank_tok": 115.59,
+              "erank_clip": 89.86,
+              "aniso": 0.3462
+            },
+            "reuse_soft_r2": 0.4202,
+            "reuse_top1_r2": 0.3907,
+            "reuse_null_r2": 0.2015,
+            "reuse_self_r2": 0.3652,
+            "reuse_soft_loss": 0.47372,
+            "reuse_null_loss": 0.65771,
+            "reuse_gain_over_null": 0.184,
+            "val_same_task_w_frac": 0.0141
+          },
+          "combination": {
+            "z_op": {
+              "std_mean": 0.7473,
+              "std_min": 0.6107,
+              "erank_tok": 125.55,
+              "erank_clip": 85.62,
+              "aniso": 0.3227
+            },
+            "z_ctx": {
+              "std_mean": 0.6286,
+              "std_min": 0.4852,
+              "erank_tok": 97.09,
+              "erank_clip": 83.81,
+              "aniso": 0.4349
+            },
+            "reuse_soft_r2": 0.333,
+            "reuse_top1_r2": 0.3117,
+            "reuse_null_r2": 0.1449,
+            "reuse_self_r2": 0.2863,
+            "reuse_soft_loss": 0.49856,
+            "reuse_null_loss": 0.64323,
+            "reuse_gain_over_null": 0.14467,
+            "val_same_task_w_frac": 0.0471
+          }
+        },
+        "pooled_z_op": {
+          "std_mean": 0.764,
+          "std_min": 0.6356,
+          "erank_tok": 171.3,
+          "erank_clip": 154.62,
+          "aniso": 0.2581
+        },
+        "pooled_z_ctx": {
+          "std_mean": 0.6503,
+          "std_min": 0.5199,
+          "erank_tok": 124.59,
+          "erank_clip": 135.03,
+          "aniso": 0.3569
+        },
+        "mean_reuse_soft_r2": 0.3766,
+        "mean_reuse_null_r2": 0.1732,
+        "mean_reuse_gain_over_null": 0.16434
+      }
+    },
+    "dino32_e38b_e41": {
+      "step": 16000,
+      "stage": "stage3_reuse_dominant",
+      "elapsed_sec": 3125.1,
+      "it_per_sec": 4.08,
+      "peak_vram_gib": 60.9,
+      "train_avg": {
+        "tot": 1.08304,
+        "lam": 2.39538,
+        "reu": 0.7744,
+        "reu_soft": 0.49097,
+        "reu_null": 0.67654,
+        "reu_gain": 0.18557,
+        "reu_r2": 0.39181,
+        "st_w": 0.47686,
+        "anc": 0.14984,
+        "reg": 0.00404
+      },
+      "lambda_anchor_calib": 0.4598,
+      "val": {
+        "per_benchmark": {
+          "chain": {
+            "z_op": {
+              "std_mean": 0.764,
+              "std_min": 0.6494,
+              "erank_tok": 162.08,
+              "erank_clip": 112.72,
+              "aniso": 0.3164
+            },
+            "z_ctx": {
+              "std_mean": 0.6598,
+              "std_min": 0.5375,
+              "erank_tok": 116.64,
+              "erank_clip": 96.55,
+              "aniso": 0.3343
+            },
+            "reuse_soft_r2": 0.4225,
+            "reuse_top1_r2": 0.3921,
+            "reuse_null_r2": 0.1972,
+            "reuse_self_r2": 0.3057,
+            "reuse_soft_loss": 0.47187,
+            "reuse_null_loss": 0.66145,
+            "reuse_gain_over_null": 0.18958,
+            "val_same_task_w_frac": 0.0271
+          },
+          "combination": {
+            "z_op": {
+              "std_mean": 0.7358,
+              "std_min": 0.6005,
+              "erank_tok": 132.09,
+              "erank_clip": 103.16,
+              "aniso": 0.3579
+            },
+            "z_ctx": {
+              "std_mean": 0.6335,
+              "std_min": 0.5133,
+              "erank_tok": 101.3,
+              "erank_clip": 91.96,
+              "aniso": 0.4253
+            },
+            "reuse_soft_r2": 0.3663,
+            "reuse_top1_r2": 0.3375,
+            "reuse_null_r2": 0.1281,
+            "reuse_self_r2": 0.2286,
+            "reuse_soft_loss": 0.4734,
+            "reuse_null_loss": 0.65623,
+            "reuse_gain_over_null": 0.18283,
+            "val_same_task_w_frac": 0.1085
+          }
+        },
+        "pooled_z_op": {
+          "std_mean": 0.7537,
+          "std_min": 0.6405,
+          "erank_tok": 172.87,
+          "erank_clip": 178.33,
+          "aniso": 0.3127
+        },
+        "pooled_z_ctx": {
+          "std_mean": 0.6521,
+          "std_min": 0.5315,
+          "erank_tok": 126.08,
+          "erank_clip": 146.47,
+          "aniso": 0.3467
+        },
+        "mean_reuse_soft_r2": 0.3944,
+        "mean_reuse_null_r2": 0.1626,
+        "mean_reuse_gain_over_null": 0.18621
+      }
+    }
+  },
+  "offline": {
+    "combination": {
+      "dino4_base": {
+        "best_step": 18000,
+        "best_val_cross_mse10": 0.028158774599432945,
+        "wrong_demo_ratio": 1.6419709257279598,
+        "no_demo_ratio": 3.2946678734698245,
+        "grip_sign_acc_pct": 94.29931640625,
+        "val_max_w": 0.18392262607812881,
+        "val_sink_mass": 0.013457565102726221,
+        "alpha_m": 0.17581,
+        "peak_vram_gib": 5.54,
+        "elapsed_sec": 2057.6
+      },
+      "dino32_base": {
+        "best_step": 20000,
+        "best_val_cross_mse10": 0.027015838772058487,
+        "wrong_demo_ratio": 1.8118576521347396,
+        "no_demo_ratio": 2.8596379292965577,
+        "grip_sign_acc_pct": 94.5068359375,
+        "val_max_w": 0.2662781588733196,
+        "val_sink_mass": 0.002056846220511943,
+        "alpha_m": 0.1363,
+        "peak_vram_gib": 11.51,
+        "elapsed_sec": 2812.4
+      },
+      "dino32_e38b": {
+        "best_step": 12000,
+        "best_val_cross_mse10": 0.025636782869696617,
+        "wrong_demo_ratio": 1.9398473209454794,
+        "no_demo_ratio": 3.959094550766828,
+        "grip_sign_acc_pct": 94.805908203125,
+        "val_max_w": 0.25139852799475193,
+        "val_sink_mass": 0.0018158874590881169,
+        "alpha_m": 0.13604,
+        "peak_vram_gib": 11.51,
+        "elapsed_sec": 2061.8
+      },
+      "dino32_e38b_e41": {
+        "best_step": 18000,
+        "best_val_cross_mse10": 0.02497553825378418,
+        "wrong_demo_ratio": 1.8986835353921054,
+        "no_demo_ratio": 3.241496229296931,
+        "grip_sign_acc_pct": 94.970703125,
+        "val_max_w": 0.251179002225399,
+        "val_sink_mass": 0.0017821207293309271,
+        "alpha_m": 0.13627,
+        "peak_vram_gib": 11.51,
+        "elapsed_sec": 2070.3
+      }
+    },
+    "chain": {
+      "dino4_base": {
+        "best_step": 26810,
+        "best_val_cross_mse10": 0.02162206918001175,
+        "wrong_demo_ratio": 1.3248833158457858,
+        "no_demo_ratio": 2.062462419001642,
+        "grip_sign_acc_pct": 95.843505859375,
+        "val_max_w": 0.14197313785552979,
+        "val_sink_mass": 0.01683408161625266,
+        "alpha_m": 0.179,
+        "peak_vram_gib": 10.0,
+        "elapsed_sec": 2421.0
+      },
+      "dino32_base": {
+        "best_step": 26810,
+        "best_val_cross_mse10": 0.02057691663503647,
+        "wrong_demo_ratio": 1.4032475169156782,
+        "no_demo_ratio": 2.6615850534454686,
+        "grip_sign_acc_pct": 96.014404296875,
+        "val_max_w": 0.1777607873082161,
+        "val_sink_mass": 0.00292526074917987,
+        "alpha_m": 0.14154,
+        "peak_vram_gib": 18.49,
+        "elapsed_sec": 9091.4
+      },
+      "dino32_e38b": {
+        "best_step": 26810,
+        "best_val_cross_mse10": 0.019775837659835815,
+        "wrong_demo_ratio": 1.5082742209904954,
+        "no_demo_ratio": 2.6041413301143668,
+        "grip_sign_acc_pct": 96.20361328125,
+        "val_max_w": 0.20998666249215603,
+        "val_sink_mass": 0.0019696446252055466,
+        "alpha_m": 0.14464,
+        "peak_vram_gib": 18.49,
+        "elapsed_sec": 8817.8
+      },
+      "dino32_e38b_e41": {
+        "best_step": 32172,
+        "best_val_cross_mse10": 0.018465867266058922,
+        "wrong_demo_ratio": 1.4916517774690943,
+        "no_demo_ratio": 3.0525737541062763,
+        "grip_sign_acc_pct": 96.502685546875,
+        "val_max_w": 0.2124988753348589,
+        "val_sink_mass": 0.0023999675177037716,
+        "alpha_m": 0.13946,
+        "peak_vram_gib": 18.49,
+        "elapsed_sec": 4303.4
+      }
+    }
+  },
+  "closed_loop": {
+    "combination": {
+      "dino4_base": {
+        "default": 31.4,
+        "default_n": 500,
+        "default_succ": 157,
+        "shifted": 33.0,
+        "shifted_n": 500,
+        "shifted_succ": 165,
+        "counterfactual": 1.0,
+        "counterfactual_n": 200,
+        "counterfactual_succ": 2,
+        "no_demo": 0.0,
+        "no_demo_n": 200,
+        "no_demo_succ": 0,
+        "pooled_def_shf": 32.2,
+        "pooled_n": 1000,
+        "pooled_succ": 322,
+        "failure_types_def_shf": {
+          "success": 322,
+          "never_grasped_approach_fail": 95,
+          "grasped_wrong_place_or_drop": 570,
+          "wrong_bowl_grasped": 13
+        },
+        "mean_max_w": 0.1676,
+        "mean_sink_mass": 0.0159,
+        "avg_per_req_total_ms": 38.02,
+        "avg_batch_dinov2_ms": 8.88,
+        "avg_batch_policy_ms": 94.16,
+        "per_task_pooled_pct": {
+          "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_cookie_box": 13.0,
+          "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate": 34.0,
+          "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_in_the_black_bowl_next_to_the_ramekin": 4.0,
+          "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_stove": 53.0,
+          "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_in_the_black_bowl_on_the_wooden_cabinet": 16.0,
+          "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_wooden_cabinet": 73.0,
+          "pick_up_the_black_bowl_on_the_plate_and_place_it_in_the_black_bowl_on_the_table_center": 24.0,
+          "pick_up_the_black_bowl_on_the_plate_and_place_it_on_the_table_center": 36.0,
+          "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_ramekin": 19.0,
+          "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_between_the_plate_and_the_ramekin": 50.0
+        }
+      },
+      "dino32_base": {
+        "default": 36.6,
+        "default_n": 500,
+        "default_succ": 183,
+        "shifted": 39.6,
+        "shifted_n": 500,
+        "shifted_succ": 198,
+        "counterfactual": 1.5,
+        "counterfactual_n": 200,
+        "counterfactual_succ": 3,
+        "no_demo": 0.0,
+        "no_demo_n": 200,
+        "no_demo_succ": 0,
+        "pooled_def_shf": 38.1,
+        "pooled_n": 1000,
+        "pooled_succ": 381,
+        "failure_types_def_shf": {
+          "never_grasped_approach_fail": 101,
+          "grasped_wrong_place_or_drop": 501,
+          "success": 381,
+          "wrong_bowl_grasped": 17
+        },
+        "mean_max_w": 0.241,
+        "mean_sink_mass": 0.002,
+        "avg_per_req_total_ms": 26.09,
+        "avg_batch_dinov2_ms": 11.33,
+        "avg_batch_policy_ms": 97.09,
+        "per_task_pooled_pct": {
+          "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_cookie_box": 33.0,
+          "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate": 65.0,
+          "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_in_the_black_bowl_next_to_the_ramekin": 1.0,
+          "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_stove": 63.0,
+          "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_in_the_black_bowl_on_the_wooden_cabinet": 21.0,
+          "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_wooden_cabinet": 61.0,
+          "pick_up_the_black_bowl_on_the_plate_and_place_it_in_the_black_bowl_on_the_table_center": 41.0,
+          "pick_up_the_black_bowl_on_the_plate_and_place_it_on_the_table_center": 2.0,
+          "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_ramekin": 9.0,
+          "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_between_the_plate_and_the_ramekin": 85.0
+        }
+      },
+      "dino32_e38b": {
+        "default": 41.6,
+        "default_n": 500,
+        "default_succ": 208,
+        "shifted": 44.4,
+        "shifted_n": 500,
+        "shifted_succ": 222,
+        "counterfactual": 0.0,
+        "counterfactual_n": 200,
+        "counterfactual_succ": 0,
+        "no_demo": 0.0,
+        "no_demo_n": 200,
+        "no_demo_succ": 0,
+        "pooled_def_shf": 43.0,
+        "pooled_n": 1000,
+        "pooled_succ": 430,
+        "failure_types_def_shf": {
+          "never_grasped_approach_fail": 59,
+          "success": 430,
+          "grasped_wrong_place_or_drop": 506,
+          "wrong_bowl_grasped": 5
+        },
+        "mean_max_w": 0.2315,
+        "mean_sink_mass": 0.0017,
+        "avg_per_req_total_ms": 37.58,
+        "avg_batch_dinov2_ms": 12.8,
+        "avg_batch_policy_ms": 126.91,
+        "per_task_pooled_pct": {
+          "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_cookie_box": 50.0,
+          "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate": 59.0,
+          "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_in_the_black_bowl_next_to_the_ramekin": 0.0,
+          "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_stove": 73.0,
+          "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_in_the_black_bowl_on_the_wooden_cabinet": 15.0,
+          "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_wooden_cabinet": 91.0,
+          "pick_up_the_black_bowl_on_the_plate_and_place_it_in_the_black_bowl_on_the_table_center": 5.0,
+          "pick_up_the_black_bowl_on_the_plate_and_place_it_on_the_table_center": 27.0,
+          "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_ramekin": 35.0,
+          "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_between_the_plate_and_the_ramekin": 75.0
+        }
+      },
+      "dino32_e38b_e41": {
+        "default": 39.2,
+        "default_n": 500,
+        "default_succ": 196,
+        "shifted": 41.2,
+        "shifted_n": 500,
+        "shifted_succ": 206,
+        "counterfactual": 2.0,
+        "counterfactual_n": 200,
+        "counterfactual_succ": 4,
+        "no_demo": 0.0,
+        "no_demo_n": 200,
+        "no_demo_succ": 0,
+        "pooled_def_shf": 40.2,
+        "pooled_n": 1000,
+        "pooled_succ": 402,
+        "failure_types_def_shf": {
+          "success": 402,
+          "grasped_wrong_place_or_drop": 506,
+          "wrong_bowl_grasped": 23,
+          "never_grasped_approach_fail": 69
+        },
+        "mean_max_w": 0.2388,
+        "mean_sink_mass": 0.0015,
+        "avg_per_req_total_ms": 36.56,
+        "avg_batch_dinov2_ms": 12.5,
+        "avg_batch_policy_ms": 124.33,
+        "per_task_pooled_pct": {
+          "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_cookie_box": 48.0,
+          "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate": 56.0,
+          "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_in_the_black_bowl_next_to_the_ramekin": 1.0,
+          "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_stove": 54.0,
+          "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_in_the_black_bowl_on_the_wooden_cabinet": 6.0,
+          "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_wooden_cabinet": 92.0,
+          "pick_up_the_black_bowl_on_the_plate_and_place_it_in_the_black_bowl_on_the_table_center": 18.0,
+          "pick_up_the_black_bowl_on_the_plate_and_place_it_on_the_table_center": 27.0,
+          "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_ramekin": 27.0,
+          "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_between_the_plate_and_the_ramekin": 73.0
+        }
+      }
+    },
+    "chain": {
+      "dino4_base": {
+        "default": 48.4,
+        "default_n": 500,
+        "default_succ": 242,
+        "shifted": 44.8,
+        "shifted_n": 500,
+        "shifted_succ": 224,
+        "counterfactual": 45.4,
+        "counterfactual_n": 500,
+        "counterfactual_succ": 227,
+        "cf_dfr": 45.4,
+        "cf_orig_sr": 0.2,
+        "no_demo": 0.0,
+        "no_demo_n": 200,
+        "no_demo_succ": 0,
+        "pooled_def_shf": 46.6,
+        "pooled_n": 1000,
+        "pooled_succ": 466,
+        "failure_types_def_shf": {
+          "success": 466,
+          "step1_only_timeout": 315,
+          "grasped_no_subgoal": 193,
+          "never_grasped_or_approach_fail": 10,
+          "step1_regressed": 16
+        },
+        "mean_max_w": 0.116,
+        "mean_sink_mass": 0.0142,
+        "avg_per_req_total_ms": 35.09,
+        "avg_batch_dinov2_ms": 10.09,
+        "avg_batch_policy_ms": 104.03,
+        "per_task_pooled_pct": {
+          "open_the_middle_drawer_of_the_cabinet_and_then_put_the_cream_cheese_on_the_stove": 48.0,
+          "open_the_top_drawer_and_then_put_the_wine_bottle_on_top_of_the_cabinet": 84.0,
+          "push_the_plate_to_the_front_of_the_stove_and_then_put_the_bowl_on_the_plate": 0.0,
+          "put_the_bowl_on_the_plate_and_then_put_the_cream_cheese_in_the_bowl": 2.0,
+          "put_the_bowl_on_top_of_the_cabinet_and_then_put_the_cream_cheese_on_the_plate": 46.0,
+          "put_the_cream_cheese_on_the_plate_and_then_put_the_bowl_on_the_cream_cheese": 41.0,
+          "put_the_cream_cheese_on_top_of_the_cabinet_and_then_put_the_wine_bottle_in_the_bowl": 30.0,
+          "put_the_wine_bottle_in_front_of_the_stove_and_then_put_the_bowl_on_the_stove": 48.0,
+          "put_the_wine_bottle_on_the_rack_and_then_put_the_bowl_on_top_of_the_cabinet": 81.0,
+          "turn_on_the_stove_and_then_put_the_bowl_on_the_stove": 86.0
+        }
+      },
+      "dino32_base": {
+        "default": 51.0,
+        "default_n": 500,
+        "default_succ": 255,
+        "shifted": 49.4,
+        "shifted_n": 500,
+        "shifted_succ": 247,
+        "counterfactual": 50.8,
+        "counterfactual_n": 500,
+        "counterfactual_succ": 254,
+        "cf_dfr": 50.8,
+        "cf_orig_sr": 0.0,
+        "no_demo": 0.0,
+        "no_demo_n": 200,
+        "no_demo_succ": 0,
+        "pooled_def_shf": 50.2,
+        "pooled_n": 1000,
+        "pooled_succ": 502,
+        "failure_types_def_shf": {
+          "success": 502,
+          "step1_only_timeout": 253,
+          "never_grasped_or_approach_fail": 11,
+          "step1_regressed": 35,
+          "grasped_no_subgoal": 199
+        },
+        "mean_max_w": 0.1425,
+        "mean_sink_mass": 0.0023,
+        "avg_per_req_total_ms": 30.52,
+        "avg_batch_dinov2_ms": 12.02,
+        "avg_batch_policy_ms": 125.82,
+        "per_task_pooled_pct": {
+          "open_the_middle_drawer_of_the_cabinet_and_then_put_the_cream_cheese_on_the_stove": 77.0,
+          "open_the_top_drawer_and_then_put_the_wine_bottle_on_top_of_the_cabinet": 58.0,
+          "push_the_plate_to_the_front_of_the_stove_and_then_put_the_bowl_on_the_plate": 1.0,
+          "put_the_bowl_on_the_plate_and_then_put_the_cream_cheese_in_the_bowl": 1.0,
+          "put_the_bowl_on_top_of_the_cabinet_and_then_put_the_cream_cheese_on_the_plate": 69.0,
+          "put_the_cream_cheese_on_the_plate_and_then_put_the_bowl_on_the_cream_cheese": 46.0,
+          "put_the_cream_cheese_on_top_of_the_cabinet_and_then_put_the_wine_bottle_in_the_bowl": 58.0,
+          "put_the_wine_bottle_in_front_of_the_stove_and_then_put_the_bowl_on_the_stove": 40.0,
+          "put_the_wine_bottle_on_the_rack_and_then_put_the_bowl_on_top_of_the_cabinet": 67.0,
+          "turn_on_the_stove_and_then_put_the_bowl_on_the_stove": 85.0
+        }
+      },
+      "dino32_e38b": {
+        "default": 54.0,
+        "default_n": 500,
+        "default_succ": 270,
+        "shifted": 48.2,
+        "shifted_n": 500,
+        "shifted_succ": 241,
+        "counterfactual": 53.4,
+        "counterfactual_n": 500,
+        "counterfactual_succ": 267,
+        "cf_dfr": 53.4,
+        "cf_orig_sr": 0.0,
+        "no_demo": 0.0,
+        "no_demo_n": 200,
+        "no_demo_succ": 0,
+        "pooled_def_shf": 51.1,
+        "pooled_n": 1000,
+        "pooled_succ": 511,
+        "failure_types_def_shf": {
+          "success": 511,
+          "step1_only_timeout": 295,
+          "grasped_no_subgoal": 159,
+          "step1_regressed": 23,
+          "never_grasped_or_approach_fail": 11,
+          "wrong_task_executed": 1
+        },
+        "mean_max_w": 0.1822,
+        "mean_sink_mass": 0.0018,
+        "avg_per_req_total_ms": 22.34,
+        "avg_batch_dinov2_ms": 9.23,
+        "avg_batch_policy_ms": 104.47,
+        "per_task_pooled_pct": {
+          "open_the_middle_drawer_of_the_cabinet_and_then_put_the_cream_cheese_on_the_stove": 73.0,
+          "open_the_top_drawer_and_then_put_the_wine_bottle_on_top_of_the_cabinet": 77.0,
+          "push_the_plate_to_the_front_of_the_stove_and_then_put_the_bowl_on_the_plate": 0.0,
+          "put_the_bowl_on_the_plate_and_then_put_the_cream_cheese_in_the_bowl": 5.0,
+          "put_the_bowl_on_top_of_the_cabinet_and_then_put_the_cream_cheese_on_the_plate": 49.0,
+          "put_the_cream_cheese_on_the_plate_and_then_put_the_bowl_on_the_cream_cheese": 64.0,
+          "put_the_cream_cheese_on_top_of_the_cabinet_and_then_put_the_wine_bottle_in_the_bowl": 44.0,
+          "put_the_wine_bottle_in_front_of_the_stove_and_then_put_the_bowl_on_the_stove": 64.0,
+          "put_the_wine_bottle_on_the_rack_and_then_put_the_bowl_on_top_of_the_cabinet": 61.0,
+          "turn_on_the_stove_and_then_put_the_bowl_on_the_stove": 74.0
+        }
+      },
+      "dino32_e38b_e41": {
+        "default": 49.8,
+        "default_n": 500,
+        "default_succ": 249,
+        "shifted": 46.4,
+        "shifted_n": 500,
+        "shifted_succ": 232,
+        "counterfactual": 51.2,
+        "counterfactual_n": 500,
+        "counterfactual_succ": 256,
+        "cf_dfr": 51.2,
+        "cf_orig_sr": 0.0,
+        "no_demo": 0.0,
+        "no_demo_n": 200,
+        "no_demo_succ": 0,
+        "pooled_def_shf": 48.1,
+        "pooled_n": 1000,
+        "pooled_succ": 481,
+        "failure_types_def_shf": {
+          "success": 481,
+          "grasped_no_subgoal": 190,
+          "step1_only_timeout": 281,
+          "never_grasped_or_approach_fail": 17,
+          "step1_regressed": 31
+        },
+        "mean_max_w": 0.1728,
+        "mean_sink_mass": 0.0019,
+        "avg_per_req_total_ms": 21.16,
+        "avg_batch_dinov2_ms": 8.84,
+        "avg_batch_policy_ms": 90.31,
+        "per_task_pooled_pct": {
+          "open_the_middle_drawer_of_the_cabinet_and_then_put_the_cream_cheese_on_the_stove": 74.0,
+          "open_the_top_drawer_and_then_put_the_wine_bottle_on_top_of_the_cabinet": 76.0,
+          "push_the_plate_to_the_front_of_the_stove_and_then_put_the_bowl_on_the_plate": 0.0,
+          "put_the_bowl_on_the_plate_and_then_put_the_cream_cheese_in_the_bowl": 2.0,
+          "put_the_bowl_on_top_of_the_cabinet_and_then_put_the_cream_cheese_on_the_plate": 26.0,
+          "put_the_cream_cheese_on_the_plate_and_then_put_the_bowl_on_the_cream_cheese": 64.0,
+          "put_the_cream_cheese_on_top_of_the_cabinet_and_then_put_the_wine_bottle_in_the_bowl": 51.0,
+          "put_the_wine_bottle_in_front_of_the_stove_and_then_put_the_bowl_on_the_stove": 48.0,
+          "put_the_wine_bottle_on_the_rack_and_then_put_the_bowl_on_top_of_the_cabinet": 62.0,
+          "turn_on_the_stove_and_then_put_the_bowl_on_the_stove": 78.0
+        }
+      }
+    }
+  },
+  "references": {
+    "combination": {
+      "d1_cross": {
+        "default": 37.6,
+        "default_n": 500,
+        "default_succ": 188,
+        "shifted": 37.8,
+        "shifted_n": 500,
+        "shifted_succ": 189,
+        "counterfactual": 1.0,
+        "counterfactual_n": 200,
+        "counterfactual_succ": 2,
+        "no_demo": 0.0,
+        "no_demo_n": 200,
+        "no_demo_succ": 0,
+        "pooled_def_shf": 37.7,
+        "pooled_n": 1000,
+        "pooled_succ": 377,
+        "failure_types_def_shf": {
+          "grasped_wrong_place_or_drop": 519,
+          "success": 377,
+          "wrong_bowl_grasped": 9,
+          "never_grasped_approach_fail": 95
+        },
+        "mean_max_w": 0.194,
+        "mean_sink_mass": 0.0124,
+        "avg_per_req_total_ms": 44.13,
+        "avg_batch_dinov2_ms": 10.6,
+        "avg_batch_policy_ms": 108.21,
+        "per_task_pooled_pct": {
+          "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_cookie_box": 28.0,
+          "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate": 30.0,
+          "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_in_the_black_bowl_next_to_the_ramekin": 0.0,
+          "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_stove": 76.0,
+          "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_in_the_black_bowl_on_the_wooden_cabinet": 26.0,
+          "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_wooden_cabinet": 89.0,
+          "pick_up_the_black_bowl_on_the_plate_and_place_it_in_the_black_bowl_on_the_table_center": 7.0,
+          "pick_up_the_black_bowl_on_the_plate_and_place_it_on_the_table_center": 36.0,
+          "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_ramekin": 30.0,
+          "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_between_the_plate_and_the_ramekin": 55.0
+        }
+      },
+      "stage0_scratch": {
+        "default": 38.2,
+        "default_n": 500,
+        "default_succ": 191,
+        "shifted": 38.8,
+        "shifted_n": 500,
+        "shifted_succ": 194,
+        "counterfactual": 1.5,
+        "counterfactual_n": 200,
+        "counterfactual_succ": 3,
+        "no_demo": 0.0,
+        "no_demo_n": 200,
+        "no_demo_succ": 0,
+        "pooled_def_shf": 38.5,
+        "pooled_n": 1000,
+        "pooled_succ": 385,
+        "failure_types_def_shf": {
+          "grasped_wrong_place_or_drop": 544,
+          "success": 385,
+          "never_grasped_approach_fail": 67,
+          "wrong_bowl_grasped": 4
+        },
+        "mean_max_w": 0.2558,
+        "mean_sink_mass": 0.054,
+        "avg_per_req_total_ms": 31.32,
+        "avg_batch_dinov2_ms": 11.29,
+        "avg_batch_policy_ms": 117.04,
+        "per_task_pooled_pct": {
+          "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_cookie_box": 44.0,
+          "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate": 24.0,
+          "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_in_the_black_bowl_next_to_the_ramekin": 1.0,
+          "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_stove": 58.0,
+          "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_in_the_black_bowl_on_the_wooden_cabinet": 23.0,
+          "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_wooden_cabinet": 84.0,
+          "pick_up_the_black_bowl_on_the_plate_and_place_it_in_the_black_bowl_on_the_table_center": 10.0,
+          "pick_up_the_black_bowl_on_the_plate_and_place_it_on_the_table_center": 35.0,
+          "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_ramekin": 31.0,
+          "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_between_the_plate_and_the_ramekin": 75.0
+        }
+      }
+    },
+    "chain": {
+      "d1_cross": {
+        "default": 38.6,
+        "default_n": 500,
+        "default_succ": 193,
+        "shifted": 38.8,
+        "shifted_n": 500,
+        "shifted_succ": 194,
+        "counterfactual": 39.2,
+        "counterfactual_n": 500,
+        "counterfactual_succ": 196,
+        "cf_dfr": 39.2,
+        "cf_orig_sr": 0.0,
+        "no_demo": 0.0,
+        "no_demo_n": 200,
+        "no_demo_succ": 0,
+        "pooled_def_shf": 38.7,
+        "pooled_n": 1000,
+        "pooled_succ": 387,
+        "failure_types_def_shf": {
+          "success": 387,
+          "step1_only_timeout": 292,
+          "grasped_no_subgoal": 272,
+          "never_grasped_or_approach_fail": 18,
+          "step1_regressed": 30,
+          "wrong_task_executed": 1
+        },
+        "mean_max_w": 0.1342,
+        "mean_sink_mass": 0.0139,
+        "avg_per_req_total_ms": 32.65,
+        "avg_batch_dinov2_ms": 8.98,
+        "avg_batch_policy_ms": 97.11,
+        "per_task_pooled_pct": {
+          "open_the_middle_drawer_of_the_cabinet_and_then_put_the_cream_cheese_on_the_stove": 52.0,
+          "open_the_top_drawer_and_then_put_the_wine_bottle_on_top_of_the_cabinet": 60.0,
+          "push_the_plate_to_the_front_of_the_stove_and_then_put_the_bowl_on_the_plate": 0.0,
+          "put_the_bowl_on_the_plate_and_then_put_the_cream_cheese_in_the_bowl": 0.0,
+          "put_the_bowl_on_top_of_the_cabinet_and_then_put_the_cream_cheese_on_the_plate": 60.0,
+          "put_the_cream_cheese_on_the_plate_and_then_put_the_bowl_on_the_cream_cheese": 20.0,
+          "put_the_cream_cheese_on_top_of_the_cabinet_and_then_put_the_wine_bottle_in_the_bowl": 40.0,
+          "put_the_wine_bottle_in_front_of_the_stove_and_then_put_the_bowl_on_the_stove": 31.0,
+          "put_the_wine_bottle_on_the_rack_and_then_put_the_bowl_on_top_of_the_cabinet": 32.0,
+          "turn_on_the_stove_and_then_put_the_bowl_on_the_stove": 92.0
+        }
+      },
+      "stage0_scratch": {
+        "default": 42.2,
+        "default_n": 500,
+        "default_succ": 211,
+        "shifted": 45.8,
+        "shifted_n": 500,
+        "shifted_succ": 229,
+        "counterfactual": 40.4,
+        "counterfactual_n": 500,
+        "counterfactual_succ": 202,
+        "cf_dfr": 40.4,
+        "cf_orig_sr": 0.0,
+        "no_demo": 0.0,
+        "no_demo_n": 200,
+        "no_demo_succ": 0,
+        "pooled_def_shf": 44.0,
+        "pooled_n": 1000,
+        "pooled_succ": 440,
+        "failure_types_def_shf": {
+          "success": 440,
+          "step1_only_timeout": 302,
+          "grasped_no_subgoal": 228,
+          "never_grasped_or_approach_fail": 6,
+          "step1_regressed": 23,
+          "wrong_task_executed": 1
+        },
+        "mean_max_w": 0.1437,
+        "mean_sink_mass": 0.3388,
+        "avg_per_req_total_ms": 42.67,
+        "avg_batch_dinov2_ms": 21.51,
+        "avg_batch_policy_ms": 157.18,
+        "per_task_pooled_pct": {
+          "open_the_middle_drawer_of_the_cabinet_and_then_put_the_cream_cheese_on_the_stove": 53.0,
+          "open_the_top_drawer_and_then_put_the_wine_bottle_on_top_of_the_cabinet": 51.0,
+          "push_the_plate_to_the_front_of_the_stove_and_then_put_the_bowl_on_the_plate": 0.0,
+          "put_the_bowl_on_the_plate_and_then_put_the_cream_cheese_in_the_bowl": 0.0,
+          "put_the_bowl_on_top_of_the_cabinet_and_then_put_the_cream_cheese_on_the_plate": 65.0,
+          "put_the_cream_cheese_on_the_plate_and_then_put_the_bowl_on_the_cream_cheese": 41.0,
+          "put_the_cream_cheese_on_top_of_the_cabinet_and_then_put_the_wine_bottle_in_the_bowl": 61.0,
+          "put_the_wine_bottle_in_front_of_the_stove_and_then_put_the_bowl_on_the_stove": 45.0,
+          "put_the_wine_bottle_on_the_rack_and_then_put_the_bowl_on_top_of_the_cabinet": 41.0,
+          "turn_on_the_stove_and_then_put_the_bowl_on_the_stove": 83.0
+        }
+      }
+    }
+  },
+  "paired_mcnemar": {
+    "combination": [
+      {
+        "comparison": "DINO-32 Base vs DINO-4 Base (D1 Single)",
+        "pooled": {
+          "n": 1000,
+          "a_sr_pct": 38.1,
+          "b_sr_pct": 32.2,
+          "diff_pp": 5.9,
+          "ci95_lo": 2.3,
+          "ci95_hi": 9.6,
+          "n10_a_only": 203,
+          "n01_b_only": 144,
+          "mcnemar_p": 0.0018074673232180622
+        },
+        "default": {
+          "n": 500,
+          "a_sr_pct": 36.6,
+          "b_sr_pct": 31.4,
+          "diff_pp": 5.2,
+          "ci95_lo": -0.4,
+          "ci95_hi": 10.6,
+          "n10_a_only": 109,
+          "n01_b_only": 83,
+          "mcnemar_p": 0.07091955904416077
+        },
+        "shifted": {
+          "n": 500,
+          "a_sr_pct": 39.6,
+          "b_sr_pct": 33.0,
+          "diff_pp": 6.6,
+          "ci95_lo": 1.8,
+          "ci95_hi": 11.6,
+          "n10_a_only": 94,
+          "n01_b_only": 61,
+          "mcnemar_p": 0.009932668383371984
+        }
+      },
+      {
+        "comparison": "DINO-32 E38-B vs DINO-32 Base",
+        "pooled": {
+          "n": 1000,
+          "a_sr_pct": 43.0,
+          "b_sr_pct": 38.1,
+          "diff_pp": 4.9,
+          "ci95_lo": 1.6,
+          "ci95_hi": 8.3,
+          "n10_a_only": 167,
+          "n01_b_only": 118,
+          "mcnemar_p": 0.00438260597193848
+        },
+        "default": {
+          "n": 500,
+          "a_sr_pct": 41.6,
+          "b_sr_pct": 36.6,
+          "diff_pp": 5.0,
+          "ci95_lo": 0.2,
+          "ci95_hi": 9.8,
+          "n10_a_only": 88,
+          "n01_b_only": 63,
+          "mcnemar_p": 0.05044785478187963
+        },
+        "shifted": {
+          "n": 500,
+          "a_sr_pct": 44.4,
+          "b_sr_pct": 39.6,
+          "diff_pp": 4.8,
+          "ci95_lo": 0.2,
+          "ci95_hi": 9.2,
+          "n10_a_only": 79,
+          "n01_b_only": 55,
+          "mcnemar_p": 0.046528195951524576
+        }
+      },
+      {
+        "comparison": "DINO-32 E38-B + E41 vs DINO-32 E38-B",
+        "pooled": {
+          "n": 1000,
+          "a_sr_pct": 40.2,
+          "b_sr_pct": 43.0,
+          "diff_pp": -2.8,
+          "ci95_lo": -5.8,
+          "ci95_hi": 0.2,
+          "n10_a_only": 100,
+          "n01_b_only": 128,
+          "mcnemar_p": 0.07352482501915247
+        },
+        "default": {
+          "n": 500,
+          "a_sr_pct": 39.2,
+          "b_sr_pct": 41.6,
+          "diff_pp": -2.4,
+          "ci95_lo": -6.4,
+          "ci95_hi": 1.6,
+          "n10_a_only": 49,
+          "n01_b_only": 61,
+          "mcnemar_p": 0.29423370844429203
+        },
+        "shifted": {
+          "n": 500,
+          "a_sr_pct": 41.2,
+          "b_sr_pct": 44.4,
+          "diff_pp": -3.2,
+          "ci95_lo": -7.4,
+          "ci95_hi": 1.0,
+          "n10_a_only": 51,
+          "n01_b_only": 67,
+          "mcnemar_p": 0.16705111417380247
+        }
+      },
+      {
+        "comparison": "DINO-32 E38-B + E41 vs DINO-32 Base",
+        "pooled": {
+          "n": 1000,
+          "a_sr_pct": 40.2,
+          "b_sr_pct": 38.1,
+          "diff_pp": 2.1,
+          "ci95_lo": -1.2,
+          "ci95_hi": 5.5,
+          "n10_a_only": 157,
+          "n01_b_only": 136,
+          "mcnemar_p": 0.242591994353396
+        },
+        "default": {
+          "n": 500,
+          "a_sr_pct": 39.2,
+          "b_sr_pct": 36.6,
+          "diff_pp": 2.6,
+          "ci95_lo": -2.0,
+          "ci95_hi": 7.2,
+          "n10_a_only": 77,
+          "n01_b_only": 64,
+          "mcnemar_p": 0.3122129316569953
+        },
+        "shifted": {
+          "n": 500,
+          "a_sr_pct": 41.2,
+          "b_sr_pct": 39.6,
+          "diff_pp": 1.6,
+          "ci95_lo": -3.0,
+          "ci95_hi": 6.4,
+          "n10_a_only": 80,
+          "n01_b_only": 72,
+          "mcnemar_p": 0.570333063330396
+        }
+      },
+      {
+        "comparison": "DINO-32 E38-B + E41 vs DINO-4 Base (D1 Single)",
+        "pooled": {
+          "n": 1000,
+          "a_sr_pct": 40.2,
+          "b_sr_pct": 32.2,
+          "diff_pp": 8.0,
+          "ci95_lo": 4.7,
+          "ci95_hi": 11.3,
+          "n10_a_only": 187,
+          "n01_b_only": 107,
+          "mcnemar_p": 3.5779158012569137e-06
+        },
+        "default": {
+          "n": 500,
+          "a_sr_pct": 39.2,
+          "b_sr_pct": 31.4,
+          "diff_pp": 7.8,
+          "ci95_lo": 3.0,
+          "ci95_hi": 12.4,
+          "n10_a_only": 90,
+          "n01_b_only": 51,
+          "mcnemar_p": 0.001290313379952002
+        },
+        "shifted": {
+          "n": 500,
+          "a_sr_pct": 41.2,
+          "b_sr_pct": 33.0,
+          "diff_pp": 8.2,
+          "ci95_lo": 3.4,
+          "ci95_hi": 13.0,
+          "n10_a_only": 97,
+          "n01_b_only": 56,
+          "mcnemar_p": 0.0011504552032125695
+        }
+      },
+      {
+        "comparison": "DINO-32 E38-B vs DINO-4 Base (D1 Single)",
+        "pooled": {
+          "n": 1000,
+          "a_sr_pct": 43.0,
+          "b_sr_pct": 32.2,
+          "diff_pp": 10.8,
+          "ci95_lo": 7.5,
+          "ci95_hi": 14.3,
+          "n10_a_only": 208,
+          "n01_b_only": 100,
+          "mcnemar_p": 7.305255742317097e-10
+        },
+        "default": {
+          "n": 500,
+          "a_sr_pct": 41.6,
+          "b_sr_pct": 31.4,
+          "diff_pp": 10.2,
+          "ci95_lo": 5.0,
+          "ci95_hi": 15.2,
+          "n10_a_only": 111,
+          "n01_b_only": 60,
+          "mcnemar_p": 0.00011821832487370873
+        },
+        "shifted": {
+          "n": 500,
+          "a_sr_pct": 44.4,
+          "b_sr_pct": 33.0,
+          "diff_pp": 11.4,
+          "ci95_lo": 7.0,
+          "ci95_hi": 15.8,
+          "n10_a_only": 97,
+          "n01_b_only": 40,
+          "mcnemar_p": 1.2202565205812878e-06
+        }
+      }
+    ],
+    "chain": [
+      {
+        "comparison": "DINO-32 Base vs DINO-4 Base (D1 Single)",
+        "pooled": {
+          "n": 1000,
+          "a_sr_pct": 50.2,
+          "b_sr_pct": 46.6,
+          "diff_pp": 3.6,
+          "ci95_lo": 0.0,
+          "ci95_hi": 7.1,
+          "n10_a_only": 182,
+          "n01_b_only": 146,
+          "mcnemar_p": 0.053125607177848436
+        },
+        "default": {
+          "n": 500,
+          "a_sr_pct": 51.0,
+          "b_sr_pct": 48.4,
+          "diff_pp": 2.6,
+          "ci95_lo": -2.6,
+          "ci95_hi": 7.6,
+          "n10_a_only": 89,
+          "n01_b_only": 76,
+          "mcnemar_p": 0.3502343653830735
+        },
+        "shifted": {
+          "n": 500,
+          "a_sr_pct": 49.4,
+          "b_sr_pct": 44.8,
+          "diff_pp": 4.6,
+          "ci95_lo": -0.4,
+          "ci95_hi": 9.6,
+          "n10_a_only": 93,
+          "n01_b_only": 70,
+          "mcnemar_p": 0.08454305818434509
+        }
+      },
+      {
+        "comparison": "DINO-32 E38-B vs DINO-32 Base",
+        "pooled": {
+          "n": 1000,
+          "a_sr_pct": 51.1,
+          "b_sr_pct": 50.2,
+          "diff_pp": 0.9,
+          "ci95_lo": -2.7,
+          "ci95_hi": 4.4,
+          "n10_a_only": 167,
+          "n01_b_only": 158,
+          "mcnemar_p": 0.6572824395846524
+        },
+        "default": {
+          "n": 500,
+          "a_sr_pct": 54.0,
+          "b_sr_pct": 51.0,
+          "diff_pp": 3.0,
+          "ci95_lo": -2.4,
+          "ci95_hi": 8.2,
+          "n10_a_only": 94,
+          "n01_b_only": 79,
+          "mcnemar_p": 0.28711819509781017
+        },
+        "shifted": {
+          "n": 500,
+          "a_sr_pct": 48.2,
+          "b_sr_pct": 49.4,
+          "diff_pp": -1.2,
+          "ci95_lo": -6.0,
+          "ci95_hi": 3.6,
+          "n10_a_only": 73,
+          "n01_b_only": 79,
+          "mcnemar_p": 0.6852087510703436
+        }
+      },
+      {
+        "comparison": "DINO-32 E38-B + E41 vs DINO-32 E38-B",
+        "pooled": {
+          "n": 1000,
+          "a_sr_pct": 48.1,
+          "b_sr_pct": 51.1,
+          "diff_pp": -3.0,
+          "ci95_lo": -6.4,
+          "ci95_hi": 0.4,
+          "n10_a_only": 141,
+          "n01_b_only": 171,
+          "mcnemar_p": 0.10047690609095601
+        },
+        "default": {
+          "n": 500,
+          "a_sr_pct": 49.8,
+          "b_sr_pct": 54.0,
+          "diff_pp": -4.2,
+          "ci95_lo": -9.2,
+          "ci95_hi": 0.8,
+          "n10_a_only": 72,
+          "n01_b_only": 93,
+          "mcnemar_p": 0.1192051902607035
+        },
+        "shifted": {
+          "n": 500,
+          "a_sr_pct": 46.4,
+          "b_sr_pct": 48.2,
+          "diff_pp": -1.8,
+          "ci95_lo": -6.6,
+          "ci95_hi": 3.0,
+          "n10_a_only": 69,
+          "n01_b_only": 78,
+          "mcnemar_p": 0.5095015886349892
+        }
+      },
+      {
+        "comparison": "DINO-32 E38-B + E41 vs DINO-32 Base",
+        "pooled": {
+          "n": 1000,
+          "a_sr_pct": 48.1,
+          "b_sr_pct": 50.2,
+          "diff_pp": -2.1,
+          "ci95_lo": -5.6,
+          "ci95_hi": 1.4,
+          "n10_a_only": 152,
+          "n01_b_only": 173,
+          "mcnemar_p": 0.2672296304683127
+        },
+        "default": {
+          "n": 500,
+          "a_sr_pct": 49.8,
+          "b_sr_pct": 51.0,
+          "diff_pp": -1.2,
+          "ci95_lo": -6.0,
+          "ci95_hi": 3.8,
+          "n10_a_only": 79,
+          "n01_b_only": 85,
+          "mcnemar_p": 0.6963409692892952
+        },
+        "shifted": {
+          "n": 500,
+          "a_sr_pct": 46.4,
+          "b_sr_pct": 49.4,
+          "diff_pp": -3.0,
+          "ci95_lo": -8.0,
+          "ci95_hi": 2.0,
+          "n10_a_only": 73,
+          "n01_b_only": 88,
+          "mcnemar_p": 0.2698211520923404
+        }
+      },
+      {
+        "comparison": "DINO-32 E38-B + E41 vs DINO-4 Base (D1 Single)",
+        "pooled": {
+          "n": 1000,
+          "a_sr_pct": 48.1,
+          "b_sr_pct": 46.6,
+          "diff_pp": 1.5,
+          "ci95_lo": -2.0,
+          "ci95_hi": 4.9,
+          "n10_a_only": 165,
+          "n01_b_only": 150,
+          "mcnemar_p": 0.43026933061683015
+        },
+        "default": {
+          "n": 500,
+          "a_sr_pct": 49.8,
+          "b_sr_pct": 48.4,
+          "diff_pp": 1.4,
+          "ci95_lo": -3.6,
+          "ci95_hi": 6.2,
+          "n10_a_only": 82,
+          "n01_b_only": 75,
+          "mcnemar_p": 0.6321848782933405
+        },
+        "shifted": {
+          "n": 500,
+          "a_sr_pct": 46.4,
+          "b_sr_pct": 44.8,
+          "diff_pp": 1.6,
+          "ci95_lo": -3.4,
+          "ci95_hi": 6.6,
+          "n10_a_only": 83,
+          "n01_b_only": 75,
+          "mcnemar_p": 0.5777428358653738
+        }
+      },
+      {
+        "comparison": "DINO-32 E38-B vs DINO-4 Base (D1 Single)",
+        "pooled": {
+          "n": 1000,
+          "a_sr_pct": 51.1,
+          "b_sr_pct": 46.6,
+          "diff_pp": 4.5,
+          "ci95_lo": 1.0,
+          "ci95_hi": 8.1,
+          "n10_a_only": 190,
+          "n01_b_only": 145,
+          "mcnemar_p": 0.01609072150707743
+        },
+        "default": {
+          "n": 500,
+          "a_sr_pct": 54.0,
+          "b_sr_pct": 48.4,
+          "diff_pp": 5.6,
+          "ci95_lo": 0.6,
+          "ci95_hi": 10.6,
+          "n10_a_only": 98,
+          "n01_b_only": 70,
+          "mcnemar_p": 0.0369268042770572
+        },
+        "shifted": {
+          "n": 500,
+          "a_sr_pct": 48.2,
+          "b_sr_pct": 44.8,
+          "diff_pp": 3.4,
+          "ci95_lo": -1.8,
+          "ci95_hi": 8.6,
+          "n10_a_only": 92,
+          "n01_b_only": 75,
+          "mcnemar_p": 0.2155518743837542
+        }
+      }
+    ]
+  },
+  "repr": {
+    "dino4_base": {
+      "arm": "dino4_base",
+      "encoder_kind": "dino4",
+      "encoder_ckpt": "/data2/huangxiangyun/project/icl/exp_d/d1_4x4_parity/outputs/pretrain/d1_4x4_parity_single/seed42/encoder_ema.pt",
+      "encoder_params": 7400064,
+      "chain_val": {
+        "z_op": {
+          "dim": 1536,
+          "geom": {
+            "erank": 129.59,
+            "aniso": 0.0019
+          },
+          "xsc_retrieval": {
+            "n_valid_queries": 1500,
+            "mAP_pct": 25.42,
+            "R1_pct": 76.4,
+            "R5_pct": 92.47
+          },
+          "xobj_retrieval": {
+            "n_valid_queries": 1500,
+            "mAP_pct": 21.63,
+            "R1_pct": 37.27,
+            "R5_pct": 59.6
+          },
+          "act_r2": 0.5825,
+          "obj_r2": 0.5056,
+          "stage_f1_pct": 64.42
+        },
+        "full": {
+          "dim": 3072,
+          "geom": {
+            "erank": 235.62,
+            "aniso": 0.0253
+          },
+          "xsc_retrieval": {
+            "n_valid_queries": 1500,
+            "mAP_pct": 25.32,
+            "R1_pct": 76.6,
+            "R5_pct": 93.33
+          },
+          "xobj_retrieval": {
+            "n_valid_queries": 1500,
+            "mAP_pct": 21.28,
+            "R1_pct": 37.67,
+            "R5_pct": 61.67
+          },
+          "act_r2": 0.779,
+          "obj_r2": 0.7039,
+          "stage_f1_pct": 68.9
+        }
+      },
+      "combo_unseen10": {
+        "z_op": {
+          "dim": 1536,
+          "geom": {
+            "erank": 103.16,
+            "aniso": 0.0023
+          },
+          "xtask_retrieval": {
+            "n_valid_queries": 1500,
+            "mAP_pct": 29.35,
+            "R1_pct": 54.87,
+            "R5_pct": 76.8
+          },
+          "act_r2": 0.6785,
+          "obj_r2": 0.6365,
+          "stage_f1_pct": 72.41
+        },
+        "full": {
+          "dim": 3072,
+          "geom": {
+            "erank": 179.83,
+            "aniso": 0.038
+          },
+          "xtask_retrieval": {
+            "n_valid_queries": 1500,
+            "mAP_pct": 30.61,
+            "R1_pct": 54.8,
+            "R5_pct": 79.93
+          },
+          "act_r2": 0.844,
+          "obj_r2": 0.6722,
+          "stage_f1_pct": 77.8
+        }
+      },
+      "elapsed_sec": 57.1
+    },
+    "dino32_base": {
+      "arm": "dino32_base",
+      "encoder_kind": "dino32",
+      "encoder_ckpt": "/data2/huangxiangyun/project/icl/exp_d/d2/outputs/pretrain/dino32_base/seed42/encoder_ema.pt",
+      "encoder_params": 42573312,
+      "chain_val": {
+        "z_op": {
+          "dim": 12288,
+          "geom": {
+            "erank": 230.49,
+            "aniso": 0.565
+          },
+          "xsc_retrieval": {
+            "n_valid_queries": 1500,
+            "mAP_pct": 34.63,
+            "R1_pct": 78.87,
+            "R5_pct": 96.07
+          },
+          "xobj_retrieval": {
+            "n_valid_queries": 1500,
+            "mAP_pct": 28.96,
+            "R1_pct": 50.93,
+            "R5_pct": 79.2
+          },
+          "act_r2": 0.8576,
+          "obj_r2": 0.7514,
+          "stage_f1_pct": 76.34
+        },
+        "full": {
+          "dim": 24576,
+          "geom": {
+            "erank": 223.51,
+            "aniso": 0.4756
+          },
+          "xsc_retrieval": {
+            "n_valid_queries": 1500,
+            "mAP_pct": 35.52,
+            "R1_pct": 79.07,
+            "R5_pct": 95.87
+          },
+          "xobj_retrieval": {
+            "n_valid_queries": 1500,
+            "mAP_pct": 30.06,
+            "R1_pct": 50.27,
+            "R5_pct": 78.2
+          },
+          "act_r2": 0.8603,
+          "obj_r2": 0.7646,
+          "stage_f1_pct": 76.84
+        }
+      },
+      "combo_unseen10": {
+        "z_op": {
+          "dim": 12288,
+          "geom": {
+            "erank": 171.52,
+            "aniso": 0.5642
+          },
+          "xtask_retrieval": {
+            "n_valid_queries": 1500,
+            "mAP_pct": 35.68,
+            "R1_pct": 64.53,
+            "R5_pct": 82.93
+          },
+          "act_r2": 0.9054,
+          "obj_r2": 0.8401,
+          "stage_f1_pct": 81.85
+        },
+        "full": {
+          "dim": 24576,
+          "geom": {
+            "erank": 167.44,
+            "aniso": 0.4838
+          },
+          "xtask_retrieval": {
+            "n_valid_queries": 1500,
+            "mAP_pct": 36.35,
+            "R1_pct": 65.8,
+            "R5_pct": 83.27
+          },
+          "act_r2": 0.9089,
+          "obj_r2": 0.8465,
+          "stage_f1_pct": 83.1
+        }
+      },
+      "elapsed_sec": 63.4
+    },
+    "dino32_e38b": {
+      "arm": "dino32_e38b",
+      "encoder_kind": "dino32",
+      "encoder_ckpt": "/data2/huangxiangyun/project/icl/exp_d/d2/outputs/pretrain/dino32_e38b/seed42/encoder_ema.pt",
+      "encoder_params": 42573312,
+      "chain_val": {
+        "z_op": {
+          "dim": 12288,
+          "geom": {
+            "erank": 148.45,
+            "aniso": 0.2536
+          },
+          "xsc_retrieval": {
+            "n_valid_queries": 1500,
+            "mAP_pct": 40.66,
+            "R1_pct": 81.93,
+            "R5_pct": 96.8
+          },
+          "xobj_retrieval": {
+            "n_valid_queries": 1500,
+            "mAP_pct": 36.75,
+            "R1_pct": 59.2,
+            "R5_pct": 82.67
+          },
+          "act_r2": 0.9003,
+          "obj_r2": 0.799,
+          "stage_f1_pct": 82.3
+        },
+        "full": {
+          "dim": 24576,
+          "geom": {
+            "erank": 145.22,
+            "aniso": 0.2957
+          },
+          "xsc_retrieval": {
+            "n_valid_queries": 1500,
+            "mAP_pct": 41.3,
+            "R1_pct": 82.13,
+            "R5_pct": 96.87
+          },
+          "xobj_retrieval": {
+            "n_valid_queries": 1500,
+            "mAP_pct": 37.79,
+            "R1_pct": 58.6,
+            "R5_pct": 84.2
+          },
+          "act_r2": 0.9014,
+          "obj_r2": 0.8272,
+          "stage_f1_pct": 81.88
+        }
+      },
+      "combo_unseen10": {
+        "z_op": {
+          "dim": 12288,
+          "geom": {
+            "erank": 90.33,
+            "aniso": 0.3408
+          },
+          "xtask_retrieval": {
+            "n_valid_queries": 1500,
+            "mAP_pct": 42.61,
+            "R1_pct": 70.2,
+            "R5_pct": 86.87
+          },
+          "act_r2": 0.9306,
+          "obj_r2": 0.8736,
+          "stage_f1_pct": 83.3
+        },
+        "full": {
+          "dim": 24576,
+          "geom": {
+            "erank": 91.24,
+            "aniso": 0.3893
+          },
+          "xtask_retrieval": {
+            "n_valid_queries": 1500,
+            "mAP_pct": 42.98,
+            "R1_pct": 70.4,
+            "R5_pct": 87.2
+          },
+          "act_r2": 0.9311,
+          "obj_r2": 0.8774,
+          "stage_f1_pct": 84.69
+        }
+      },
+      "elapsed_sec": 18.8
+    },
+    "dino32_e38b_e41": {
+      "arm": "dino32_e38b_e41",
+      "encoder_kind": "dino32",
+      "encoder_ckpt": "/data2/huangxiangyun/project/icl/exp_d/d2/outputs/pretrain/dino32_e38b_e41/seed42/encoder_ema.pt",
+      "encoder_params": 42573312,
+      "chain_val": {
+        "z_op": {
+          "dim": 12288,
+          "geom": {
+            "erank": 166.92,
+            "aniso": 0.3171
+          },
+          "xsc_retrieval": {
+            "n_valid_queries": 1500,
+            "mAP_pct": 41.03,
+            "R1_pct": 82.2,
+            "R5_pct": 96.47
+          },
+          "xobj_retrieval": {
+            "n_valid_queries": 1500,
+            "mAP_pct": 37.58,
+            "R1_pct": 60.8,
+            "R5_pct": 84.8
+          },
+          "act_r2": 0.9003,
+          "obj_r2": 0.8211,
+          "stage_f1_pct": 81.87
+        },
+        "full": {
+          "dim": 24576,
+          "geom": {
+            "erank": 161.4,
+            "aniso": 0.3254
+          },
+          "xsc_retrieval": {
+            "n_valid_queries": 1500,
+            "mAP_pct": 41.61,
+            "R1_pct": 82.0,
+            "R5_pct": 96.53
+          },
+          "xobj_retrieval": {
+            "n_valid_queries": 1500,
+            "mAP_pct": 38.51,
+            "R1_pct": 60.53,
+            "R5_pct": 84.33
+          },
+          "act_r2": 0.9007,
+          "obj_r2": 0.8265,
+          "stage_f1_pct": 82.44
+        }
+      },
+      "combo_unseen10": {
+        "z_op": {
+          "dim": 12288,
+          "geom": {
+            "erank": 109.28,
+            "aniso": 0.3827
+          },
+          "xtask_retrieval": {
+            "n_valid_queries": 1500,
+            "mAP_pct": 44.37,
+            "R1_pct": 70.27,
+            "R5_pct": 88.8
+          },
+          "act_r2": 0.9307,
+          "obj_r2": 0.8766,
+          "stage_f1_pct": 83.74
+        },
+        "full": {
+          "dim": 24576,
+          "geom": {
+            "erank": 106.41,
+            "aniso": 0.4071
+          },
+          "xtask_retrieval": {
+            "n_valid_queries": 1500,
+            "mAP_pct": 44.92,
+            "R1_pct": 71.27,
+            "R5_pct": 89.13
+          },
+          "act_r2": 0.9281,
+          "obj_r2": 0.8806,
+          "stage_f1_pct": 82.77
+        }
+      },
+      "elapsed_sec": 14.7
+    }
+  }
+}
