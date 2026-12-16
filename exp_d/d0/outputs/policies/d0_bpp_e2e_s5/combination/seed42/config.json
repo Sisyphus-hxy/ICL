@@ -1,0 +1,58 @@
+{
+  "experiment": "d0_dinov2_bpp",
+  "arm": "d0_bpp_e2e_s5",
+  "benchmark": "combination",
+  "seed": 42,
+  "freeze_chunk_encoder": false,
+  "chunk_encoder_ckpt": null,
+  "precomputed_latents": null,
+  "s5_episodes": 369,
+  "s5_train_starts": 16852,
+  "val_samples": 1024,
+  "total_steps": 20000,
+  "val_every_steps": 2000,
+  "batch_size": 256,
+  "micro_batch_size": 256,
+  "grad_accum": 1,
+  "lr": 0.00015,
+  "min_lr": 1e-05,
+  "warmup_steps": 500,
+  "weight_decay": 0.01,
+  "grad_clip_norm": 1.0,
+  "ema_decay": 0.999,
+  "dropout": 0.1,
+  "checkpoint_group_size": 128,
+  "use_bf16": true,
+  "parameter_summary": {
+    "shared_tokenizer": {
+      "total": 309120,
+      "trainable": 309120
+    },
+    "submodules": {
+      "chunk_encoder_incl_tokenizer": {
+        "total": 7415808,
+        "trainable": 7415808
+      },
+      "chunk_encoder_excl_tokenizer": {
+        "total": 7106688,
+        "trainable": 7106688
+      },
+      "cur_obs_encoder_excl_tokenizer": {
+        "total": 4738560,
+        "trainable": 4738560
+      },
+      "prompt_reader": {
+        "total": 9549504,
+        "trainable": 9549504
+      },
+      "action_decoder": {
+        "total": 27336458,
+        "trainable": 27336458
+      }
+    },
+    "total_params": 49040330,
+    "trainable_params": 49040330,
+    "total_params_M": 49.04,
+    "trainable_params_M": 49.04
+  }
+}

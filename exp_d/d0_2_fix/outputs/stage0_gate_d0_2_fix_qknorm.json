@@ -1,0 +1,143 @@
+{
+  "variant_tag": "d0_2_fix_qknorm",
+  "seed": 42,
+  "offline": {
+    "best_step": 18000,
+    "best_val_cross_mse10": 0.02702,
+    "wrong_demo_ratio": 1.581,
+    "no_demo_ratio": 3.474,
+    "grip_sign_acc_pct": 94.48,
+    "val_max_w": 0.3027,
+    "val_sink_mass": 0.057,
+    "wall_min": 44.1,
+    "peak_vram_gib": 17.07
+  },
+  "closed_loop": {
+    "default": 38.2,
+    "default_n": 500,
+    "default_succ": 191,
+    "shifted": 38.8,
+    "shifted_n": 500,
+    "shifted_succ": 194,
+    "counterfactual": 1.5,
+    "counterfactual_n": 200,
+    "counterfactual_succ": 3,
+    "no_demo": 0.0,
+    "no_demo_n": 200,
+    "no_demo_succ": 0,
+    "pooled_def_shf": 38.5,
+    "pooled_n": 1000,
+    "pooled_succ": 385,
+    "failure_types_def_shf": {
+      "grasped_wrong_place_or_drop": 544,
+      "success": 385,
+      "never_grasped_approach_fail": 67,
+      "wrong_bowl_grasped": 4
+    },
+    "mean_max_w": 0.2558,
+    "mean_sink_mass": 0.054,
+    "avg_per_req_total_ms": 31.32,
+    "avg_batch_dinov2_ms": 11.29,
+    "avg_batch_policy_ms": 117.04,
+    "per_task_pooled_pct": {
+      "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_cookie_box": 44.0,
+      "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate": 24.0,
+      "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_in_the_black_bowl_next_to_the_ramekin": 1.0,
+      "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_stove": 58.0,
+      "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_in_the_black_bowl_on_the_wooden_cabinet": 23.0,
+      "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_wooden_cabinet": 84.0,
+      "pick_up_the_black_bowl_on_the_plate_and_place_it_in_the_black_bowl_on_the_table_center": 10.0,
+      "pick_up_the_black_bowl_on_the_plate_and_place_it_on_the_table_center": 35.0,
+      "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_ramekin": 31.0,
+      "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_between_the_plate_and_the_ramekin": 75.0
+    }
+  },
+  "vs_d0_2_orig_mcnemar": {
+    "n": 1000,
+    "a_sr_pct": 38.5,
+    "b_sr_pct": 31.2,
+    "diff_pp": 7.3,
+    "ci95_lo": 3.9,
+    "ci95_hi": 10.7,
+    "n10_a_only": 195,
+    "n01_b_only": 122,
+    "mcnemar_p": 4.8955877299482106e-05
+  },
+  "gain_vs_d0_2_orig_pp": 7.3,
+  "gate_thresholds": {
+    "sink_healthy_max": 0.55,
+    "sink_hard_fail": 0.7,
+    "wrong_cross_min": 1.35,
+    "chain_rerun_gain_pp": 3.0
+  },
+  "gate_passed": true,
+  "decision": "PASS_RUN_CHAIN_SCRATCH",
+  "reader_diagnostics": {
+    "hq_reader_std": 0.6579,
+    "md_reader_std": 0.1167,
+    "alpha_m": 0.07016,
+    "alpha_m_grad": 0.023086,
+    "sink_param_norm": 0.8753,
+    "sink_grad_norm": 0.007874,
+    "last_layer_sink_mass": 0.04956,
+    "last_layer_max_w": 0.32651,
+    "layers": [
+      {
+        "q_pre_norm": 3.7652,
+        "k_pre_norm": 0.8032,
+        "k_sink_pre_norm": 0.1856,
+        "k_demo_pre_norm": 0.8395,
+        "q_post_norm": 7.2597,
+        "k_post_norm": 7.2597,
+        "v_norm": 0.8949,
+        "v_sink_norm": 0.0874,
+        "v_demo_norm": 0.9424,
+        "attn_entropy": 2.5757,
+        "sink_mass": 0.3635,
+        "layer": 0
+      },
+      {
+        "q_pre_norm": 4.1017,
+        "k_pre_norm": 0.8239,
+        "k_sink_pre_norm": 0.1897,
+        "k_demo_pre_norm": 0.8612,
+        "q_post_norm": 7.4097,
+        "k_post_norm": 7.4094,
+        "v_norm": 0.8032,
+        "v_sink_norm": 0.0768,
+        "v_demo_norm": 0.8459,
+        "attn_entropy": 2.5416,
+        "sink_mass": 0.2985,
+        "layer": 1
+      },
+      {
+        "q_pre_norm": 4.0613,
+        "k_pre_norm": 0.8104,
+        "k_sink_pre_norm": 0.1816,
+        "k_demo_pre_norm": 0.8474,
+        "q_post_norm": 7.447,
+        "k_post_norm": 7.4499,
+        "v_norm": 0.7469,
+        "v_sink_norm": 0.0728,
+        "v_demo_norm": 0.7866,
+        "attn_entropy": 2.6136,
+        "sink_mass": 0.2478,
+        "layer": 2
+      },
+      {
+        "q_pre_norm": 4.0918,
+        "k_pre_norm": 0.7953,
+        "k_sink_pre_norm": 0.15,
+        "k_demo_pre_norm": 0.8333,
+        "q_post_norm": 7.3576,
+        "k_post_norm": 7.3589,
+        "v_norm": 0.717,
+        "v_sink_norm": 0.0678,
+        "v_demo_norm": 0.7552,
+        "attn_entropy": 2.7839,
+        "sink_mass": 0.0496,
+        "layer": 3
+      }
+    ]
+  }
+}
