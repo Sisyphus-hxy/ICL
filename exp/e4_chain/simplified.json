@@ -1,0 +1,17 @@
+{
+  "experiment": "e4_simplified_v1",
+  "seed": 41,
+  "global_batch": 256,
+  "clip_norm": 1.0,
+  "cosine_floor_fraction": 0.1,
+  "stage1": {
+    "epochs": 50,
+    "peak_lrs": {"behavior_encoder": 0.0002, "decoder": 0.0002}
+  },
+  "stage2": {
+    "epochs": 30,
+    "peak_lrs": {"behavior_encoder": 0.00002, "decoder": 0.00001, "observation_encoder": 0.0001, "transfer": 0.0001},
+    "demo_weight": 0.5,
+    "residual_weight": 0.001
+  }
+}

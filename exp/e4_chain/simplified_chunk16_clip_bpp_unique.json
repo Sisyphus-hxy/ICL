@@ -1,0 +1,19 @@
+{
+  "experiment": "e4_simplified_native16_clip_bpp_unique_v1",
+  "parent": "training/simplified/stage1/best.pt",
+  "vision_weights": "bpp/.cache/huggingface/hub/models--timm--vit_base_patch16_clip_224.openai/snapshots/977e3dd0ec55ab8da155f2fbeb6b5f54948b6e3d/pytorch_model.bin",
+  "vision_revision": "977e3dd0ec55ab8da155f2fbeb6b5f54948b6e3d",
+  "vision_sha256": "53b401837e5baa82115d3b6db60c6fff43cfd1a6412e48ed0193d54a69d2f993",
+  "seed": 42,
+  "validation_seed": 42,
+  "global_batch": 256,
+  "microbatch_per_rank": 16,
+  "clip_norm": 1.0,
+  "cosine_floor_fraction": 0.1,
+  "stage2": {
+    "epochs": 80,
+    "peak_lrs": {"behavior_encoder": 0.00002, "decoder": 0.00001, "observation_encoder": 0.0001, "transfer": 0.0001, "vision_backbone": 0.00001},
+    "demo_weight": 0.5,
+    "residual_weight": 0.001
+  }
+}
