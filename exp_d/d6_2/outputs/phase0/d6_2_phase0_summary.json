@@ -1,0 +1,60 @@
+{
+  "experiment": "D6.2 \u2014 Downstream Demo-Query Pairing Compatibility",
+  "gate_decision": {
+    "phase1_training_triggered": false,
+    "verdict": "STOP_AT_PHASE0_DO_NOT_RETRAIN",
+    "condition_1_weak_fine_grained_compat": true,
+    "condition_2_unlabeled_visual_pairing_improves_compat": false,
+    "evidence": {
+      "s5_u_mean": 1.3333,
+      "s5_frac_u1_zero_choice_pct": 66.67,
+      "s5_real_cross_global_core8_r": 0.5497,
+      "s5_real_cross_wt_resid_core8_r": 0.0353,
+      "s5_real_cross_wt_resid_core8_rho": -0.0131,
+      "s5_real_cross_layout_ctrl_core8_r": 0.0342,
+      "s5_best_leakfree_unlabeled_method": "visual_d3_zctx0_top1",
+      "s5_best_leakfree_unlabeled_r_wt": 0.0298,
+      "s5_best_leakfree_unlabeled_mae_red_pct": 1.69,
+      "s5_oracle_core8_r_wt": 0.1027,
+      "s5_oracle_core8_mae_red_pct": 6.88,
+      "test_u49_visual_dino_v0_r_wt": -0.0403,
+      "test_u49_phys_layout_oracle_r_wt": 0.0271,
+      "test_u49_pre_release_causal_r_wt": {
+        "causal_step_obs_dino": 0.0772,
+        "causal_step_prefix_d3": 0.0359
+      },
+      "test_u49_oracle_core8_r_wt": 0.8982,
+      "s5_relwin_mlp_delta_r2_pos_xy": {
+        "actual_cross": 0.00086,
+        "visual_v0": -0.00221,
+        "oracle_core8": 0.00037,
+        "query_self_ceiling": 0.15638
+      },
+      "s5_relwin_mlp_delta_r2_grip": {
+        "actual_cross": 0.00108,
+        "visual_v0": 0.00843,
+        "oracle_core8": 0.00849,
+        "query_self_ceiling": 0.07807
+      },
+      "test_u49_relwin_mlp_delta_r2_grip": {
+        "actual_cross": 0.01958,
+        "visual_v0": 0.01368,
+        "oracle_core8": 0.08675,
+        "query_self_ceiling": 0.10343
+      }
+    },
+    "reasons_not_to_retrain": [
+      "Structural S5 pool ceiling: 66.67% of Combination S5 queries (246/369) have u=1 (literally one cross-demo candidate, zero choice) and 33.33% have u=2 (mean u=1.333). Even omniscient physical-GT Oracle only achieves Core-8 r_wt=+0.103 (MAE_red=+6.9%) and ~0 incremental action R^2 inside S5.",
+      "Unlabeled leak-free pairing fails inside S5: Best leak-free method on S5 achieves r_wt=+0.030 (MAE_red=+1.7%, MedAE_red=+2.1%) and ~0.000 incremental action R^2 across all channels.",
+      "Physical/causal indeterminacy even in 37x larger pool (u=49): Initial layout L_0 explains ~0.0% of within-task fine-grained release residuals (5-fold CV R^2 in [-0.011, +0.017]). Even exact 3D physical layout Oracle at u=49 gets r_wt=+0.027 (MAE_red=+1.8%), visual_dino_v0 gets r_wt=-0.040, and strictly causal pre-release step matching gets r_wt=+0.036..+0.077. Only future-frame-leaking full-video matching (disallowed) or physical GT Oracle can match release execution."
+    ]
+  },
+  "artifacts": {
+    "phase0_1_dataloader_audit": "/data2/huangxiangyun/project/icl/exp_d/d6_2/outputs/phase0/phase0_1_dataloader_audit.json",
+    "phase0_2_3_pairing_compat": "/data2/huangxiangyun/project/icl/exp_d/d6_2/outputs/phase0/phase0_2_3_pairing_compat.json",
+    "phase0_4_pairing_strategies": "/data2/huangxiangyun/project/icl/exp_d/d6_2/outputs/phase0/phase0_4_pairing_strategies.json",
+    "phase0_4b_stage_causal_audit": "/data2/huangxiangyun/project/icl/exp_d/d6_2/outputs/phase0/phase0_4b_stage_causal_audit.json",
+    "phase0_5_action_incremental_r2": "/data2/huangxiangyun/project/icl/exp_d/d6_2/outputs/phase0/phase0_5_action_incremental_r2.json",
+    "phase0_5b_channel_matched_dim": "/data2/huangxiangyun/project/icl/exp_d/d6_2/outputs/phase0/phase0_5b_channel_matched_dim.json"
+  }
+}
