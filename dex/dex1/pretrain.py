@@ -27,7 +27,7 @@ import numpy as np
 import torch
 import torch.nn as nn
 
-REPO_ROOT = Path("/data2/huangxiangyun/project/icl")
+REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT))
 
 from dex.dex1 import OUTPUT_DIR, VISUAL_CACHE_DIR

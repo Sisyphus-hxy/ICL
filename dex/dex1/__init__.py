@@ -1,12 +1,13 @@
 """DEX1 — Synchronized Multi-View Dexterous Behavior Representation."""
 
+import os
 from pathlib import Path
 
-DEX1_ROOT = Path("/data2/huangxiangyun/project/icl/dex/dex1")
-AUDIT_DIR = DEX1_ROOT / "audit"
-VISUAL_CACHE_DIR = DEX1_ROOT / "cache" / "visual"
-EVAL_CACHE_DIR = DEX1_ROOT / "cache" / "eval_only"
-OUTPUT_DIR = DEX1_ROOT / "outputs"
+DEX1_ROOT = Path(os.environ.get("DEX1_ROOT", Path(__file__).resolve().parent))
+AUDIT_DIR = Path(os.environ.get("DEX1_AUDIT_DIR", DEX1_ROOT / "audit"))
+VISUAL_CACHE_DIR = Path(os.environ.get("DEX1_VISUAL_CACHE_DIR", DEX1_ROOT / "cache" / "visual"))
+EVAL_CACHE_DIR = Path(os.environ.get("DEX1_EVAL_CACHE_DIR", DEX1_ROOT / "cache" / "eval_only"))
+OUTPUT_DIR = Path(os.environ.get("DEX1_OUTPUT_DIR", DEX1_ROOT / "outputs"))
 
 VIEWS = ("front", "wrist_left", "wrist_right")
 NUM_VIEWS = 3

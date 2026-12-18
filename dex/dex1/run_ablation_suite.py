@@ -19,7 +19,7 @@ from typing import List
 
 import torch
 
-REPO_ROOT = Path("/data2/huangxiangyun/project/icl")
+REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT))
 
 from dex.dex1 import OUTPUT_DIR, VISUAL_CACHE_DIR
@@ -53,6 +53,8 @@ def main() -> None:
     p.add_argument("--log-every", type=int, default=1000)
     p.add_argument("--eval-every", type=int, default=2000)
     p.add_argument("--output-dir", type=str, default=str(OUTPUT_DIR / "checkpoints"))
+    p.add_argument("--gpu-resident", action="store_true", default=True)
+    p.add_argument("--no-gpu-resident", dest="gpu_resident", action="store_false")
     p.add_argument("--skip-existing", action="store_true", default=True)
     args = p.parse_args()
 
@@ -60,7 +62,7 @@ def main() -> None:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     assert device.type == "cuda", "Expected CUDA GPU!"
     print(
-        f"[DEX1-Suite] Loading GPU-resident PureVisualClipBank (train+val ONLY) on "
+        f"[DEX1-Suite] Loading PureVisualClipBank (train+val ONLY, gpu_resident={args.gpu_resident}) on "
         f"{torch.cuda.get_device_name(0)}...",
         flush=True,
     )
@@ -68,7 +70,7 @@ def main() -> None:
         visual_cache_dir=VISUAL_CACHE_DIR,
         splits_to_load=(0, 1),
         device=device,
-        gpu_resident=True,
+        gpu_resident=args.gpu_resident,
     )
     print(
         f"[DEX1-Suite] Bank ready in {time.monotonic()-t0:.1f}s | "
@@ -98,7 +100,7 @@ def main() -> None:
                 dropout=args.dropout,
                 log_every=args.log_every,
                 eval_every=args.eval_every,
-                gpu_resident=True,
+                gpu_resident=args.gpu_resident,
                 skip_existing=args.skip_existing,
             )
             m = run_pretrain(run_ns, shared_bank=shared_bank)

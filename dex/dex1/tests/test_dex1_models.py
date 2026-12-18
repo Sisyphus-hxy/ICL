@@ -8,7 +8,7 @@ from pathlib import Path
 
 import torch
 
-REPO_ROOT = Path("/data2/huangxiangyun/project/icl")
+REPO_ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO_ROOT))
 
 from dex.dex1.models import DEXPretrainModel, compute_dex_state_change_targets
