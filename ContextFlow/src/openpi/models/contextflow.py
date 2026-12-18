@@ -417,7 +417,7 @@ class ContextFlow(_model.BaseModel):
 
     @at.typecheck
     def embed_midfix(
-        self, obs: _model.ObservationIncontext, train: bool = False
+        self, obs: _model.ObservationIncontext, train: bool = False, *, demo_memory=None
     ) -> tuple[at.Float[at.Array, "b s emb"], at.Bool[at.Array, "b s"], at.Bool[at.Array, " s"]]:
 
         input_mask = []
@@ -452,6 +452,21 @@ class ContextFlow(_model.BaseModel):
             ar_mask += [False] * tokenized_inputs.shape[1]
 
         # -------------------------------------------------------------------------
+        # Accept valid-only memory or (memory, mask) with the deployment slot layout.
+        if demo_memory is not None:
+            if isinstance(demo_memory, tuple):
+                demo_memory, demo_mask = demo_memory
+            else:
+                demo_mask = jnp.ones(demo_memory.shape[:2], dtype=jnp.bool_)
+            if demo_memory.ndim != 3 or demo_memory.shape[::2] != (obs.state.shape[0], self._image_embed_dim):
+                raise ValueError("Expected [batch, demo_tokens, prompt_expert_width]")
+            if demo_mask.shape != demo_memory.shape[:2] or demo_mask.dtype != jnp.bool_:
+                raise ValueError("Expected a boolean mask matching the batch and demonstration slots")
+            tokens.append(demo_memory)
+            input_mask.append(demo_mask)
+            ar_mask += [False] * demo_memory.shape[1]
+            return jnp.concatenate(tokens, axis=1), jnp.concatenate(input_mask, axis=1), jnp.array(ar_mask)
+
         # embed in-context images
         if self.use_image_prompts:
             for name in obs.incontext_images:
@@ -603,6 +618,7 @@ class ContextFlow(_model.BaseModel):
         actions: _model.Actions,
         *,
         train: bool = False,
+        demo_memory=None,
     ) -> at.Float[at.Array, "*b ah"]:
         preprocess_rng, noise_rng, time_rng = jax.random.split(rng, 3)
         observation = _model.preprocess_observation_incontext(preprocess_rng, observation, train=train)
@@ -614,7 +630,7 @@ class ContextFlow(_model.BaseModel):
         x_t = time_expanded * noise + (1 - time_expanded) * actions
         u_t = noise - actions
 
-        midfix_tokens, midfix_mask, midfix_ar_mask = self.embed_midfix(observation, train=train)
+        midfix_tokens, midfix_mask, midfix_ar_mask = self.embed_midfix(observation, train=train, demo_memory=demo_memory)
         suffix_tokens, suffix_mask, suffix_ar_mask = self.embed_suffix(observation, x_t, time)
         input_mask = jnp.concatenate([midfix_mask, suffix_mask], axis=1)
         ar_mask = jnp.concatenate([midfix_ar_mask, suffix_ar_mask], axis=0)
@@ -634,15 +650,20 @@ class ContextFlow(_model.BaseModel):
         observation: _model.ObservationIncontext,
         *,
         num_steps: int | at.Int[at.Array, ""] = 10,
+        demo_memory=None,
+        initial_noise=None,
     ) -> _model.Actions:
         observation = _model.preprocess_observation_incontext(None, observation, train=False)
         # note that we use the convention more common in diffusion literature, where t=1 is noise and t=0 is the target
         # distribution. yes, this is the opposite of the pi0 paper, and I'm sorry.
         dt = -1.0 / num_steps
         batch_size = observation.state.shape[0]
-        noise = jax.random.normal(rng, (batch_size, self.action_horizon, self.action_dim))
+        noise_shape = (batch_size, self.action_horizon, self.action_dim)
+        noise = jax.random.normal(rng, noise_shape) if initial_noise is None else initial_noise
+        if noise.shape != noise_shape:
+            raise ValueError(f"Expected initial noise of shape {noise_shape}, got {noise.shape}")
 
-        midfix_tokens, midfix_mask, midfix_ar_mask = self.embed_midfix(observation)
+        midfix_tokens, midfix_mask, midfix_ar_mask = self.embed_midfix(observation, demo_memory=demo_memory)
 
         midfix_attn_mask = make_attn_mask(midfix_mask, midfix_ar_mask)
         positions = jnp.cumsum(midfix_mask, axis=1) - 1

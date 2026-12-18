@@ -54,7 +54,17 @@ def dataset_root():
     return Path(_cfg()['datasets'])
 
 
+# Native trajectory experiments can use the locally installed seen-task splits
+# independently of the default frozen-policy benchmark inventory.
+SEEN_SPLITS = {
+    'liberogen_spatial_combination_seen': 'libero_spatial_selected_combinations_inverse_view',
+    'liberogen_goal_chain_seen': 'libero_goal_chain_selected_inverse_view',
+}
+
+
 def split_of(benchmark):
+    if benchmark in SEEN_SPLITS:
+        return SEEN_SPLITS[benchmark]
     return BENCHMARKS[benchmark]['split']
 
 
