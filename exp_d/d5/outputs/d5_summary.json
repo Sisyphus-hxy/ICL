@@ -1,0 +1,3979 @@
+{
+  "seed": 42,
+  "arms": {
+    "d2_base": {
+      "label": "D2 DINO-32 Base (Q4x4)",
+      "is_d5": false,
+      "policy": {
+        "combination": {
+          "best_step": 20000,
+          "best_val_cross_mse10": 0.027015838772058487,
+          "wrong_demo_ratio": 1.8118576521347396,
+          "no_demo_ratio": 2.8596379292965577,
+          "grip_sign_acc_pct": 94.5068359375,
+          "val_max_w": 0.2662781588733196,
+          "val_sink_mass": 0.002056846220511943,
+          "alpha_m": 0.1363,
+          "peak_vram_gib": 11.51,
+          "elapsed_sec": 2812.4
+        },
+        "chain": {
+          "best_step": 26810,
+          "best_val_cross_mse10": 0.02057691663503647,
+          "wrong_demo_ratio": 1.4032475169156782,
+          "no_demo_ratio": 2.6615850534454686,
+          "grip_sign_acc_pct": 96.014404296875,
+          "val_max_w": 0.1777607873082161,
+          "val_sink_mass": 0.00292526074917987,
+          "alpha_m": 0.14154,
+          "peak_vram_gib": 18.49,
+          "elapsed_sec": 9091.4
+        }
+      },
+      "extra": {
+        "combination": {
+          "trainable_params": 37539051,
+          "num_query_tokens": 64,
+          "demo_mode": "chunk_32",
+          "demo_token_stats": null,
+          "peak_vram_gib": 11.51,
+          "elapsed_min": 46.9,
+          "mean_it_per_sec": 8.68,
+          "val_chunk_max_w": null,
+          "alpha_m": 0.1363,
+          "reader_attn_entropy_mean": 4.1291,
+          "reader_last_sink_mass": 0.00199,
+          "cl_b1_benchmark": null,
+          "cl_b1_median_ms": 90.625,
+          "cl_avg_batch_dinov2_ms": 8.623,
+          "cl_avg_batch_policy_ms": 86.53,
+          "cl_avg_batch_total_ms": 95.153,
+          "cl_mean_chunk_max_w_def": null,
+          "cl_mean_chunk_max_w_shf": null,
+          "cl_server_peak_vram_gib": null,
+          "cl_prompt_step_stats": null
+        },
+        "chain": {
+          "trainable_params": 37539051,
+          "num_query_tokens": 64,
+          "demo_mode": "chunk_32",
+          "demo_token_stats": null,
+          "peak_vram_gib": 18.49,
+          "elapsed_min": 151.5,
+          "mean_it_per_sec": 3.68,
+          "val_chunk_max_w": null,
+          "alpha_m": 0.14154,
+          "reader_attn_entropy_mean": 4.6329,
+          "reader_last_sink_mass": 0.00322,
+          "cl_b1_benchmark": null,
+          "cl_b1_median_ms": 152.904,
+          "cl_avg_batch_dinov2_ms": 14.573,
+          "cl_avg_batch_policy_ms": 148.264,
+          "cl_avg_batch_total_ms": 162.838,
+          "cl_mean_chunk_max_w_def": null,
+          "cl_mean_chunk_max_w_shf": null,
+          "cl_server_peak_vram_gib": null,
+          "cl_prompt_step_stats": null
+        }
+      },
+      "eval": {
+        "combination": {
+          "default": 36.6,
+          "default_n": 500,
+          "default_succ": 183,
+          "shifted": 39.6,
+          "shifted_n": 500,
+          "shifted_succ": 198,
+          "counterfactual": 1.5,
+          "counterfactual_n": 200,
+          "counterfactual_succ": 3,
+          "no_demo": 0.0,
+          "no_demo_n": 200,
+          "no_demo_succ": 0,
+          "pooled_def_shf": 38.1,
+          "pooled_n": 1000,
+          "pooled_succ": 381,
+          "failure_types_def_shf": {
+            "never_grasped_approach_fail": 101,
+            "grasped_wrong_place_or_drop": 501,
+            "success": 381,
+            "wrong_bowl_grasped": 17
+          },
+          "mean_max_w": 0.241,
+          "mean_sink_mass": 0.002,
+          "avg_per_req_total_ms": 26.09,
+          "avg_batch_dinov2_ms": 11.33,
+          "avg_batch_policy_ms": 97.09,
+          "per_task_pooled_pct": {
+            "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_cookie_box": 33.0,
+            "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate": 65.0,
+            "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_in_the_black_bowl_next_to_the_ramekin": 1.0,
+            "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_stove": 63.0,
+            "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_in_the_black_bowl_on_the_wooden_cabinet": 21.0,
+            "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_wooden_cabinet": 61.0,
+            "pick_up_the_black_bowl_on_the_plate_and_place_it_in_the_black_bowl_on_the_table_center": 41.0,
+            "pick_up_the_black_bowl_on_the_plate_and_place_it_on_the_table_center": 2.0,
+            "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_ramekin": 9.0,
+            "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_between_the_plate_and_the_ramekin": 85.0
+          }
+        },
+        "chain": {
+          "default": 51.0,
+          "default_n": 500,
+          "default_succ": 255,
+          "shifted": 49.4,
+          "shifted_n": 500,
+          "shifted_succ": 247,
+          "counterfactual": 50.8,
+          "counterfactual_n": 500,
+          "counterfactual_succ": 254,
+          "cf_dfr": 50.8,
+          "cf_orig_sr": 0.0,
+          "no_demo": 0.0,
+          "no_demo_n": 200,
+          "no_demo_succ": 0,
+          "pooled_def_shf": 50.2,
+          "pooled_n": 1000,
+          "pooled_succ": 502,
+          "failure_types_def_shf": {
+            "success": 502,
+            "step1_only_timeout": 253,
+            "never_grasped_or_approach_fail": 11,
+            "step1_regressed": 35,
+            "grasped_no_subgoal": 199
+          },
+          "mean_max_w": 0.1425,
+          "mean_sink_mass": 0.0023,
+          "avg_per_req_total_ms": 30.52,
+          "avg_batch_dinov2_ms": 12.02,
+          "avg_batch_policy_ms": 125.82,
+          "per_task_pooled_pct": {
+            "open_the_middle_drawer_of_the_cabinet_and_then_put_the_cream_cheese_on_the_stove": 77.0,
+            "open_the_top_drawer_and_then_put_the_wine_bottle_on_top_of_the_cabinet": 58.0,
+            "push_the_plate_to_the_front_of_the_stove_and_then_put_the_bowl_on_the_plate": 1.0,
+            "put_the_bowl_on_the_plate_and_then_put_the_cream_cheese_in_the_bowl": 1.0,
+            "put_the_bowl_on_top_of_the_cabinet_and_then_put_the_cream_cheese_on_the_plate": 69.0,
+            "put_the_cream_cheese_on_the_plate_and_then_put_the_bowl_on_the_cream_cheese": 46.0,
+            "put_the_cream_cheese_on_top_of_the_cabinet_and_then_put_the_wine_bottle_in_the_bowl": 58.0,
+            "put_the_wine_bottle_in_front_of_the_stove_and_then_put_the_bowl_on_the_stove": 40.0,
+            "put_the_wine_bottle_on_the_rack_and_then_put_the_bowl_on_top_of_the_cabinet": 67.0,
+            "turn_on_the_stove_and_then_put_the_bowl_on_the_stove": 85.0
+          }
+        }
+      },
+      "combo_splits": {
+        "pooled": {
+          "n": 1000,
+          "succ": 381,
+          "sr_pct": 38.1,
+          "sr_ci95": [
+            35.14,
+            41.15
+          ],
+          "grasped": 899,
+          "cond_sr_pct": 42.38,
+          "cond_sr_ci95": [
+            39.19,
+            45.64
+          ],
+          "wp": 501,
+          "wb": 17,
+          "ng": 101
+        },
+        "bowl_in_bowl": {
+          "n": 300,
+          "succ": 63,
+          "sr_pct": 21.0,
+          "sr_ci95": [
+            16.77,
+            25.96
+          ],
+          "grasped": 289,
+          "cond_sr_pct": 21.8,
+          "cond_sr_ci95": [
+            17.43,
+            26.91
+          ],
+          "wp": 226,
+          "wb": 0,
+          "ng": 11
+        },
+        "non_bowl_in_bowl": {
+          "n": 700,
+          "succ": 318,
+          "sr_pct": 45.43,
+          "sr_ci95": [
+            41.77,
+            49.13
+          ],
+          "grasped": 610,
+          "cond_sr_pct": 52.13,
+          "cond_sr_ci95": [
+            48.17,
+            56.07
+          ],
+          "wp": 275,
+          "wb": 17,
+          "ng": 90
+        },
+        "bib_tasks": [
+          "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_in_the_black_bowl_next_to_the_ramekin",
+          "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_in_the_black_bowl_on_the_wooden_cabinet",
+          "pick_up_the_black_bowl_on_the_plate_and_place_it_in_the_black_bowl_on_the_table_center"
+        ],
+        "nbib_tasks": [
+          "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_cookie_box",
+          "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+          "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_stove",
+          "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_wooden_cabinet",
+          "pick_up_the_black_bowl_on_the_plate_and_place_it_on_the_table_center",
+          "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_ramekin",
+          "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_between_the_plate_and_the_ramekin"
+        ]
+      },
+      "chain_post_grasp": {
+        "n": 1000,
+        "succ": 502,
+        "grasped": 989,
+        "cond_sr_pct": 50.76,
+        "cond_sr_ci95": [
+          47.65,
+          53.87
+        ]
+      },
+      "wp_refined": {}
+    },
+    "d2_e38b": {
+      "label": "D2 E38-B (Q4x4)",
+      "is_d5": false,
+      "policy": {
+        "combination": {
+          "best_step": 12000,
+          "best_val_cross_mse10": 0.025636782869696617,
+          "wrong_demo_ratio": 1.9398473209454794,
+          "no_demo_ratio": 3.959094550766828,
+          "grip_sign_acc_pct": 94.805908203125,
+          "val_max_w": 0.25139852799475193,
+          "val_sink_mass": 0.0018158874590881169,
+          "alpha_m": 0.13604,
+          "peak_vram_gib": 11.51,
+          "elapsed_sec": 2061.8
+        },
+        "chain": {
+          "best_step": 26810,
+          "best_val_cross_mse10": 0.019775837659835815,
+          "wrong_demo_ratio": 1.5082742209904954,
+          "no_demo_ratio": 2.6041413301143668,
+          "grip_sign_acc_pct": 96.20361328125,
+          "val_max_w": 0.20998666249215603,
+          "val_sink_mass": 0.0019696446252055466,
+          "alpha_m": 0.14464,
+          "peak_vram_gib": 18.49,
+          "elapsed_sec": 8817.8
+        }
+      },
+      "extra": {
+        "combination": {
+          "trainable_params": 37539051,
+          "num_query_tokens": 64,
+          "demo_mode": "chunk_32",
+          "demo_token_stats": null,
+          "peak_vram_gib": 11.51,
+          "elapsed_min": 34.4,
+          "mean_it_per_sec": 9.91,
+          "val_chunk_max_w": null,
+          "alpha_m": 0.13604,
+          "reader_attn_entropy_mean": 4.1348,
+          "reader_last_sink_mass": 0.00158,
+          "cl_b1_benchmark": null,
+          "cl_b1_median_ms": 97.507,
+          "cl_avg_batch_dinov2_ms": 8.776,
+          "cl_avg_batch_policy_ms": 91.681,
+          "cl_avg_batch_total_ms": 100.457,
+          "cl_mean_chunk_max_w_def": null,
+          "cl_mean_chunk_max_w_shf": null,
+          "cl_server_peak_vram_gib": null,
+          "cl_prompt_step_stats": null
+        },
+        "chain": {
+          "trainable_params": 37539051,
+          "num_query_tokens": 64,
+          "demo_mode": "chunk_32",
+          "demo_token_stats": null,
+          "peak_vram_gib": 18.49,
+          "elapsed_min": 147.0,
+          "mean_it_per_sec": 3.69,
+          "val_chunk_max_w": null,
+          "alpha_m": 0.14464,
+          "reader_attn_entropy_mean": 4.6002,
+          "reader_last_sink_mass": 0.00199,
+          "cl_b1_benchmark": null,
+          "cl_b1_median_ms": 95.717,
+          "cl_avg_batch_dinov2_ms": 9.098,
+          "cl_avg_batch_policy_ms": 102.677,
+          "cl_avg_batch_total_ms": 111.775,
+          "cl_mean_chunk_max_w_def": null,
+          "cl_mean_chunk_max_w_shf": null,
+          "cl_server_peak_vram_gib": null,
+          "cl_prompt_step_stats": null
+        }
+      },
+      "eval": {
+        "combination": {
+          "default": 41.6,
+          "default_n": 500,
+          "default_succ": 208,
+          "shifted": 44.4,
+          "shifted_n": 500,
+          "shifted_succ": 222,
+          "counterfactual": 0.0,
+          "counterfactual_n": 200,
+          "counterfactual_succ": 0,
+          "no_demo": 0.0,
+          "no_demo_n": 200,
+          "no_demo_succ": 0,
+          "pooled_def_shf": 43.0,
+          "pooled_n": 1000,
+          "pooled_succ": 430,
+          "failure_types_def_shf": {
+            "never_grasped_approach_fail": 59,
+            "success": 430,
+            "grasped_wrong_place_or_drop": 506,
+            "wrong_bowl_grasped": 5
+          },
+          "mean_max_w": 0.2315,
+          "mean_sink_mass": 0.0017,
+          "avg_per_req_total_ms": 37.58,
+          "avg_batch_dinov2_ms": 12.8,
+          "avg_batch_policy_ms": 126.91,
+          "per_task_pooled_pct": {
+            "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_cookie_box": 50.0,
+            "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate": 59.0,
+            "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_in_the_black_bowl_next_to_the_ramekin": 0.0,
+            "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_stove": 73.0,
+            "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_in_the_black_bowl_on_the_wooden_cabinet": 15.0,
+            "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_wooden_cabinet": 91.0,
+            "pick_up_the_black_bowl_on_the_plate_and_place_it_in_the_black_bowl_on_the_table_center": 5.0,
+            "pick_up_the_black_bowl_on_the_plate_and_place_it_on_the_table_center": 27.0,
+            "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_ramekin": 35.0,
+            "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_between_the_plate_and_the_ramekin": 75.0
+          }
+        },
+        "chain": {
+          "default": 54.0,
+          "default_n": 500,
+          "default_succ": 270,
+          "shifted": 48.2,
+          "shifted_n": 500,
+          "shifted_succ": 241,
+          "counterfactual": 53.4,
+          "counterfactual_n": 500,
+          "counterfactual_succ": 267,
+          "cf_dfr": 53.4,
+          "cf_orig_sr": 0.0,
+          "no_demo": 0.0,
+          "no_demo_n": 200,
+          "no_demo_succ": 0,
+          "pooled_def_shf": 51.1,
+          "pooled_n": 1000,
+          "pooled_succ": 511,
+          "failure_types_def_shf": {
+            "success": 511,
+            "step1_only_timeout": 295,
+            "grasped_no_subgoal": 159,
+            "step1_regressed": 23,
+            "never_grasped_or_approach_fail": 11,
+            "wrong_task_executed": 1
+          },
+          "mean_max_w": 0.1822,
+          "mean_sink_mass": 0.0018,
+          "avg_per_req_total_ms": 22.34,
+          "avg_batch_dinov2_ms": 9.23,
+          "avg_batch_policy_ms": 104.47,
+          "per_task_pooled_pct": {
+            "open_the_middle_drawer_of_the_cabinet_and_then_put_the_cream_cheese_on_the_stove": 73.0,
+            "open_the_top_drawer_and_then_put_the_wine_bottle_on_top_of_the_cabinet": 77.0,
+            "push_the_plate_to_the_front_of_the_stove_and_then_put_the_bowl_on_the_plate": 0.0,
+            "put_the_bowl_on_the_plate_and_then_put_the_cream_cheese_in_the_bowl": 5.0,
+            "put_the_bowl_on_top_of_the_cabinet_and_then_put_the_cream_cheese_on_the_plate": 49.0,
+            "put_the_cream_cheese_on_the_plate_and_then_put_the_bowl_on_the_cream_cheese": 64.0,
+            "put_the_cream_cheese_on_top_of_the_cabinet_and_then_put_the_wine_bottle_in_the_bowl": 44.0,
+            "put_the_wine_bottle_in_front_of_the_stove_and_then_put_the_bowl_on_the_stove": 64.0,
+            "put_the_wine_bottle_on_the_rack_and_then_put_the_bowl_on_top_of_the_cabinet": 61.0,
+            "turn_on_the_stove_and_then_put_the_bowl_on_the_stove": 74.0
+          }
+        }
+      },
+      "combo_splits": {
+        "pooled": {
+          "n": 1000,
+          "succ": 430,
+          "sr_pct": 43.0,
+          "sr_ci95": [
+            39.96,
+            46.09
+          ],
+          "grasped": 941,
+          "cond_sr_pct": 45.7,
+          "cond_sr_ci95": [
+            42.54,
+            48.89
+          ],
+          "wp": 506,
+          "wb": 5,
+          "ng": 59
+        },
+        "bowl_in_bowl": {
+          "n": 300,
+          "succ": 20,
+          "sr_pct": 6.67,
+          "sr_ci95": [
+            4.36,
+            10.07
+          ],
+          "grasped": 295,
+          "cond_sr_pct": 6.78,
+          "cond_sr_ci95": [
+            4.43,
+            10.24
+          ],
+          "wp": 275,
+          "wb": 0,
+          "ng": 5
+        },
+        "non_bowl_in_bowl": {
+          "n": 700,
+          "succ": 410,
+          "sr_pct": 58.57,
+          "sr_ci95": [
+            54.89,
+            62.16
+          ],
+          "grasped": 646,
+          "cond_sr_pct": 63.47,
+          "cond_sr_ci95": [
+            59.68,
+            67.09
+          ],
+          "wp": 231,
+          "wb": 5,
+          "ng": 54
+        },
+        "bib_tasks": [
+          "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_in_the_black_bowl_next_to_the_ramekin",
+          "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_in_the_black_bowl_on_the_wooden_cabinet",
+          "pick_up_the_black_bowl_on_the_plate_and_place_it_in_the_black_bowl_on_the_table_center"
+        ],
+        "nbib_tasks": [
+          "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_cookie_box",
+          "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+          "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_stove",
+          "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_wooden_cabinet",
+          "pick_up_the_black_bowl_on_the_plate_and_place_it_on_the_table_center",
+          "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_ramekin",
+          "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_between_the_plate_and_the_ramekin"
+        ]
+      },
+      "chain_post_grasp": {
+        "n": 1000,
+        "succ": 511,
+        "grasped": 989,
+        "cond_sr_pct": 51.67,
+        "cond_sr_ci95": [
+          48.55,
+          54.77
+        ]
+      },
+      "wp_refined": {
+        "model": "d2_e38b",
+        "n_episodes": 120,
+        "sr_pct": 45.0,
+        "cond_sr_pct": 49.09,
+        "cond_sr_ci95": [
+          39.94,
+          58.31
+        ],
+        "counts": {
+          "succ": 54,
+          "wp": 56,
+          "wb": 0,
+          "ng": 10,
+          "grasped": 110
+        },
+        "bowl_in_bowl_cond_sr_pct": 8.82,
+        "bowl_in_bowl_counts": {
+          "succ": 3,
+          "grasped": 34
+        },
+        "non_bowl_in_bowl_cond_sr_pct": 67.11,
+        "non_bowl_in_bowl_counts": {
+          "succ": 51,
+          "grasped": 76
+        },
+        "wp_breakdown_refined": {
+          "wrong_target_approach": {
+            "count": 4,
+            "pct_of_wp": 7.14,
+            "pct_of_all": 3.33
+          },
+          "drop_in_transit": {
+            "count": 0,
+            "pct_of_wp": 0.0,
+            "pct_of_all": 0.0
+          },
+          "near_goal_offset": {
+            "count": 15,
+            "pct_of_wp": 26.79,
+            "pct_of_all": 12.5
+          },
+          "release_or_collision_fail": {
+            "count": 34,
+            "pct_of_wp": 60.71,
+            "pct_of_all": 28.33
+          },
+          "timeout_stall": {
+            "count": 3,
+            "pct_of_wp": 5.36,
+            "pct_of_all": 2.5
+          },
+          "undetermined": {
+            "count": 0,
+            "pct_of_wp": 0.0,
+            "pct_of_all": 0.0
+          }
+        },
+        "local_exec_count": 49,
+        "local_exec_pct_of_wp": 87.5,
+        "local_exec_ci95": [
+          76.37,
+          93.81
+        ],
+        "collision_and_high_release": {
+          "knocked_goal_container": 10,
+          "bowl_tipped_on_rim": 8,
+          "bounced_or_rolled_off_rim": 3,
+          "released_too_high": 4,
+          "center_release_rim_perch_or_snag": 9
+        },
+        "wp_fine_reasons": {
+          "clean_lateral_offset_near_goal": 15,
+          "knocked_goal_container": 10,
+          "center_release_rim_perch_or_snag": 9,
+          "bowl_tipped_on_rim": 8,
+          "released_too_high": 4,
+          "still_held_at_timeout": 3,
+          "bounced_or_rolled_off_rim": 3,
+          "far_wrong_target:cookies_1": 2,
+          "far_wrong_target:wooden_cabinet_1_top_side": 1,
+          "far_wrong_target:flat_stove_1_cook_region": 1
+        },
+        "wp_minxy_le_10cm_pct": 87.5,
+        "physics_all_grasped": {
+          "n": 110,
+          "n_released": 78,
+          "min_xy_cm_mean": 5.41,
+          "min_xy_cm_med": 4.25,
+          "rel_xy_cm_mean": 6.51,
+          "rel_xy_cm_med": 5.21,
+          "z_excess_cm_mean": 5.58,
+          "max_goal_disp_cm_mean": 1.13
+        },
+        "physics_success": {
+          "n": 54,
+          "n_released": 25,
+          "min_xy_cm_mean": 3.2,
+          "min_xy_cm_med": 3.1,
+          "rel_xy_cm_mean": 3.44,
+          "rel_xy_cm_med": 3.11,
+          "z_excess_cm_mean": 5.24,
+          "max_goal_disp_cm_mean": 0.31
+        },
+        "physics_wp": {
+          "n": 56,
+          "n_released": 53,
+          "min_xy_cm_mean": 7.55,
+          "min_xy_cm_med": 6.69,
+          "rel_xy_cm_mean": 7.95,
+          "rel_xy_cm_med": 7.21,
+          "z_excess_cm_mean": 5.75,
+          "max_goal_disp_cm_mean": 1.93
+        }
+      }
+    },
+    "d3_cell_reuse": {
+      "label": "D3-CellReuse (Q4x4)",
+      "is_d5": false,
+      "policy": {
+        "combination": {
+          "best_step": 16000,
+          "best_val_cross_mse10": 0.025768915191292763,
+          "wrong_demo_ratio": 1.8784853693798171,
+          "no_demo_ratio": 3.4276756195218345,
+          "grip_sign_acc_pct": 94.71435546875,
+          "val_max_w": 0.21463279239833355,
+          "val_sink_mass": 0.0012044133036397398,
+          "alpha_m": 0.13869,
+          "peak_vram_gib": 11.51,
+          "elapsed_sec": 4375.1
+        },
+        "chain": {
+          "best_step": 24129,
+          "best_val_cross_mse10": 0.01941242627799511,
+          "wrong_demo_ratio": 1.473870911316453,
+          "no_demo_ratio": 3.43251825687032,
+          "grip_sign_acc_pct": 96.282958984375,
+          "val_max_w": 0.18335558846592903,
+          "val_sink_mass": 0.002765043289400637,
+          "alpha_m": 0.14591,
+          "peak_vram_gib": 18.49,
+          "elapsed_sec": 8828.1
+        }
+      },
+      "extra": {
+        "combination": {
+          "trainable_params": 37539051,
+          "num_query_tokens": 64,
+          "demo_mode": "chunk_32",
+          "demo_token_stats": null,
+          "peak_vram_gib": 11.51,
+          "elapsed_min": 72.9,
+          "mean_it_per_sec": 4.62,
+          "val_chunk_max_w": null,
+          "alpha_m": 0.13869,
+          "reader_attn_entropy_mean": 4.0178,
+          "reader_last_sink_mass": 0.00126,
+          "cl_b1_benchmark": null,
+          "cl_b1_median_ms": 90.427,
+          "cl_avg_batch_dinov2_ms": 8.701,
+          "cl_avg_batch_policy_ms": 92.009,
+          "cl_avg_batch_total_ms": 100.71,
+          "cl_mean_chunk_max_w_def": null,
+          "cl_mean_chunk_max_w_shf": null,
+          "cl_server_peak_vram_gib": null,
+          "cl_prompt_step_stats": null
+        },
+        "chain": {
+          "trainable_params": 37539051,
+          "num_query_tokens": 64,
+          "demo_mode": "chunk_32",
+          "demo_token_stats": null,
+          "peak_vram_gib": 18.49,
+          "elapsed_min": 147.1,
+          "mean_it_per_sec": 3.67,
+          "val_chunk_max_w": null,
+          "alpha_m": 0.14591,
+          "reader_attn_entropy_mean": 4.418,
+          "reader_last_sink_mass": 0.00326,
+          "cl_b1_benchmark": null,
+          "cl_b1_median_ms": 88.775,
+          "cl_avg_batch_dinov2_ms": 8.629,
+          "cl_avg_batch_policy_ms": 95.014,
+          "cl_avg_batch_total_ms": 103.643,
+          "cl_mean_chunk_max_w_def": null,
+          "cl_mean_chunk_max_w_shf": null,
+          "cl_server_peak_vram_gib": null,
+          "cl_prompt_step_stats": null
+        }
+      },
+      "eval": {
+        "combination": {
+          "default": 48.2,
+          "default_n": 500,
+          "default_succ": 241,
+          "shifted": 41.0,
+          "shifted_n": 500,
+          "shifted_succ": 205,
+          "counterfactual": 1.0,
+          "counterfactual_n": 200,
+          "counterfactual_succ": 2,
+          "no_demo": 0.0,
+          "no_demo_n": 200,
+          "no_demo_succ": 0,
+          "pooled_def_shf": 44.6,
+          "pooled_n": 1000,
+          "pooled_succ": 446,
+          "failure_types_def_shf": {
+            "grasped_wrong_place_or_drop": 485,
+            "success": 446,
+            "never_grasped_approach_fail": 55,
+            "wrong_bowl_grasped": 14
+          },
+          "mean_max_w": 0.2118,
+          "mean_sink_mass": 0.0012,
+          "avg_per_req_total_ms": 24.87,
+          "avg_batch_dinov2_ms": 8.63,
+          "avg_batch_policy_ms": 93.4,
+          "per_task_pooled_pct": {
+            "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_cookie_box": 41.0,
+            "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate": 71.0,
+            "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_in_the_black_bowl_next_to_the_ramekin": 1.0,
+            "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_stove": 70.0,
+            "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_in_the_black_bowl_on_the_wooden_cabinet": 17.0,
+            "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_wooden_cabinet": 90.0,
+            "pick_up_the_black_bowl_on_the_plate_and_place_it_in_the_black_bowl_on_the_table_center": 22.0,
+            "pick_up_the_black_bowl_on_the_plate_and_place_it_on_the_table_center": 44.0,
+            "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_ramekin": 30.0,
+            "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_between_the_plate_and_the_ramekin": 60.0
+          }
+        },
+        "chain": {
+          "default": 53.4,
+          "default_n": 500,
+          "default_succ": 267,
+          "shifted": 52.0,
+          "shifted_n": 500,
+          "shifted_succ": 260,
+          "counterfactual": 53.8,
+          "counterfactual_n": 500,
+          "counterfactual_succ": 269,
+          "cf_dfr": 53.8,
+          "cf_orig_sr": 0.0,
+          "no_demo": 0.0,
+          "no_demo_n": 200,
+          "no_demo_succ": 0,
+          "pooled_def_shf": 52.7,
+          "pooled_n": 1000,
+          "pooled_succ": 527,
+          "failure_types_def_shf": {
+            "success": 527,
+            "step1_only_timeout": 206,
+            "grasped_no_subgoal": 227,
+            "never_grasped_or_approach_fail": 6,
+            "step1_regressed": 30,
+            "wrong_task_executed": 4
+          },
+          "mean_max_w": 0.1513,
+          "mean_sink_mass": 0.0024,
+          "avg_per_req_total_ms": 22.36,
+          "avg_batch_dinov2_ms": 9.1,
+          "avg_batch_policy_ms": 99.65,
+          "per_task_pooled_pct": {
+            "open_the_middle_drawer_of_the_cabinet_and_then_put_the_cream_cheese_on_the_stove": 68.0,
+            "open_the_top_drawer_and_then_put_the_wine_bottle_on_top_of_the_cabinet": 66.0,
+            "push_the_plate_to_the_front_of_the_stove_and_then_put_the_bowl_on_the_plate": 0.0,
+            "put_the_bowl_on_the_plate_and_then_put_the_cream_cheese_in_the_bowl": 1.0,
+            "put_the_bowl_on_top_of_the_cabinet_and_then_put_the_cream_cheese_on_the_plate": 30.0,
+            "put_the_cream_cheese_on_the_plate_and_then_put_the_bowl_on_the_cream_cheese": 61.0,
+            "put_the_cream_cheese_on_top_of_the_cabinet_and_then_put_the_wine_bottle_in_the_bowl": 60.0,
+            "put_the_wine_bottle_in_front_of_the_stove_and_then_put_the_bowl_on_the_stove": 74.0,
+            "put_the_wine_bottle_on_the_rack_and_then_put_the_bowl_on_top_of_the_cabinet": 72.0,
+            "turn_on_the_stove_and_then_put_the_bowl_on_the_stove": 95.0
+          }
+        }
+      },
+      "combo_splits": {
+        "pooled": {
+          "n": 1000,
+          "succ": 446,
+          "sr_pct": 44.6,
+          "sr_ci95": [
+            41.55,
+            47.7
+          ],
+          "grasped": 945,
+          "cond_sr_pct": 47.2,
+          "cond_sr_ci95": [
+            44.03,
+            50.38
+          ],
+          "wp": 485,
+          "wb": 14,
+          "ng": 55
+        },
+        "bowl_in_bowl": {
+          "n": 300,
+          "succ": 40,
+          "sr_pct": 13.33,
+          "sr_ci95": [
+            9.95,
+            17.65
+          ],
+          "grasped": 297,
+          "cond_sr_pct": 13.47,
+          "cond_sr_ci95": [
+            10.05,
+            17.82
+          ],
+          "wp": 257,
+          "wb": 0,
+          "ng": 3
+        },
+        "non_bowl_in_bowl": {
+          "n": 700,
+          "succ": 406,
+          "sr_pct": 58.0,
+          "sr_ci95": [
+            54.31,
+            61.6
+          ],
+          "grasped": 648,
+          "cond_sr_pct": 62.65,
+          "cond_sr_ci95": [
+            58.87,
+            66.29
+          ],
+          "wp": 228,
+          "wb": 14,
+          "ng": 52
+        },
+        "bib_tasks": [
+          "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_in_the_black_bowl_next_to_the_ramekin",
+          "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_in_the_black_bowl_on_the_wooden_cabinet",
+          "pick_up_the_black_bowl_on_the_plate_and_place_it_in_the_black_bowl_on_the_table_center"
+        ],
+        "nbib_tasks": [
+          "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_cookie_box",
+          "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+          "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_stove",
+          "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_wooden_cabinet",
+          "pick_up_the_black_bowl_on_the_plate_and_place_it_on_the_table_center",
+          "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_ramekin",
+          "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_between_the_plate_and_the_ramekin"
+        ]
+      },
+      "chain_post_grasp": {
+        "n": 1000,
+        "succ": 527,
+        "grasped": 994,
+        "cond_sr_pct": 53.02,
+        "cond_sr_ci95": [
+          49.91,
+          56.1
+        ]
+      },
+      "wp_refined": {
+        "model": "d3_cell_reuse",
+        "n_episodes": 120,
+        "sr_pct": 35.83,
+        "cond_sr_pct": 38.74,
+        "counts": {
+          "succ": 43,
+          "wp": 66,
+          "wb": 2,
+          "ng": 9,
+          "grasped": 111
+        },
+        "wp_breakdown_refined": {
+          "wrong_target_approach": {
+            "count": 5,
+            "pct_of_wp": 7.58
+          },
+          "drop_in_transit": {
+            "count": 0,
+            "pct_of_wp": 0.0
+          },
+          "near_goal_offset": {
+            "count": 25,
+            "pct_of_wp": 37.88
+          },
+          "release_or_collision_fail": {
+            "count": 33,
+            "pct_of_wp": 50.0
+          },
+          "timeout_stall": {
+            "count": 1,
+            "pct_of_wp": 1.52
+          },
+          "undetermined": {
+            "count": 2,
+            "pct_of_wp": 3.03
+          }
+        },
+        "local_exec_count": 58,
+        "local_exec_pct_of_wp": 87.88,
+        "collision_and_high_release": {
+          "knocked_goal_container": 7,
+          "bowl_tipped_on_rim": 2,
+          "bounced_or_rolled_off_rim": 5,
+          "released_too_high": 10,
+          "center_release_rim_perch_or_snag": 9
+        },
+        "wp_fine_reasons": {
+          "clean_lateral_offset_near_goal": 25,
+          "released_too_high": 10,
+          "center_release_rim_perch_or_snag": 9,
+          "knocked_goal_container": 7,
+          "bounced_or_rolled_off_rim": 5,
+          "adjacent_wrong_container:glazed_rim_porcelain_ramekin_1": 5,
+          "bowl_tipped_on_rim": 2,
+          "residual": 2,
+          "still_held_at_timeout": 1
+        },
+        "wp_minxy_le_10cm_pct": 93.94,
+        "physics_all_grasped": {
+          "n": 109,
+          "n_released": 87,
+          "min_xy_cm_mean": 4.83,
+          "min_xy_cm_med": 4.3,
+          "rel_xy_cm_mean": 5.67,
+          "rel_xy_cm_med": 5.27,
+          "z_excess_cm_mean": 6.12,
+          "max_goal_disp_cm_mean": 0.88
+        },
+        "physics_success": {
+          "n": 43,
+          "n_released": 22,
+          "min_xy_cm_mean": 2.86,
+          "min_xy_cm_med": 2.66,
+          "rel_xy_cm_mean": 2.51,
+          "rel_xy_cm_med": 2.41,
+          "z_excess_cm_mean": 5.18,
+          "max_goal_disp_cm_mean": 0.09
+        },
+        "physics_wp": {
+          "n": 66,
+          "n_released": 65,
+          "min_xy_cm_mean": 6.11,
+          "min_xy_cm_med": 5.29,
+          "rel_xy_cm_mean": 6.75,
+          "rel_xy_cm_med": 6.43,
+          "z_excess_cm_mean": 6.43,
+          "max_goal_disp_cm_mean": 1.39
+        }
+      }
+    },
+    "d44_arm_a": {
+      "label": "D4.4 Arm A (Q4x4)",
+      "is_d5": false,
+      "policy": {
+        "combination": {
+          "best_step": 12000,
+          "best_val_cross_mse10": 0.026050304993987083,
+          "wrong_demo_ratio": 1.9948198335565501,
+          "no_demo_ratio": 4.130464288004899,
+          "grip_sign_acc_pct": 94.744873046875,
+          "val_max_w": 0.2303843665868044,
+          "val_sink_mass": 0.0010793808032758534,
+          "alpha_m": 0.14097,
+          "peak_vram_gib": 11.48,
+          "elapsed_sec": 2063.3
+        },
+        "chain": {
+          "best_step": 29491,
+          "best_val_cross_mse10": 0.0191841721534729,
+          "wrong_demo_ratio": 1.4804682281261554,
+          "no_demo_ratio": 4.650536185324539,
+          "grip_sign_acc_pct": 96.337890625,
+          "val_max_w": 0.1825124528259039,
+          "val_sink_mass": 0.005125013878569007,
+          "alpha_m": 0.15224,
+          "peak_vram_gib": 18.46,
+          "elapsed_sec": 8944.7
+        }
+      },
+      "extra": {
+        "combination": {
+          "trainable_params": 37539051,
+          "num_query_tokens": 64,
+          "demo_mode": "chunk_32",
+          "demo_token_stats": null,
+          "peak_vram_gib": 11.48,
+          "elapsed_min": 34.4,
+          "mean_it_per_sec": 9.9,
+          "val_chunk_max_w": null,
+          "alpha_m": 0.14097,
+          "reader_attn_entropy_mean": 4.1512,
+          "reader_last_sink_mass": 0.00101,
+          "cl_b1_benchmark": null,
+          "cl_b1_median_ms": 91.727,
+          "cl_avg_batch_dinov2_ms": 8.579,
+          "cl_avg_batch_policy_ms": 87.81,
+          "cl_avg_batch_total_ms": 96.389,
+          "cl_mean_chunk_max_w_def": null,
+          "cl_mean_chunk_max_w_shf": null,
+          "cl_server_peak_vram_gib": null,
+          "cl_prompt_step_stats": null
+        },
+        "chain": {
+          "trainable_params": 37539051,
+          "num_query_tokens": 64,
+          "demo_mode": "chunk_32",
+          "demo_token_stats": null,
+          "peak_vram_gib": 18.46,
+          "elapsed_min": 149.1,
+          "mean_it_per_sec": 3.62,
+          "val_chunk_max_w": null,
+          "alpha_m": 0.15224,
+          "reader_attn_entropy_mean": 4.7317,
+          "reader_last_sink_mass": 0.00482,
+          "cl_b1_benchmark": null,
+          "cl_b1_median_ms": 92.793,
+          "cl_avg_batch_dinov2_ms": 8.753,
+          "cl_avg_batch_policy_ms": 100.064,
+          "cl_avg_batch_total_ms": 108.817,
+          "cl_mean_chunk_max_w_def": null,
+          "cl_mean_chunk_max_w_shf": null,
+          "cl_server_peak_vram_gib": null,
+          "cl_prompt_step_stats": null
+        }
+      },
+      "eval": {
+        "combination": {
+          "default": 42.0,
+          "default_n": 500,
+          "default_succ": 210,
+          "shifted": 43.0,
+          "shifted_n": 500,
+          "shifted_succ": 215,
+          "counterfactual": 0.0,
+          "counterfactual_n": 200,
+          "counterfactual_succ": 0,
+          "no_demo": 0.0,
+          "no_demo_n": 200,
+          "no_demo_succ": 0,
+          "pooled_def_shf": 42.5,
+          "pooled_n": 1000,
+          "pooled_succ": 425,
+          "failure_types_def_shf": {
+            "never_grasped_approach_fail": 44,
+            "success": 425,
+            "grasped_wrong_place_or_drop": 528,
+            "wrong_bowl_grasped": 3
+          },
+          "mean_max_w": 0.219,
+          "mean_sink_mass": 0.0011,
+          "avg_per_req_total_ms": 24.78,
+          "avg_batch_dinov2_ms": 8.46,
+          "avg_batch_policy_ms": 87.66,
+          "per_task_pooled_pct": {
+            "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_cookie_box": 48.0,
+            "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate": 57.0,
+            "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_in_the_black_bowl_next_to_the_ramekin": 1.0,
+            "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_stove": 80.0,
+            "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_in_the_black_bowl_on_the_wooden_cabinet": 21.0,
+            "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_wooden_cabinet": 82.0,
+            "pick_up_the_black_bowl_on_the_plate_and_place_it_in_the_black_bowl_on_the_table_center": 0.0,
+            "pick_up_the_black_bowl_on_the_plate_and_place_it_on_the_table_center": 12.0,
+            "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_ramekin": 47.0,
+            "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_between_the_plate_and_the_ramekin": 77.0
+          }
+        },
+        "chain": {
+          "default": 54.8,
+          "default_n": 500,
+          "default_succ": 274,
+          "shifted": 52.0,
+          "shifted_n": 500,
+          "shifted_succ": 260,
+          "counterfactual": 56.6,
+          "counterfactual_n": 500,
+          "counterfactual_succ": 283,
+          "cf_dfr": 56.6,
+          "cf_orig_sr": 0.0,
+          "no_demo": 0.0,
+          "no_demo_n": 200,
+          "no_demo_succ": 0,
+          "pooled_def_shf": 53.4,
+          "pooled_n": 1000,
+          "pooled_succ": 534,
+          "failure_types_def_shf": {
+            "success": 534,
+            "step1_only_timeout": 263,
+            "never_grasped_or_approach_fail": 2,
+            "grasped_no_subgoal": 175,
+            "step1_regressed": 24,
+            "wrong_task_executed": 2
+          },
+          "mean_max_w": 0.159,
+          "mean_sink_mass": 0.0054,
+          "avg_per_req_total_ms": 22.59,
+          "avg_batch_dinov2_ms": 9.6,
+          "avg_batch_policy_ms": 94.84,
+          "per_task_pooled_pct": {
+            "open_the_middle_drawer_of_the_cabinet_and_then_put_the_cream_cheese_on_the_stove": 50.0,
+            "open_the_top_drawer_and_then_put_the_wine_bottle_on_top_of_the_cabinet": 82.0,
+            "push_the_plate_to_the_front_of_the_stove_and_then_put_the_bowl_on_the_plate": 0.0,
+            "put_the_bowl_on_the_plate_and_then_put_the_cream_cheese_in_the_bowl": 2.0,
+            "put_the_bowl_on_top_of_the_cabinet_and_then_put_the_cream_cheese_on_the_plate": 51.0,
+            "put_the_cream_cheese_on_the_plate_and_then_put_the_bowl_on_the_cream_cheese": 66.0,
+            "put_the_cream_cheese_on_top_of_the_cabinet_and_then_put_the_wine_bottle_in_the_bowl": 69.0,
+            "put_the_wine_bottle_in_front_of_the_stove_and_then_put_the_bowl_on_the_stove": 32.0,
+            "put_the_wine_bottle_on_the_rack_and_then_put_the_bowl_on_top_of_the_cabinet": 83.0,
+            "turn_on_the_stove_and_then_put_the_bowl_on_the_stove": 99.0
+          }
+        }
+      },
+      "combo_splits": {
+        "pooled": {
+          "n": 1000,
+          "succ": 425,
+          "sr_pct": 42.5,
+          "sr_ci95": [
+            39.47,
+            45.59
+          ],
+          "grasped": 956,
+          "cond_sr_pct": 44.46,
+          "cond_sr_ci95": [
+            41.33,
+            47.62
+          ],
+          "wp": 528,
+          "wb": 3,
+          "ng": 44
+        },
+        "bowl_in_bowl": {
+          "n": 300,
+          "succ": 22,
+          "sr_pct": 7.33,
+          "sr_ci95": [
+            4.89,
+            10.85
+          ],
+          "grasped": 300,
+          "cond_sr_pct": 7.33,
+          "cond_sr_ci95": [
+            4.89,
+            10.85
+          ],
+          "wp": 278,
+          "wb": 0,
+          "ng": 0
+        },
+        "non_bowl_in_bowl": {
+          "n": 700,
+          "succ": 403,
+          "sr_pct": 57.57,
+          "sr_ci95": [
+            53.88,
+            61.18
+          ],
+          "grasped": 656,
+          "cond_sr_pct": 61.43,
+          "cond_sr_ci95": [
+            57.65,
+            65.08
+          ],
+          "wp": 250,
+          "wb": 3,
+          "ng": 44
+        },
+        "bib_tasks": [
+          "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_in_the_black_bowl_next_to_the_ramekin",
+          "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_in_the_black_bowl_on_the_wooden_cabinet",
+          "pick_up_the_black_bowl_on_the_plate_and_place_it_in_the_black_bowl_on_the_table_center"
+        ],
+        "nbib_tasks": [
+          "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_cookie_box",
+          "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+          "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_stove",
+          "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_wooden_cabinet",
+          "pick_up_the_black_bowl_on_the_plate_and_place_it_on_the_table_center",
+          "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_ramekin",
+          "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_between_the_plate_and_the_ramekin"
+        ]
+      },
+      "chain_post_grasp": {
+        "n": 1000,
+        "succ": 534,
+        "grasped": 998,
+        "cond_sr_pct": 53.51,
+        "cond_sr_ci95": [
+          50.4,
+          56.58
+        ]
+      },
+      "wp_refined": {
+        "model": "d44_arm_a",
+        "n_episodes": 120,
+        "sr_pct": 41.67,
+        "cond_sr_pct": 44.25,
+        "cond_sr_ci95": [
+          35.43,
+          53.44
+        ],
+        "counts": {
+          "succ": 50,
+          "wp": 62,
+          "wb": 1,
+          "ng": 7,
+          "grasped": 113
+        },
+        "bowl_in_bowl_cond_sr_pct": 5.56,
+        "bowl_in_bowl_counts": {
+          "succ": 2,
+          "grasped": 36
+        },
+        "non_bowl_in_bowl_cond_sr_pct": 62.34,
+        "non_bowl_in_bowl_counts": {
+          "succ": 48,
+          "grasped": 77
+        },
+        "wp_breakdown_refined": {
+          "wrong_target_approach": {
+            "count": 2,
+            "pct_of_wp": 3.23
+          },
+          "drop_in_transit": {
+            "count": 0,
+            "pct_of_wp": 0.0
+          },
+          "near_goal_offset": {
+            "count": 18,
+            "pct_of_wp": 29.03
+          },
+          "release_or_collision_fail": {
+            "count": 41,
+            "pct_of_wp": 66.13
+          },
+          "timeout_stall": {
+            "count": 1,
+            "pct_of_wp": 1.61
+          },
+          "undetermined": {
+            "count": 0,
+            "pct_of_wp": 0.0
+          }
+        },
+        "local_exec_count": 59,
+        "local_exec_pct_of_wp": 95.16,
+        "local_exec_ci95": [
+          86.71,
+          98.34
+        ],
+        "wp_fine_reasons": {
+          "clean_lateral_offset_near_goal": 18,
+          "bowl_tipped_on_rim": 12,
+          "bounced_or_rolled_off_rim": 9,
+          "knocked_goal_container": 9,
+          "released_too_high": 6,
+          "center_release_rim_perch_or_snag": 5,
+          "far_wrong_target:cookies_1": 1,
+          "far_wrong_target:flat_stove_1_cook_region": 1,
+          "still_held_at_timeout": 1
+        },
+        "wp_minxy_le_10cm_pct": 83.87,
+        "physics_all_grasped": {
+          "n": 112,
+          "n_released": 81,
+          "min_xy_cm_mean": 5.93,
+          "min_xy_cm_med": 5.68,
+          "rel_xy_cm_mean": 6.92,
+          "rel_xy_cm_med": 7.0,
+          "z_excess_cm_mean": 5.77,
+          "max_goal_disp_cm_mean": 0.92
+        },
+        "physics_success": {
+          "n": 50,
+          "n_released": 20,
+          "min_xy_cm_mean": 3.74,
+          "min_xy_cm_med": 2.9,
+          "rel_xy_cm_mean": 3.63,
+          "rel_xy_cm_med": 2.93,
+          "z_excess_cm_mean": 5.26,
+          "max_goal_disp_cm_mean": 0.21
+        },
+        "physics_wp": {
+          "n": 62,
+          "n_released": 61,
+          "min_xy_cm_mean": 7.7,
+          "min_xy_cm_med": 7.61,
+          "rel_xy_cm_mean": 8.0,
+          "rel_xy_cm_med": 7.78,
+          "z_excess_cm_mean": 5.94,
+          "max_goal_disp_cm_mean": 1.49
+        }
+      }
+    },
+    "d43_unified": {
+      "label": "D4.3-Unified (Q4x4)",
+      "is_d5": false,
+      "policy": {
+        "combination": {
+          "best_step": 18000,
+          "best_val_cross_mse10": 0.02622196637094021,
+          "wrong_demo_ratio": 1.8958053919036135,
+          "no_demo_ratio": 3.0915556402909514,
+          "grip_sign_acc_pct": 94.659423828125,
+          "val_max_w": 0.21278348378837109,
+          "val_sink_mass": 0.0010861361515708268,
+          "alpha_m": 0.14036,
+          "peak_vram_gib": 11.48,
+          "elapsed_sec": 2073.8
+        },
+        "chain": {
+          "best_step": 18767,
+          "best_val_cross_mse10": 0.020435919985175133,
+          "wrong_demo_ratio": 1.5110501792333575,
+          "no_demo_ratio": 2.8644238578835197,
+          "grip_sign_acc_pct": 96.09375,
+          "val_max_w": 0.2027828674763441,
+          "val_sink_mass": 0.005518527526874095,
+          "alpha_m": 0.15221,
+          "peak_vram_gib": 18.46,
+          "elapsed_sec": 4199.0
+        }
+      },
+      "extra": {
+        "combination": {
+          "trainable_params": 37539051,
+          "num_query_tokens": 64,
+          "demo_mode": "chunk_32",
+          "demo_token_stats": null,
+          "peak_vram_gib": 11.48,
+          "elapsed_min": 34.6,
+          "mean_it_per_sec": 9.89,
+          "val_chunk_max_w": null,
+          "alpha_m": 0.14036,
+          "reader_attn_entropy_mean": 4.2578,
+          "reader_last_sink_mass": 0.00101,
+          "cl_b1_benchmark": null,
+          "cl_b1_median_ms": 87.374,
+          "cl_avg_batch_dinov2_ms": 8.319,
+          "cl_avg_batch_policy_ms": 81.697,
+          "cl_avg_batch_total_ms": 90.016,
+          "cl_mean_chunk_max_w_def": null,
+          "cl_mean_chunk_max_w_shf": null,
+          "cl_server_peak_vram_gib": null,
+          "cl_prompt_step_stats": null
+        },
+        "chain": {
+          "trainable_params": 37539051,
+          "num_query_tokens": 64,
+          "demo_mode": "chunk_32",
+          "demo_token_stats": null,
+          "peak_vram_gib": 18.46,
+          "elapsed_min": 70.0,
+          "mean_it_per_sec": 7.77,
+          "val_chunk_max_w": null,
+          "alpha_m": 0.15221,
+          "reader_attn_entropy_mean": 4.6405,
+          "reader_last_sink_mass": 0.00599,
+          "cl_b1_benchmark": null,
+          "cl_b1_median_ms": 90.312,
+          "cl_avg_batch_dinov2_ms": 8.485,
+          "cl_avg_batch_policy_ms": 87.196,
+          "cl_avg_batch_total_ms": 95.681,
+          "cl_mean_chunk_max_w_def": null,
+          "cl_mean_chunk_max_w_shf": null,
+          "cl_server_peak_vram_gib": null,
+          "cl_prompt_step_stats": null
+        }
+      },
+      "eval": {
+        "combination": {
+          "default": 46.4,
+          "default_n": 500,
+          "default_succ": 232,
+          "shifted": 45.4,
+          "shifted_n": 500,
+          "shifted_succ": 227,
+          "counterfactual": 1.0,
+          "counterfactual_n": 200,
+          "counterfactual_succ": 2,
+          "no_demo": 0.0,
+          "no_demo_n": 200,
+          "no_demo_succ": 0,
+          "pooled_def_shf": 45.9,
+          "pooled_n": 1000,
+          "pooled_succ": 459,
+          "failure_types_def_shf": {
+            "never_grasped_approach_fail": 35,
+            "success": 459,
+            "grasped_wrong_place_or_drop": 505,
+            "wrong_bowl_grasped": 1
+          },
+          "mean_max_w": 0.1946,
+          "mean_sink_mass": 0.001,
+          "avg_per_req_total_ms": 24.47,
+          "avg_batch_dinov2_ms": 8.42,
+          "avg_batch_policy_ms": 82.72,
+          "per_task_pooled_pct": {
+            "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_cookie_box": 52.0,
+            "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate": 81.0,
+            "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_in_the_black_bowl_next_to_the_ramekin": 0.0,
+            "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_stove": 74.0,
+            "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_in_the_black_bowl_on_the_wooden_cabinet": 9.0,
+            "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_wooden_cabinet": 82.0,
+            "pick_up_the_black_bowl_on_the_plate_and_place_it_in_the_black_bowl_on_the_table_center": 19.0,
+            "pick_up_the_black_bowl_on_the_plate_and_place_it_on_the_table_center": 27.0,
+            "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_ramekin": 43.0,
+            "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_between_the_plate_and_the_ramekin": 72.0
+          }
+        },
+        "chain": {
+          "default": 44.8,
+          "default_n": 500,
+          "default_succ": 224,
+          "shifted": 41.8,
+          "shifted_n": 500,
+          "shifted_succ": 209,
+          "counterfactual": 44.6,
+          "counterfactual_n": 500,
+          "counterfactual_succ": 223,
+          "cf_dfr": 44.6,
+          "cf_orig_sr": 0.0,
+          "no_demo": 0.0,
+          "no_demo_n": 200,
+          "no_demo_succ": 0,
+          "pooled_def_shf": 43.3,
+          "pooled_n": 1000,
+          "pooled_succ": 433,
+          "failure_types_def_shf": {
+            "success": 433,
+            "step1_only_timeout": 293,
+            "grasped_no_subgoal": 226,
+            "never_grasped_or_approach_fail": 16,
+            "step1_regressed": 32
+          },
+          "mean_max_w": 0.1726,
+          "mean_sink_mass": 0.0042,
+          "avg_per_req_total_ms": 20.74,
+          "avg_batch_dinov2_ms": 8.72,
+          "avg_batch_policy_ms": 88.69,
+          "per_task_pooled_pct": {
+            "open_the_middle_drawer_of_the_cabinet_and_then_put_the_cream_cheese_on_the_stove": 45.0,
+            "open_the_top_drawer_and_then_put_the_wine_bottle_on_top_of_the_cabinet": 37.0,
+            "push_the_plate_to_the_front_of_the_stove_and_then_put_the_bowl_on_the_plate": 0.0,
+            "put_the_bowl_on_the_plate_and_then_put_the_cream_cheese_in_the_bowl": 5.0,
+            "put_the_bowl_on_top_of_the_cabinet_and_then_put_the_cream_cheese_on_the_plate": 39.0,
+            "put_the_cream_cheese_on_the_plate_and_then_put_the_bowl_on_the_cream_cheese": 64.0,
+            "put_the_cream_cheese_on_top_of_the_cabinet_and_then_put_the_wine_bottle_in_the_bowl": 59.0,
+            "put_the_wine_bottle_in_front_of_the_stove_and_then_put_the_bowl_on_the_stove": 34.0,
+            "put_the_wine_bottle_on_the_rack_and_then_put_the_bowl_on_top_of_the_cabinet": 65.0,
+            "turn_on_the_stove_and_then_put_the_bowl_on_the_stove": 85.0
+          }
+        }
+      },
+      "combo_splits": {
+        "pooled": {
+          "n": 1000,
+          "succ": 459,
+          "sr_pct": 45.9,
+          "sr_ci95": [
+            42.83,
+            49.0
+          ],
+          "grasped": 965,
+          "cond_sr_pct": 47.56,
+          "cond_sr_ci95": [
+            44.43,
+            50.72
+          ],
+          "wp": 505,
+          "wb": 1,
+          "ng": 35
+        },
+        "bowl_in_bowl": {
+          "n": 300,
+          "succ": 28,
+          "sr_pct": 9.33,
+          "sr_ci95": [
+            6.54,
+            13.16
+          ],
+          "grasped": 293,
+          "cond_sr_pct": 9.56,
+          "cond_sr_ci95": [
+            6.69,
+            13.46
+          ],
+          "wp": 265,
+          "wb": 0,
+          "ng": 7
+        },
+        "non_bowl_in_bowl": {
+          "n": 700,
+          "succ": 431,
+          "sr_pct": 61.57,
+          "sr_ci95": [
+            57.91,
+            65.1
+          ],
+          "grasped": 672,
+          "cond_sr_pct": 64.14,
+          "cond_sr_ci95": [
+            60.44,
+            67.67
+          ],
+          "wp": 240,
+          "wb": 1,
+          "ng": 28
+        },
+        "bib_tasks": [
+          "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_in_the_black_bowl_next_to_the_ramekin",
+          "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_in_the_black_bowl_on_the_wooden_cabinet",
+          "pick_up_the_black_bowl_on_the_plate_and_place_it_in_the_black_bowl_on_the_table_center"
+        ],
+        "nbib_tasks": [
+          "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_cookie_box",
+          "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+          "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_stove",
+          "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_wooden_cabinet",
+          "pick_up_the_black_bowl_on_the_plate_and_place_it_on_the_table_center",
+          "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_ramekin",
+          "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_between_the_plate_and_the_ramekin"
+        ]
+      },
+      "chain_post_grasp": {
+        "n": 1000,
+        "succ": 433,
+        "grasped": 984,
+        "cond_sr_pct": 44.0,
+        "cond_sr_ci95": [
+          40.93,
+          47.12
+        ]
+      },
+      "wp_refined": {
+        "model": "d43_unified",
+        "n_episodes": 120,
+        "sr_pct": 44.17,
+        "cond_sr_pct": 46.09,
+        "counts": {
+          "succ": 53,
+          "wp": 62,
+          "wb": 0,
+          "ng": 5,
+          "grasped": 115
+        },
+        "wp_breakdown_refined": {
+          "wrong_target_approach": {
+            "count": 2,
+            "pct_of_wp": 3.23
+          },
+          "drop_in_transit": {
+            "count": 0,
+            "pct_of_wp": 0.0
+          },
+          "near_goal_offset": {
+            "count": 23,
+            "pct_of_wp": 37.1
+          },
+          "release_or_collision_fail": {
+            "count": 37,
+            "pct_of_wp": 59.68
+          },
+          "timeout_stall": {
+            "count": 0,
+            "pct_of_wp": 0.0
+          },
+          "undetermined": {
+            "count": 0,
+            "pct_of_wp": 0.0
+          }
+        },
+        "local_exec_count": 60,
+        "local_exec_pct_of_wp": 96.77,
+        "collision_and_high_release": {
+          "knocked_goal_container": 15,
+          "bowl_tipped_on_rim": 6,
+          "bounced_or_rolled_off_rim": 4,
+          "released_too_high": 6,
+          "center_release_rim_perch_or_snag": 6
+        },
+        "wp_fine_reasons": {
+          "clean_lateral_offset_near_goal": 23,
+          "knocked_goal_container": 15,
+          "center_release_rim_perch_or_snag": 6,
+          "released_too_high": 6,
+          "bowl_tipped_on_rim": 6,
+          "bounced_or_rolled_off_rim": 4,
+          "adjacent_wrong_container:glazed_rim_porcelain_ramekin_1": 1,
+          "far_wrong_target:flat_stove_1_cook_region": 1
+        },
+        "wp_minxy_le_10cm_pct": 91.94,
+        "physics_all_grasped": {
+          "n": 115,
+          "n_released": 80,
+          "min_xy_cm_mean": 5.27,
+          "min_xy_cm_med": 4.59,
+          "rel_xy_cm_mean": 6.67,
+          "rel_xy_cm_med": 6.11,
+          "z_excess_cm_mean": 6.07,
+          "max_goal_disp_cm_mean": 1.15
+        },
+        "physics_success": {
+          "n": 53,
+          "n_released": 18,
+          "min_xy_cm_mean": 3.79,
+          "min_xy_cm_med": 3.23,
+          "rel_xy_cm_mean": 2.89,
+          "rel_xy_cm_med": 2.92,
+          "z_excess_cm_mean": 6.19,
+          "max_goal_disp_cm_mean": 0.14
+        },
+        "physics_wp": {
+          "n": 62,
+          "n_released": 62,
+          "min_xy_cm_mean": 6.54,
+          "min_xy_cm_med": 6.42,
+          "rel_xy_cm_mean": 7.76,
+          "rel_xy_cm_med": 7.7,
+          "z_excess_cm_mean": 6.04,
+          "max_goal_disp_cm_mean": 2.01
+        }
+      }
+    },
+    "d5_base": {
+      "label": "D5-Base (Q16x16)",
+      "is_d5": true,
+      "policy": {
+        "combination": {
+          "best_step": 14000,
+          "best_val_cross_mse10": 0.028000881895422935,
+          "wrong_demo_ratio": 1.333172618728081,
+          "no_demo_ratio": 2.5199600421982273,
+          "grip_sign_acc_pct": 94.2626953125,
+          "val_max_w": 0.09588044323027134,
+          "val_sink_mass": 0.009502447093836963,
+          "alpha_m": 0.10585,
+          "peak_vram_gib": 43.08,
+          "elapsed_sec": 16810.9
+        },
+        "chain": {
+          "best_step": 16086,
+          "best_val_cross_mse10": 0.021255770698189735,
+          "wrong_demo_ratio": 1.175163879226454,
+          "no_demo_ratio": 1.502540965972797,
+          "grip_sign_acc_pct": 95.806884765625,
+          "val_max_w": 0.05689086590427905,
+          "val_sink_mass": 0.0011122242431156337,
+          "alpha_m": 0.11847,
+          "peak_vram_gib": 55.37,
+          "elapsed_sec": 17136.3
+        }
+      },
+      "extra": {
+        "combination": {
+          "trainable_params": 38370027,
+          "num_query_tokens": 1024,
+          "demo_mode": "raw_s4",
+          "demo_token_stats": {
+            "demo_mode": "raw_s4",
+            "tokens_per_step": 32,
+            "s5_min_steps": 22,
+            "s5_median_steps": 46,
+            "s5_mean_steps": 45.92,
+            "s5_max_steps": 85,
+            "s5_median_tokens": 1472,
+            "s5_mean_tokens": 1469.3,
+            "s5_max_tokens": 2720
+          },
+          "peak_vram_gib": 43.08,
+          "elapsed_min": 280.2,
+          "mean_it_per_sec": 1.21,
+          "val_chunk_max_w": 0.27198215620592237,
+          "alpha_m": 0.10585,
+          "reader_attn_entropy_mean": 5.3956,
+          "reader_last_sink_mass": 0.0154,
+          "cl_b1_benchmark": {
+            "med_demo_steps": 50,
+            "med_demo_tokens": 1600,
+            "b1_dinov2_median_ms": 8.234,
+            "b1_policy_median_ms": 87.144,
+            "b1_total_median_ms": 95.367
+          },
+          "cl_b1_median_ms": 91.917,
+          "cl_avg_batch_dinov2_ms": 8.323,
+          "cl_avg_batch_policy_ms": 97.471,
+          "cl_avg_batch_total_ms": 105.794,
+          "cl_mean_chunk_max_w_def": 0.23383,
+          "cl_mean_chunk_max_w_shf": 0.23642,
+          "cl_server_peak_vram_gib": 2.95,
+          "cl_prompt_step_stats": {
+            "min_steps": 29,
+            "median_steps": 50,
+            "mean_steps": 49.49,
+            "max_steps": 63,
+            "median_tokens": 1600,
+            "max_tokens": 2016
+          }
+        },
+        "chain": {
+          "trainable_params": 38370027,
+          "num_query_tokens": 1024,
+          "demo_mode": "raw_s4",
+          "demo_token_stats": {
+            "demo_mode": "raw_s4",
+            "tokens_per_step": 32,
+            "s5_min_steps": 20,
+            "s5_median_steps": 53,
+            "s5_mean_steps": 58.49,
+            "s5_max_steps": 114,
+            "s5_median_tokens": 1696,
+            "s5_mean_tokens": 1871.8,
+            "s5_max_tokens": 3648
+          },
+          "peak_vram_gib": 55.37,
+          "elapsed_min": 285.6,
+          "mean_it_per_sec": 0.97,
+          "val_chunk_max_w": 0.1797254583798349,
+          "alpha_m": 0.11847,
+          "reader_attn_entropy_mean": null,
+          "reader_last_sink_mass": null,
+          "cl_b1_benchmark": null,
+          "cl_b1_median_ms": null,
+          "cl_avg_batch_dinov2_ms": null,
+          "cl_avg_batch_policy_ms": null,
+          "cl_avg_batch_total_ms": null,
+          "cl_mean_chunk_max_w_def": null,
+          "cl_mean_chunk_max_w_shf": null,
+          "cl_server_peak_vram_gib": null,
+          "cl_prompt_step_stats": null
+        }
+      },
+      "eval": {
+        "combination": {
+          "default": 21.0,
+          "default_n": 500,
+          "default_succ": 105,
+          "shifted": 20.4,
+          "shifted_n": 500,
+          "shifted_succ": 102,
+          "counterfactual": 2.5,
+          "counterfactual_n": 200,
+          "counterfactual_succ": 5,
+          "no_demo": 0.5,
+          "no_demo_n": 200,
+          "no_demo_succ": 1,
+          "pooled_def_shf": 20.7,
+          "pooled_n": 1000,
+          "pooled_succ": 207,
+          "failure_types_def_shf": {
+            "never_grasped_approach_fail": 259,
+            "grasped_wrong_place_or_drop": 440,
+            "success": 207,
+            "wrong_bowl_grasped": 94
+          },
+          "mean_max_w": 0.0843,
+          "mean_sink_mass": 0.0056,
+          "avg_per_req_total_ms": 23.37,
+          "avg_batch_dinov2_ms": 8.47,
+          "avg_batch_policy_ms": 96.0,
+          "per_task_pooled_pct": {
+            "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_cookie_box": 19.0,
+            "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate": 31.0,
+            "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_in_the_black_bowl_next_to_the_ramekin": 0.0,
+            "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_stove": 34.0,
+            "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_in_the_black_bowl_on_the_wooden_cabinet": 15.0,
+            "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_wooden_cabinet": 65.0,
+            "pick_up_the_black_bowl_on_the_plate_and_place_it_in_the_black_bowl_on_the_table_center": 5.0,
+            "pick_up_the_black_bowl_on_the_plate_and_place_it_on_the_table_center": 2.0,
+            "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_ramekin": 27.0,
+            "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_between_the_plate_and_the_ramekin": 9.0
+          }
+        },
+        "chain": {}
+      },
+      "combo_splits": {
+        "pooled": {
+          "n": 1000,
+          "succ": 207,
+          "sr_pct": 20.7,
+          "sr_ci95": [
+            18.3,
+            23.32
+          ],
+          "grasped": 741,
+          "cond_sr_pct": 27.94,
+          "cond_sr_ci95": [
+            24.82,
+            31.27
+          ],
+          "wp": 440,
+          "wb": 94,
+          "ng": 259
+        },
+        "bowl_in_bowl": {
+          "n": 300,
+          "succ": 20,
+          "sr_pct": 6.67,
+          "sr_ci95": [
+            4.36,
+            10.07
+          ],
+          "grasped": 209,
+          "cond_sr_pct": 9.57,
+          "cond_sr_ci95": [
+            6.28,
+            14.32
+          ],
+          "wp": 188,
+          "wb": 1,
+          "ng": 91
+        },
+        "non_bowl_in_bowl": {
+          "n": 700,
+          "succ": 187,
+          "sr_pct": 26.71,
+          "sr_ci95": [
+            23.57,
+            30.11
+          ],
+          "grasped": 532,
+          "cond_sr_pct": 35.15,
+          "cond_sr_ci95": [
+            31.21,
+            39.3
+          ],
+          "wp": 252,
+          "wb": 93,
+          "ng": 168
+        },
+        "bib_tasks": [
+          "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_in_the_black_bowl_next_to_the_ramekin",
+          "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_in_the_black_bowl_on_the_wooden_cabinet",
+          "pick_up_the_black_bowl_on_the_plate_and_place_it_in_the_black_bowl_on_the_table_center"
+        ],
+        "nbib_tasks": [
+          "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_cookie_box",
+          "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+          "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_stove",
+          "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_wooden_cabinet",
+          "pick_up_the_black_bowl_on_the_plate_and_place_it_on_the_table_center",
+          "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_ramekin",
+          "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_between_the_plate_and_the_ramekin"
+        ]
+      },
+      "chain_post_grasp": {},
+      "wp_refined": {
+        "model": "d5_base",
+        "n_episodes": 120,
+        "sr_pct": 18.33,
+        "cond_sr_pct": 26.83,
+        "cond_sr_ci95": [
+          18.44,
+          37.3
+        ],
+        "counts": {
+          "succ": 22,
+          "wp": 49,
+          "wb": 11,
+          "ng": 38,
+          "grasped": 82
+        },
+        "bowl_in_bowl_cond_sr_pct": 7.69,
+        "bowl_in_bowl_counts": {
+          "succ": 2,
+          "grasped": 26
+        },
+        "non_bowl_in_bowl_cond_sr_pct": 35.71,
+        "non_bowl_in_bowl_counts": {
+          "succ": 20,
+          "grasped": 56
+        },
+        "wp_breakdown_refined": {
+          "wrong_target_approach": {
+            "count": 6,
+            "pct_of_wp": 12.24,
+            "pct_of_all": 5.0
+          },
+          "drop_in_transit": {
+            "count": 3,
+            "pct_of_wp": 6.12,
+            "pct_of_all": 2.5
+          },
+          "near_goal_offset": {
+            "count": 8,
+            "pct_of_wp": 16.33,
+            "pct_of_all": 6.67
+          },
+          "release_or_collision_fail": {
+            "count": 23,
+            "pct_of_wp": 46.94,
+            "pct_of_all": 19.17
+          },
+          "timeout_stall": {
+            "count": 9,
+            "pct_of_wp": 18.37,
+            "pct_of_all": 7.5
+          },
+          "undetermined": {
+            "count": 0,
+            "pct_of_wp": 0.0,
+            "pct_of_all": 0.0
+          }
+        },
+        "local_exec_count": 31,
+        "local_exec_pct_of_wp": 63.27,
+        "local_exec_ci95": [
+          49.27,
+          75.34
+        ],
+        "collision_and_high_release": {
+          "knocked_goal_container": 12,
+          "bowl_tipped_on_rim": 2,
+          "bounced_or_rolled_off_rim": 5,
+          "released_too_high": 3,
+          "center_release_rim_perch_or_snag": 1
+        },
+        "wp_fine_reasons": {
+          "knocked_goal_container": 12,
+          "still_held_at_timeout": 9,
+          "clean_lateral_offset_near_goal": 8,
+          "bounced_or_rolled_off_rim": 5,
+          "released_too_high": 3,
+          "far_wrong_target:cookies_1": 2,
+          "slipped_while_closed_in_transit": 2,
+          "bowl_tipped_on_rim": 2,
+          "far_wrong_target:akita_black_bowl_2": 1,
+          "grasp_slip_never_lifted": 1,
+          "adjacent_wrong_container:akita_black_bowl_1": 1,
+          "far_wrong_target:flat_stove_1_cook_region": 1,
+          "far_wrong_target:table": 1,
+          "center_release_rim_perch_or_snag": 1
+        },
+        "wp_minxy_le_10cm_pct": 53.06,
+        "physics_all_grasped": {
+          "n": 71,
+          "n_released": 54,
+          "min_xy_cm_mean": 10.58,
+          "min_xy_cm_med": 8.11,
+          "rel_xy_cm_mean": 10.79,
+          "rel_xy_cm_med": 9.34,
+          "z_excess_cm_mean": 7.23,
+          "max_goal_disp_cm_mean": 1.42
+        },
+        "physics_success": {
+          "n": 22,
+          "n_released": 14,
+          "min_xy_cm_mean": 2.54,
+          "min_xy_cm_med": 2.03,
+          "rel_xy_cm_mean": 3.31,
+          "rel_xy_cm_med": 2.87,
+          "z_excess_cm_mean": 5.66,
+          "max_goal_disp_cm_mean": 0.26
+        },
+        "physics_wp": {
+          "n": 49,
+          "n_released": 40,
+          "min_xy_cm_mean": 14.19,
+          "min_xy_cm_med": 9.81,
+          "rel_xy_cm_mean": 13.41,
+          "rel_xy_cm_med": 10.54,
+          "z_excess_cm_mean": 7.77,
+          "max_goal_disp_cm_mean": 1.95
+        }
+      }
+    },
+    "d5_e38b": {
+      "label": "D5-E38B (Q16x16)",
+      "is_d5": true,
+      "policy": {
+        "combination": {
+          "best_step": 20000,
+          "best_val_cross_mse10": 0.025515088811516762,
+          "wrong_demo_ratio": 1.5900293970591552,
+          "no_demo_ratio": 2.1813642837229033,
+          "grip_sign_acc_pct": 94.83642578125,
+          "val_max_w": 0.24004358053207397,
+          "val_sink_mass": 0.0034434947883710265,
+          "alpha_m": 0.11444,
+          "peak_vram_gib": 48.38,
+          "elapsed_sec": 11025.6
+        },
+        "chain": {
+          "best_step": 16086,
+          "best_val_cross_mse10": 0.02003551460802555,
+          "wrong_demo_ratio": 1.2721640944974124,
+          "no_demo_ratio": 1.8395103976810268,
+          "grip_sign_acc_pct": 96.10595703125,
+          "val_max_w": 0.16275214403867722,
+          "val_sink_mass": 0.0037193234893493354,
+          "alpha_m": 0.12185,
+          "peak_vram_gib": 52.08,
+          "elapsed_sec": 9622.6
+        }
+      },
+      "extra": {
+        "combination": {
+          "trainable_params": 38368491,
+          "num_query_tokens": 1024,
+          "demo_mode": "chunk_32",
+          "demo_token_stats": {
+            "demo_mode": "chunk_32",
+            "tokens_per_step": 32,
+            "s5_min_steps": 6,
+            "s5_median_steps": 12,
+            "s5_mean_steps": 11.9,
+            "s5_max_steps": 22,
+            "s5_median_tokens": 384,
+            "s5_mean_tokens": 380.7,
+            "s5_max_tokens": 704
+          },
+          "peak_vram_gib": 48.38,
+          "elapsed_min": 183.8,
+          "mean_it_per_sec": 1.84,
+          "val_chunk_max_w": 0.24004358053207397,
+          "alpha_m": 0.11444,
+          "reader_attn_entropy_mean": 4.3758,
+          "reader_last_sink_mass": 0.00336,
+          "cl_b1_benchmark": {
+            "med_demo_steps": 13,
+            "med_demo_tokens": 416,
+            "b1_dinov2_median_ms": 7.722,
+            "b1_policy_median_ms": 79.171,
+            "b1_total_median_ms": 87.002
+          },
+          "cl_b1_median_ms": 90.66,
+          "cl_avg_batch_dinov2_ms": 8.323,
+          "cl_avg_batch_policy_ms": 88.267,
+          "cl_avg_batch_total_ms": 96.59,
+          "cl_mean_chunk_max_w_def": 0.2209,
+          "cl_mean_chunk_max_w_shf": 0.22183,
+          "cl_server_peak_vram_gib": 1.02,
+          "cl_prompt_step_stats": {
+            "min_steps": 8,
+            "median_steps": 13,
+            "mean_steps": 12.75,
+            "max_steps": 16,
+            "median_tokens": 416,
+            "max_tokens": 512
+          }
+        },
+        "chain": {
+          "trainable_params": 38368491,
+          "num_query_tokens": 1024,
+          "demo_mode": "chunk_32",
+          "demo_token_stats": {
+            "demo_mode": "chunk_32",
+            "tokens_per_step": 32,
+            "s5_min_steps": 5,
+            "s5_median_steps": 14,
+            "s5_mean_steps": 15.0,
+            "s5_max_steps": 29,
+            "s5_median_tokens": 448,
+            "s5_mean_tokens": 480.0,
+            "s5_max_tokens": 928
+          },
+          "peak_vram_gib": 52.08,
+          "elapsed_min": 160.4,
+          "mean_it_per_sec": 1.7,
+          "val_chunk_max_w": 0.16275214403867722,
+          "alpha_m": 0.12185,
+          "reader_attn_entropy_mean": null,
+          "reader_last_sink_mass": null,
+          "cl_b1_benchmark": null,
+          "cl_b1_median_ms": null,
+          "cl_avg_batch_dinov2_ms": null,
+          "cl_avg_batch_policy_ms": null,
+          "cl_avg_batch_total_ms": null,
+          "cl_mean_chunk_max_w_def": null,
+          "cl_mean_chunk_max_w_shf": null,
+          "cl_server_peak_vram_gib": null,
+          "cl_prompt_step_stats": null
+        }
+      },
+      "eval": {
+        "combination": {
+          "default": 28.0,
+          "default_n": 500,
+          "default_succ": 140,
+          "shifted": 30.2,
+          "shifted_n": 500,
+          "shifted_succ": 151,
+          "counterfactual": 1.0,
+          "counterfactual_n": 200,
+          "counterfactual_succ": 2,
+          "no_demo": 0.0,
+          "no_demo_n": 200,
+          "no_demo_succ": 0,
+          "pooled_def_shf": 29.1,
+          "pooled_n": 1000,
+          "pooled_succ": 291,
+          "failure_types_def_shf": {
+            "grasped_wrong_place_or_drop": 436,
+            "success": 291,
+            "never_grasped_approach_fail": 224,
+            "wrong_bowl_grasped": 49
+          },
+          "mean_max_w": 0.2231,
+          "mean_sink_mass": 0.0026,
+          "avg_per_req_total_ms": 23.46,
+          "avg_batch_dinov2_ms": 8.41,
+          "avg_batch_policy_ms": 87.34,
+          "per_task_pooled_pct": {
+            "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_cookie_box": 59.0,
+            "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate": 34.0,
+            "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_in_the_black_bowl_next_to_the_ramekin": 1.0,
+            "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_stove": 51.0,
+            "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_in_the_black_bowl_on_the_wooden_cabinet": 16.0,
+            "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_wooden_cabinet": 55.0,
+            "pick_up_the_black_bowl_on_the_plate_and_place_it_in_the_black_bowl_on_the_table_center": 1.0,
+            "pick_up_the_black_bowl_on_the_plate_and_place_it_on_the_table_center": 12.0,
+            "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_ramekin": 15.0,
+            "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_between_the_plate_and_the_ramekin": 47.0
+          }
+        },
+        "chain": {}
+      },
+      "combo_splits": {
+        "pooled": {
+          "n": 1000,
+          "succ": 291,
+          "sr_pct": 29.1,
+          "sr_ci95": [
+            26.37,
+            31.99
+          ],
+          "grasped": 776,
+          "cond_sr_pct": 37.5,
+          "cond_sr_ci95": [
+            34.16,
+            40.96
+          ],
+          "wp": 436,
+          "wb": 49,
+          "ng": 224
+        },
+        "bowl_in_bowl": {
+          "n": 300,
+          "succ": 18,
+          "sr_pct": 6.0,
+          "sr_ci95": [
+            3.83,
+            9.28
+          ],
+          "grasped": 202,
+          "cond_sr_pct": 8.91,
+          "cond_sr_ci95": [
+            5.71,
+            13.64
+          ],
+          "wp": 182,
+          "wb": 2,
+          "ng": 98
+        },
+        "non_bowl_in_bowl": {
+          "n": 700,
+          "succ": 273,
+          "sr_pct": 39.0,
+          "sr_ci95": [
+            35.46,
+            42.66
+          ],
+          "grasped": 574,
+          "cond_sr_pct": 47.56,
+          "cond_sr_ci95": [
+            43.51,
+            51.65
+          ],
+          "wp": 254,
+          "wb": 47,
+          "ng": 126
+        },
+        "bib_tasks": [
+          "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_in_the_black_bowl_next_to_the_ramekin",
+          "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_in_the_black_bowl_on_the_wooden_cabinet",
+          "pick_up_the_black_bowl_on_the_plate_and_place_it_in_the_black_bowl_on_the_table_center"
+        ],
+        "nbib_tasks": [
+          "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_cookie_box",
+          "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+          "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_stove",
+          "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_wooden_cabinet",
+          "pick_up_the_black_bowl_on_the_plate_and_place_it_on_the_table_center",
+          "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_ramekin",
+          "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_between_the_plate_and_the_ramekin"
+        ]
+      },
+      "chain_post_grasp": {},
+      "wp_refined": {
+        "model": "d5_e38b",
+        "n_episodes": 120,
+        "sr_pct": 27.5,
+        "cond_sr_pct": 36.67,
+        "cond_sr_ci95": [
+          27.45,
+          46.98
+        ],
+        "counts": {
+          "succ": 33,
+          "wp": 52,
+          "wb": 5,
+          "ng": 30,
+          "grasped": 90
+        },
+        "bowl_in_bowl_cond_sr_pct": 7.69,
+        "bowl_in_bowl_counts": {
+          "succ": 2,
+          "grasped": 26
+        },
+        "non_bowl_in_bowl_cond_sr_pct": 48.44,
+        "non_bowl_in_bowl_counts": {
+          "succ": 31,
+          "grasped": 64
+        },
+        "wp_breakdown_refined": {
+          "wrong_target_approach": {
+            "count": 1,
+            "pct_of_wp": 1.92,
+            "pct_of_all": 0.83
+          },
+          "drop_in_transit": {
+            "count": 3,
+            "pct_of_wp": 5.77,
+            "pct_of_all": 2.5
+          },
+          "near_goal_offset": {
+            "count": 7,
+            "pct_of_wp": 13.46,
+            "pct_of_all": 5.83
+          },
+          "release_or_collision_fail": {
+            "count": 34,
+            "pct_of_wp": 65.38,
+            "pct_of_all": 28.33
+          },
+          "timeout_stall": {
+            "count": 7,
+            "pct_of_wp": 13.46,
+            "pct_of_all": 5.83
+          },
+          "undetermined": {
+            "count": 0,
+            "pct_of_wp": 0.0,
+            "pct_of_all": 0.0
+          }
+        },
+        "local_exec_count": 41,
+        "local_exec_pct_of_wp": 78.85,
+        "local_exec_ci95": [
+          65.97,
+          87.76
+        ],
+        "collision_and_high_release": {
+          "knocked_goal_container": 17,
+          "bowl_tipped_on_rim": 3,
+          "bounced_or_rolled_off_rim": 10,
+          "released_too_high": 3,
+          "center_release_rim_perch_or_snag": 1
+        },
+        "wp_fine_reasons": {
+          "knocked_goal_container": 17,
+          "bounced_or_rolled_off_rim": 10,
+          "clean_lateral_offset_near_goal": 7,
+          "still_held_at_timeout": 7,
+          "slipped_while_closed_in_transit": 3,
+          "bowl_tipped_on_rim": 3,
+          "released_too_high": 3,
+          "center_release_rim_perch_or_snag": 1,
+          "far_wrong_target:plate_1": 1
+        },
+        "wp_minxy_le_10cm_pct": 76.92,
+        "physics_all_grasped": {
+          "n": 85,
+          "n_released": 55,
+          "min_xy_cm_mean": 7.33,
+          "min_xy_cm_med": 4.66,
+          "rel_xy_cm_mean": 8.9,
+          "rel_xy_cm_med": 7.32,
+          "z_excess_cm_mean": 4.72,
+          "max_goal_disp_cm_mean": 2.09
+        },
+        "physics_success": {
+          "n": 33,
+          "n_released": 10,
+          "min_xy_cm_mean": 3.13,
+          "min_xy_cm_med": 2.72,
+          "rel_xy_cm_mean": 3.42,
+          "rel_xy_cm_med": 3.43,
+          "z_excess_cm_mean": 6.22,
+          "max_goal_disp_cm_mean": 0.15
+        },
+        "physics_wp": {
+          "n": 52,
+          "n_released": 45,
+          "min_xy_cm_mean": 10.0,
+          "min_xy_cm_med": 7.82,
+          "rel_xy_cm_mean": 10.11,
+          "rel_xy_cm_med": 8.02,
+          "z_excess_cm_mean": 4.38,
+          "max_goal_disp_cm_mean": 3.33
+        }
+      }
+    },
+    "d5_cell_reuse": {
+      "label": "D5-CellReuse (Q16x16)",
+      "is_d5": true,
+      "policy": {
+        "combination": {
+          "best_step": 16000,
+          "best_val_cross_mse10": 0.025808846578001976,
+          "wrong_demo_ratio": 1.5712733938947399,
+          "no_demo_ratio": 2.3916373093887935,
+          "grip_sign_acc_pct": 94.732666015625,
+          "val_max_w": 0.19884473271667957,
+          "val_sink_mass": 0.001836462935898453,
+          "alpha_m": 0.11552,
+          "peak_vram_gib": 48.38,
+          "elapsed_sec": 11016.3
+        },
+        "chain": {
+          "best_step": 29491,
+          "best_val_cross_mse10": 0.019633321091532707,
+          "wrong_demo_ratio": 1.2608496380505056,
+          "no_demo_ratio": 1.886483250081898,
+          "grip_sign_acc_pct": 96.148681640625,
+          "val_max_w": 0.1583039378747344,
+          "val_sink_mass": 0.005854506802279502,
+          "alpha_m": 0.11833,
+          "peak_vram_gib": 52.08,
+          "elapsed_sec": 19303.3
+        }
+      },
+      "extra": {
+        "combination": {
+          "trainable_params": 38368491,
+          "num_query_tokens": 1024,
+          "demo_mode": "chunk_32",
+          "demo_token_stats": {
+            "demo_mode": "chunk_32",
+            "tokens_per_step": 32,
+            "s5_min_steps": 6,
+            "s5_median_steps": 12,
+            "s5_mean_steps": 11.9,
+            "s5_max_steps": 22,
+            "s5_median_tokens": 384,
+            "s5_mean_tokens": 380.7,
+            "s5_max_tokens": 704
+          },
+          "peak_vram_gib": 48.38,
+          "elapsed_min": 183.6,
+          "mean_it_per_sec": 1.84,
+          "val_chunk_max_w": 0.19884473271667957,
+          "alpha_m": 0.11552,
+          "reader_attn_entropy_mean": 4.2724,
+          "reader_last_sink_mass": 0.00205,
+          "cl_b1_benchmark": {
+            "med_demo_steps": 13,
+            "med_demo_tokens": 416,
+            "b1_dinov2_median_ms": 8.124,
+            "b1_policy_median_ms": 84.351,
+            "b1_total_median_ms": 92.481
+          },
+          "cl_b1_median_ms": 99.634,
+          "cl_avg_batch_dinov2_ms": 8.849,
+          "cl_avg_batch_policy_ms": 96.099,
+          "cl_avg_batch_total_ms": 104.948,
+          "cl_mean_chunk_max_w_def": 0.20283,
+          "cl_mean_chunk_max_w_shf": 0.2094,
+          "cl_server_peak_vram_gib": 1.17,
+          "cl_prompt_step_stats": {
+            "min_steps": 8,
+            "median_steps": 13,
+            "mean_steps": 12.75,
+            "max_steps": 16,
+            "median_tokens": 416,
+            "max_tokens": 512
+          }
+        },
+        "chain": {
+          "trainable_params": 38368491,
+          "num_query_tokens": 1024,
+          "demo_mode": "chunk_32",
+          "demo_token_stats": {
+            "demo_mode": "chunk_32",
+            "tokens_per_step": 32,
+            "s5_min_steps": 5,
+            "s5_median_steps": 14,
+            "s5_mean_steps": 15.0,
+            "s5_max_steps": 29,
+            "s5_median_tokens": 448,
+            "s5_mean_tokens": 480.0,
+            "s5_max_tokens": 928
+          },
+          "peak_vram_gib": 52.08,
+          "elapsed_min": 321.7,
+          "mean_it_per_sec": 1.7,
+          "val_chunk_max_w": 0.1583039378747344,
+          "alpha_m": 0.11833,
+          "reader_attn_entropy_mean": 4.6982,
+          "reader_last_sink_mass": 0.00583,
+          "cl_b1_benchmark": {
+            "med_demo_steps": 20,
+            "med_demo_tokens": 640,
+            "b1_dinov2_median_ms": 7.984,
+            "b1_policy_median_ms": 83.145,
+            "b1_total_median_ms": 91.136
+          },
+          "cl_b1_median_ms": 96.686,
+          "cl_avg_batch_dinov2_ms": 8.8,
+          "cl_avg_batch_policy_ms": 98.301,
+          "cl_avg_batch_total_ms": 107.101,
+          "cl_mean_chunk_max_w_def": 0.13524,
+          "cl_mean_chunk_max_w_shf": 0.13702,
+          "cl_server_peak_vram_gib": 1.59,
+          "cl_prompt_step_stats": {
+            "min_steps": 13,
+            "median_steps": 20,
+            "mean_steps": 20.25,
+            "max_steps": 26,
+            "median_tokens": 640,
+            "max_tokens": 832
+          }
+        }
+      },
+      "eval": {
+        "combination": {
+          "default": 33.8,
+          "default_n": 500,
+          "default_succ": 169,
+          "shifted": 31.8,
+          "shifted_n": 500,
+          "shifted_succ": 159,
+          "counterfactual": 0.5,
+          "counterfactual_n": 200,
+          "counterfactual_succ": 1,
+          "no_demo": 0.5,
+          "no_demo_n": 200,
+          "no_demo_succ": 1,
+          "pooled_def_shf": 32.8,
+          "pooled_n": 1000,
+          "pooled_succ": 328,
+          "failure_types_def_shf": {
+            "grasped_wrong_place_or_drop": 407,
+            "success": 328,
+            "never_grasped_approach_fail": 204,
+            "wrong_bowl_grasped": 61
+          },
+          "mean_max_w": 0.207,
+          "mean_sink_mass": 0.0018,
+          "avg_per_req_total_ms": 24.08,
+          "avg_batch_dinov2_ms": 8.41,
+          "avg_batch_policy_ms": 90.9,
+          "per_task_pooled_pct": {
+            "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_cookie_box": 49.0,
+            "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate": 34.0,
+            "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_in_the_black_bowl_next_to_the_ramekin": 1.0,
+            "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_stove": 60.0,
+            "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_in_the_black_bowl_on_the_wooden_cabinet": 34.0,
+            "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_wooden_cabinet": 72.0,
+            "pick_up_the_black_bowl_on_the_plate_and_place_it_in_the_black_bowl_on_the_table_center": 9.0,
+            "pick_up_the_black_bowl_on_the_plate_and_place_it_on_the_table_center": 4.0,
+            "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_ramekin": 33.0,
+            "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_between_the_plate_and_the_ramekin": 32.0
+          }
+        },
+        "chain": {
+          "default": 44.8,
+          "default_n": 500,
+          "default_succ": 224,
+          "shifted": 44.8,
+          "shifted_n": 500,
+          "shifted_succ": 224,
+          "counterfactual": 39.2,
+          "counterfactual_n": 500,
+          "counterfactual_succ": 196,
+          "cf_dfr": 39.2,
+          "cf_orig_sr": 0.4,
+          "no_demo": 0.0,
+          "no_demo_n": 200,
+          "no_demo_succ": 0,
+          "pooled_def_shf": 44.8,
+          "pooled_n": 1000,
+          "pooled_succ": 448,
+          "failure_types_def_shf": {
+            "success": 448,
+            "step1_only_timeout": 312,
+            "grasped_no_subgoal": 189,
+            "step1_regressed": 32,
+            "never_grasped_or_approach_fail": 15,
+            "wrong_task_executed": 4
+          },
+          "mean_max_w": 0.1358,
+          "mean_sink_mass": 0.0042,
+          "avg_per_req_total_ms": 21.04,
+          "avg_batch_dinov2_ms": 8.52,
+          "avg_batch_policy_ms": 93.6,
+          "per_task_pooled_pct": {
+            "open_the_middle_drawer_of_the_cabinet_and_then_put_the_cream_cheese_on_the_stove": 66.0,
+            "open_the_top_drawer_and_then_put_the_wine_bottle_on_top_of_the_cabinet": 74.0,
+            "push_the_plate_to_the_front_of_the_stove_and_then_put_the_bowl_on_the_plate": 1.0,
+            "put_the_bowl_on_the_plate_and_then_put_the_cream_cheese_in_the_bowl": 0.0,
+            "put_the_bowl_on_top_of_the_cabinet_and_then_put_the_cream_cheese_on_the_plate": 33.0,
+            "put_the_cream_cheese_on_the_plate_and_then_put_the_bowl_on_the_cream_cheese": 58.0,
+            "put_the_cream_cheese_on_top_of_the_cabinet_and_then_put_the_wine_bottle_in_the_bowl": 32.0,
+            "put_the_wine_bottle_in_front_of_the_stove_and_then_put_the_bowl_on_the_stove": 55.0,
+            "put_the_wine_bottle_on_the_rack_and_then_put_the_bowl_on_top_of_the_cabinet": 51.0,
+            "turn_on_the_stove_and_then_put_the_bowl_on_the_stove": 78.0
+          }
+        }
+      },
+      "combo_splits": {
+        "pooled": {
+          "n": 1000,
+          "succ": 328,
+          "sr_pct": 32.8,
+          "sr_ci95": [
+            29.96,
+            35.77
+          ],
+          "grasped": 796,
+          "cond_sr_pct": 41.21,
+          "cond_sr_ci95": [
+            37.84,
+            44.66
+          ],
+          "wp": 407,
+          "wb": 61,
+          "ng": 204
+        },
+        "bowl_in_bowl": {
+          "n": 300,
+          "succ": 44,
+          "sr_pct": 14.67,
+          "sr_ci95": [
+            11.11,
+            19.12
+          ],
+          "grasped": 215,
+          "cond_sr_pct": 20.47,
+          "cond_sr_ci95": [
+            15.61,
+            26.35
+          ],
+          "wp": 168,
+          "wb": 3,
+          "ng": 85
+        },
+        "non_bowl_in_bowl": {
+          "n": 700,
+          "succ": 284,
+          "sr_pct": 40.57,
+          "sr_ci95": [
+            36.99,
+            44.25
+          ],
+          "grasped": 581,
+          "cond_sr_pct": 48.88,
+          "cond_sr_ci95": [
+            44.84,
+            52.94
+          ],
+          "wp": 239,
+          "wb": 58,
+          "ng": 119
+        },
+        "bib_tasks": [
+          "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_in_the_black_bowl_next_to_the_ramekin",
+          "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_in_the_black_bowl_on_the_wooden_cabinet",
+          "pick_up_the_black_bowl_on_the_plate_and_place_it_in_the_black_bowl_on_the_table_center"
+        ],
+        "nbib_tasks": [
+          "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_cookie_box",
+          "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+          "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_stove",
+          "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_wooden_cabinet",
+          "pick_up_the_black_bowl_on_the_plate_and_place_it_on_the_table_center",
+          "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_ramekin",
+          "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_between_the_plate_and_the_ramekin"
+        ]
+      },
+      "chain_post_grasp": {
+        "n": 1000,
+        "succ": 448,
+        "grasped": 985,
+        "cond_sr_pct": 45.48,
+        "cond_sr_ci95": [
+          42.4,
+          48.6
+        ]
+      },
+      "wp_refined": {
+        "model": "d5_cell_reuse",
+        "n_episodes": 120,
+        "sr_pct": 32.5,
+        "cond_sr_pct": 41.05,
+        "cond_sr_ci95": [
+          31.7,
+          51.1
+        ],
+        "counts": {
+          "succ": 39,
+          "wp": 49,
+          "wb": 7,
+          "ng": 25,
+          "grasped": 95
+        },
+        "bowl_in_bowl_cond_sr_pct": 25.0,
+        "bowl_in_bowl_counts": {
+          "succ": 6,
+          "grasped": 24
+        },
+        "non_bowl_in_bowl_cond_sr_pct": 46.48,
+        "non_bowl_in_bowl_counts": {
+          "succ": 33,
+          "grasped": 71
+        },
+        "wp_breakdown_refined": {
+          "wrong_target_approach": {
+            "count": 3,
+            "pct_of_wp": 6.12,
+            "pct_of_all": 2.5
+          },
+          "drop_in_transit": {
+            "count": 2,
+            "pct_of_wp": 4.08,
+            "pct_of_all": 1.67
+          },
+          "near_goal_offset": {
+            "count": 5,
+            "pct_of_wp": 10.2,
+            "pct_of_all": 4.17
+          },
+          "release_or_collision_fail": {
+            "count": 32,
+            "pct_of_wp": 65.31,
+            "pct_of_all": 26.67
+          },
+          "timeout_stall": {
+            "count": 7,
+            "pct_of_wp": 14.29,
+            "pct_of_all": 5.83
+          },
+          "undetermined": {
+            "count": 0,
+            "pct_of_wp": 0.0,
+            "pct_of_all": 0.0
+          }
+        },
+        "local_exec_count": 37,
+        "local_exec_pct_of_wp": 75.51,
+        "local_exec_ci95": [
+          61.91,
+          85.4
+        ],
+        "collision_and_high_release": {
+          "knocked_goal_container": 12,
+          "bowl_tipped_on_rim": 4,
+          "bounced_or_rolled_off_rim": 7,
+          "released_too_high": 3,
+          "center_release_rim_perch_or_snag": 6
+        },
+        "wp_fine_reasons": {
+          "knocked_goal_container": 12,
+          "bounced_or_rolled_off_rim": 7,
+          "still_held_at_timeout": 7,
+          "center_release_rim_perch_or_snag": 6,
+          "clean_lateral_offset_near_goal": 5,
+          "bowl_tipped_on_rim": 4,
+          "released_too_high": 3,
+          "adjacent_wrong_container:akita_black_bowl_1": 3,
+          "slipped_while_closed_in_transit": 1,
+          "grasp_slip_never_lifted": 1
+        },
+        "wp_minxy_le_10cm_pct": 69.39,
+        "physics_all_grasped": {
+          "n": 88,
+          "n_released": 60,
+          "min_xy_cm_mean": 6.18,
+          "min_xy_cm_med": 3.49,
+          "rel_xy_cm_mean": 7.76,
+          "rel_xy_cm_med": 4.98,
+          "z_excess_cm_mean": 6.54,
+          "max_goal_disp_cm_mean": 1.28
+        },
+        "physics_success": {
+          "n": 39,
+          "n_released": 18,
+          "min_xy_cm_mean": 3.13,
+          "min_xy_cm_med": 2.38,
+          "rel_xy_cm_mean": 2.96,
+          "rel_xy_cm_med": 2.83,
+          "z_excess_cm_mean": 5.09,
+          "max_goal_disp_cm_mean": 0.35
+        },
+        "physics_wp": {
+          "n": 49,
+          "n_released": 42,
+          "min_xy_cm_mean": 8.6,
+          "min_xy_cm_med": 7.16,
+          "rel_xy_cm_mean": 9.81,
+          "rel_xy_cm_med": 7.31,
+          "z_excess_cm_mean": 7.16,
+          "max_goal_disp_cm_mean": 2.01
+        }
+      }
+    },
+    "d5_relation": {
+      "label": "D5-Relation (Q16x16)",
+      "is_d5": true,
+      "policy": {
+        "combination": {
+          "best_step": 12000,
+          "best_val_cross_mse10": 0.024775654077529907,
+          "wrong_demo_ratio": 1.7474208590300155,
+          "no_demo_ratio": 2.5030506728350734,
+          "grip_sign_acc_pct": 95.00732421875,
+          "val_max_w": 0.21576962899416685,
+          "val_sink_mass": 0.0043473971309140325,
+          "alpha_m": 0.1233,
+          "peak_vram_gib": 48.38,
+          "elapsed_sec": 11098.1
+        },
+        "chain": {
+          "best_step": 2681,
+          "best_val_cross_mse10": 0.046241629868745804,
+          "wrong_demo_ratio": 1.0863957338551133,
+          "no_demo_ratio": 1.9482270571413127,
+          "grip_sign_acc_pct": 90.594482421875,
+          "val_max_w": 0.1744860988110304,
+          "val_sink_mass": 0.0012066148919984698,
+          "alpha_m": 0.1243,
+          "peak_vram_gib": 51.94,
+          "elapsed_sec": 1674.7
+        }
+      },
+      "extra": {
+        "combination": {
+          "trainable_params": 38368491,
+          "num_query_tokens": 1024,
+          "demo_mode": "chunk_32",
+          "demo_token_stats": {
+            "demo_mode": "chunk_32",
+            "tokens_per_step": 32,
+            "s5_min_steps": 6,
+            "s5_median_steps": 12,
+            "s5_mean_steps": 11.9,
+            "s5_max_steps": 22,
+            "s5_median_tokens": 384,
+            "s5_mean_tokens": 380.7,
+            "s5_max_tokens": 704
+          },
+          "peak_vram_gib": 48.38,
+          "elapsed_min": 185.0,
+          "mean_it_per_sec": 1.84,
+          "val_chunk_max_w": 0.21576962899416685,
+          "alpha_m": 0.1233,
+          "reader_attn_entropy_mean": 4.3968,
+          "reader_last_sink_mass": 0.00481,
+          "cl_b1_benchmark": {
+            "med_demo_steps": 13,
+            "med_demo_tokens": 416,
+            "b1_dinov2_median_ms": 7.763,
+            "b1_policy_median_ms": 80.352,
+            "b1_total_median_ms": 88.148
+          },
+          "cl_b1_median_ms": 94.072,
+          "cl_avg_batch_dinov2_ms": 8.374,
+          "cl_avg_batch_policy_ms": 91.273,
+          "cl_avg_batch_total_ms": 99.647,
+          "cl_mean_chunk_max_w_def": 0.19448,
+          "cl_mean_chunk_max_w_shf": 0.19113,
+          "cl_server_peak_vram_gib": 1.15,
+          "cl_prompt_step_stats": {
+            "min_steps": 8,
+            "median_steps": 13,
+            "mean_steps": 12.75,
+            "max_steps": 16,
+            "median_tokens": 416,
+            "max_tokens": 512
+          }
+        },
+        "chain": {
+          "trainable_params": 38368491,
+          "num_query_tokens": 1024,
+          "demo_mode": "chunk_32",
+          "demo_token_stats": {
+            "demo_mode": "chunk_32",
+            "tokens_per_step": 32,
+            "s5_min_steps": 5,
+            "s5_median_steps": 14,
+            "s5_mean_steps": 15.0,
+            "s5_max_steps": 29,
+            "s5_median_tokens": 448,
+            "s5_mean_tokens": 480.0,
+            "s5_max_tokens": 928
+          },
+          "peak_vram_gib": 51.94,
+          "elapsed_min": 27.9,
+          "mean_it_per_sec": 1.7,
+          "val_chunk_max_w": 0.1744860988110304,
+          "alpha_m": 0.1243,
+          "reader_attn_entropy_mean": null,
+          "reader_last_sink_mass": null,
+          "cl_b1_benchmark": null,
+          "cl_b1_median_ms": null,
+          "cl_avg_batch_dinov2_ms": null,
+          "cl_avg_batch_policy_ms": null,
+          "cl_avg_batch_total_ms": null,
+          "cl_mean_chunk_max_w_def": null,
+          "cl_mean_chunk_max_w_shf": null,
+          "cl_server_peak_vram_gib": null,
+          "cl_prompt_step_stats": null
+        }
+      },
+      "eval": {
+        "combination": {
+          "default": 26.8,
+          "default_n": 500,
+          "default_succ": 134,
+          "shifted": 26.4,
+          "shifted_n": 500,
+          "shifted_succ": 132,
+          "counterfactual": 3.0,
+          "counterfactual_n": 200,
+          "counterfactual_succ": 6,
+          "no_demo": 1.0,
+          "no_demo_n": 200,
+          "no_demo_succ": 2,
+          "pooled_def_shf": 26.6,
+          "pooled_n": 1000,
+          "pooled_succ": 266,
+          "failure_types_def_shf": {
+            "never_grasped_approach_fail": 267,
+            "success": 266,
+            "grasped_wrong_place_or_drop": 392,
+            "wrong_bowl_grasped": 75
+          },
+          "mean_max_w": 0.1969,
+          "mean_sink_mass": 0.0045,
+          "avg_per_req_total_ms": 22.97,
+          "avg_batch_dinov2_ms": 8.37,
+          "avg_batch_policy_ms": 89.0,
+          "per_task_pooled_pct": {
+            "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_cookie_box": 48.0,
+            "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate": 20.0,
+            "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_in_the_black_bowl_next_to_the_ramekin": 0.0,
+            "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_stove": 36.0,
+            "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_in_the_black_bowl_on_the_wooden_cabinet": 20.0,
+            "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_wooden_cabinet": 36.0,
+            "pick_up_the_black_bowl_on_the_plate_and_place_it_in_the_black_bowl_on_the_table_center": 11.0,
+            "pick_up_the_black_bowl_on_the_plate_and_place_it_on_the_table_center": 32.0,
+            "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_ramekin": 32.0,
+            "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_between_the_plate_and_the_ramekin": 31.0
+          }
+        },
+        "chain": {}
+      },
+      "combo_splits": {
+        "pooled": {
+          "n": 1000,
+          "succ": 266,
+          "sr_pct": 26.6,
+          "sr_ci95": [
+            23.95,
+            29.42
+          ],
+          "grasped": 733,
+          "cond_sr_pct": 36.29,
+          "cond_sr_ci95": [
+            32.89,
+            39.83
+          ],
+          "wp": 392,
+          "wb": 75,
+          "ng": 267
+        },
+        "bowl_in_bowl": {
+          "n": 300,
+          "succ": 31,
+          "sr_pct": 10.33,
+          "sr_ci95": [
+            7.38,
+            14.29
+          ],
+          "grasped": 194,
+          "cond_sr_pct": 15.98,
+          "cond_sr_ci95": [
+            11.49,
+            21.79
+          ],
+          "wp": 162,
+          "wb": 1,
+          "ng": 106
+        },
+        "non_bowl_in_bowl": {
+          "n": 700,
+          "succ": 235,
+          "sr_pct": 33.57,
+          "sr_ci95": [
+            30.17,
+            37.15
+          ],
+          "grasped": 539,
+          "cond_sr_pct": 43.6,
+          "cond_sr_ci95": [
+            39.47,
+            47.82
+          ],
+          "wp": 230,
+          "wb": 74,
+          "ng": 161
+        },
+        "bib_tasks": [
+          "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_in_the_black_bowl_next_to_the_ramekin",
+          "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_in_the_black_bowl_on_the_wooden_cabinet",
+          "pick_up_the_black_bowl_on_the_plate_and_place_it_in_the_black_bowl_on_the_table_center"
+        ],
+        "nbib_tasks": [
+          "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_cookie_box",
+          "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+          "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_stove",
+          "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_wooden_cabinet",
+          "pick_up_the_black_bowl_on_the_plate_and_place_it_on_the_table_center",
+          "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_ramekin",
+          "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_between_the_plate_and_the_ramekin"
+        ]
+      },
+      "chain_post_grasp": {},
+      "wp_refined": {
+        "model": "d5_relation",
+        "n_episodes": 120,
+        "sr_pct": 24.17,
+        "cond_sr_pct": 33.33,
+        "cond_sr_ci95": [
+          24.32,
+          43.76
+        ],
+        "counts": {
+          "succ": 29,
+          "wp": 46,
+          "wb": 12,
+          "ng": 33,
+          "grasped": 87
+        },
+        "bowl_in_bowl_cond_sr_pct": 25.0,
+        "bowl_in_bowl_counts": {
+          "succ": 6,
+          "grasped": 24
+        },
+        "non_bowl_in_bowl_cond_sr_pct": 36.51,
+        "non_bowl_in_bowl_counts": {
+          "succ": 23,
+          "grasped": 63
+        },
+        "wp_breakdown_refined": {
+          "wrong_target_approach": {
+            "count": 6,
+            "pct_of_wp": 13.04,
+            "pct_of_all": 5.0
+          },
+          "drop_in_transit": {
+            "count": 1,
+            "pct_of_wp": 2.17,
+            "pct_of_all": 0.83
+          },
+          "near_goal_offset": {
+            "count": 6,
+            "pct_of_wp": 13.04,
+            "pct_of_all": 5.0
+          },
+          "release_or_collision_fail": {
+            "count": 27,
+            "pct_of_wp": 58.7,
+            "pct_of_all": 22.5
+          },
+          "timeout_stall": {
+            "count": 6,
+            "pct_of_wp": 13.04,
+            "pct_of_all": 5.0
+          },
+          "undetermined": {
+            "count": 0,
+            "pct_of_wp": 0.0,
+            "pct_of_all": 0.0
+          }
+        },
+        "local_exec_count": 33,
+        "local_exec_pct_of_wp": 71.74,
+        "local_exec_ci95": [
+          57.45,
+          82.68
+        ],
+        "collision_and_high_release": {
+          "knocked_goal_container": 11,
+          "bowl_tipped_on_rim": 3,
+          "bounced_or_rolled_off_rim": 9,
+          "released_too_high": 3,
+          "center_release_rim_perch_or_snag": 1
+        },
+        "wp_fine_reasons": {
+          "knocked_goal_container": 11,
+          "bounced_or_rolled_off_rim": 9,
+          "clean_lateral_offset_near_goal": 6,
+          "still_held_at_timeout": 6,
+          "bowl_tipped_on_rim": 3,
+          "far_wrong_target:table": 3,
+          "released_too_high": 3,
+          "slipped_while_closed_in_transit": 1,
+          "far_wrong_target:plate_1": 1,
+          "adjacent_wrong_container:cookies_1": 1,
+          "center_release_rim_perch_or_snag": 1,
+          "adjacent_wrong_container:akita_black_bowl_1": 1
+        },
+        "wp_minxy_le_10cm_pct": 69.57,
+        "physics_all_grasped": {
+          "n": 75,
+          "n_released": 55,
+          "min_xy_cm_mean": 8.94,
+          "min_xy_cm_med": 5.25,
+          "rel_xy_cm_mean": 9.92,
+          "rel_xy_cm_med": 6.83,
+          "z_excess_cm_mean": 4.42,
+          "max_goal_disp_cm_mean": 1.35
+        },
+        "physics_success": {
+          "n": 29,
+          "n_released": 15,
+          "min_xy_cm_mean": 2.82,
+          "min_xy_cm_med": 2.35,
+          "rel_xy_cm_mean": 3.04,
+          "rel_xy_cm_med": 3.14,
+          "z_excess_cm_mean": 5.97,
+          "max_goal_disp_cm_mean": 0.36
+        },
+        "physics_wp": {
+          "n": 46,
+          "n_released": 40,
+          "min_xy_cm_mean": 12.8,
+          "min_xy_cm_med": 7.32,
+          "rel_xy_cm_mean": 12.49,
+          "rel_xy_cm_med": 7.91,
+          "z_excess_cm_mean": 3.85,
+          "max_goal_disp_cm_mean": 1.97
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "combination": [
+      {
+        "comparison": "D5-E38B (Q16x16) vs D2 E38-B (Q4x4)",
+        "pooled": {
+          "n": 1000,
+          "a_sr_pct": 29.1,
+          "b_sr_pct": 43.0,
+          "diff_pp": -13.9,
+          "ci95_lo": -17.3,
+          "ci95_hi": -10.6,
+          "n10_a_only": 83,
+          "n01_b_only": 222,
+          "mcnemar_p": 8.592329510586183e-16
+        },
+        "default": {
+          "n": 500,
+          "a_sr_pct": 28.0,
+          "b_sr_pct": 41.6,
+          "diff_pp": -13.6,
+          "ci95_lo": -18.4,
+          "ci95_hi": -8.6,
+          "n10_a_only": 45,
+          "n01_b_only": 113,
+          "mcnemar_p": 6.204067317492671e-08
+        },
+        "shifted": {
+          "n": 500,
+          "a_sr_pct": 30.2,
+          "b_sr_pct": 44.4,
+          "diff_pp": -14.2,
+          "ci95_lo": -18.8,
+          "ci95_hi": -9.6,
+          "n10_a_only": 38,
+          "n01_b_only": 109,
+          "mcnemar_p": 3.8816126461272605e-09
+        }
+      },
+      {
+        "comparison": "D5-CellReuse (Q16x16) vs D3-CellReuse (Q4x4)",
+        "pooled": {
+          "n": 1000,
+          "a_sr_pct": 32.8,
+          "b_sr_pct": 44.6,
+          "diff_pp": -11.8,
+          "ci95_lo": -15.4,
+          "ci95_hi": -8.1,
+          "n10_a_only": 116,
+          "n01_b_only": 234,
+          "mcnemar_p": 2.735180702652984e-10
+        },
+        "default": {
+          "n": 500,
+          "a_sr_pct": 33.8,
+          "b_sr_pct": 48.2,
+          "diff_pp": -14.4,
+          "ci95_lo": -19.6,
+          "ci95_hi": -9.2,
+          "n10_a_only": 57,
+          "n01_b_only": 129,
+          "mcnemar_p": 1.3618611239957814e-07
+        },
+        "shifted": {
+          "n": 500,
+          "a_sr_pct": 31.8,
+          "b_sr_pct": 41.0,
+          "diff_pp": -9.2,
+          "ci95_lo": -14.2,
+          "ci95_hi": -4.2,
+          "n10_a_only": 59,
+          "n01_b_only": 105,
+          "mcnemar_p": 0.0004081757480717817
+        }
+      },
+      {
+        "comparison": "D5-Relation (Q16x16) vs D4.4 Arm A (Q4x4)",
+        "pooled": {
+          "n": 1000,
+          "a_sr_pct": 26.6,
+          "b_sr_pct": 42.5,
+          "diff_pp": -15.9,
+          "ci95_lo": -19.4,
+          "ci95_hi": -12.3,
+          "n10_a_only": 100,
+          "n01_b_only": 259,
+          "mcnemar_p": 2.2157853955572003e-17
+        },
+        "default": {
+          "n": 500,
+          "a_sr_pct": 26.8,
+          "b_sr_pct": 42.0,
+          "diff_pp": -15.2,
+          "ci95_lo": -20.2,
+          "ci95_hi": -10.0,
+          "n10_a_only": 55,
+          "n01_b_only": 131,
+          "mcnemar_p": 2.4620428565248222e-08
+        },
+        "shifted": {
+          "n": 500,
+          "a_sr_pct": 26.4,
+          "b_sr_pct": 43.0,
+          "diff_pp": -16.6,
+          "ci95_lo": -21.6,
+          "ci95_hi": -11.8,
+          "n10_a_only": 45,
+          "n01_b_only": 128,
+          "mcnemar_p": 2.0371817840373796e-10
+        }
+      },
+      {
+        "comparison": "D5-Base (Q16x16) vs D2 DINO-32 Base (Q4x4)",
+        "pooled": {
+          "n": 1000,
+          "a_sr_pct": 20.7,
+          "b_sr_pct": 38.1,
+          "diff_pp": -17.4,
+          "ci95_lo": -21.0,
+          "ci95_hi": -13.8,
+          "n10_a_only": 98,
+          "n01_b_only": 272,
+          "mcnemar_p": 4.728007170016341e-20
+        },
+        "default": {
+          "n": 500,
+          "a_sr_pct": 21.0,
+          "b_sr_pct": 36.6,
+          "diff_pp": -15.6,
+          "ci95_lo": -20.6,
+          "ci95_hi": -10.4,
+          "n10_a_only": 53,
+          "n01_b_only": 131,
+          "mcnemar_p": 8.294072975022163e-09
+        },
+        "shifted": {
+          "n": 500,
+          "a_sr_pct": 20.4,
+          "b_sr_pct": 39.6,
+          "diff_pp": -19.2,
+          "ci95_lo": -24.2,
+          "ci95_hi": -14.2,
+          "n10_a_only": 45,
+          "n01_b_only": 141,
+          "mcnemar_p": 1.0020920854832775e-12
+        }
+      },
+      {
+        "comparison": "D5-Base (Q16x16) vs D2 E38-B (Q4x4)",
+        "pooled": {
+          "n": 1000,
+          "a_sr_pct": 20.7,
+          "b_sr_pct": 43.0,
+          "diff_pp": -22.3,
+          "ci95_lo": -25.7,
+          "ci95_hi": -18.9,
+          "n10_a_only": 65,
+          "n01_b_only": 288,
+          "mcnemar_p": 1.2751072807417266e-34
+        },
+        "default": {
+          "n": 500,
+          "a_sr_pct": 21.0,
+          "b_sr_pct": 41.6,
+          "diff_pp": -20.6,
+          "ci95_lo": -25.6,
+          "ci95_hi": -15.6,
+          "n10_a_only": 39,
+          "n01_b_only": 142,
+          "mcnemar_p": 5.908089274102219e-15
+        },
+        "shifted": {
+          "n": 500,
+          "a_sr_pct": 20.4,
+          "b_sr_pct": 44.4,
+          "diff_pp": -24.0,
+          "ci95_lo": -28.6,
+          "ci95_hi": -19.4,
+          "n10_a_only": 26,
+          "n01_b_only": 146,
+          "mcnemar_p": 1.8246324226630485e-21
+        }
+      },
+      {
+        "comparison": "D5-E38B (Q16x16) vs D5-Base (Q16x16)",
+        "pooled": {
+          "n": 1000,
+          "a_sr_pct": 29.1,
+          "b_sr_pct": 20.7,
+          "diff_pp": 8.4,
+          "ci95_lo": 5.1,
+          "ci95_hi": 11.7,
+          "n10_a_only": 185,
+          "n01_b_only": 101,
+          "mcnemar_p": 7.734158163105348e-07
+        },
+        "default": {
+          "n": 500,
+          "a_sr_pct": 28.0,
+          "b_sr_pct": 21.0,
+          "diff_pp": 7.0,
+          "ci95_lo": 2.2,
+          "ci95_hi": 11.6,
+          "n10_a_only": 91,
+          "n01_b_only": 56,
+          "mcnemar_p": 0.004871742181500841
+        },
+        "shifted": {
+          "n": 500,
+          "a_sr_pct": 30.2,
+          "b_sr_pct": 20.4,
+          "diff_pp": 9.8,
+          "ci95_lo": 5.2,
+          "ci95_hi": 14.4,
+          "n10_a_only": 94,
+          "n01_b_only": 45,
+          "mcnemar_p": 3.9383534725495774e-05
+        }
+      },
+      {
+        "comparison": "D5-CellReuse (Q16x16) vs D5-Base (Q16x16)",
+        "pooled": {
+          "n": 1000,
+          "a_sr_pct": 32.8,
+          "b_sr_pct": 20.7,
+          "diff_pp": 12.1,
+          "ci95_lo": 8.9,
+          "ci95_hi": 15.3,
+          "n10_a_only": 199,
+          "n01_b_only": 78,
+          "mcnemar_p": 2.318974809986735e-13
+        },
+        "default": {
+          "n": 500,
+          "a_sr_pct": 33.8,
+          "b_sr_pct": 21.0,
+          "diff_pp": 12.8,
+          "ci95_lo": 8.2,
+          "ci95_hi": 17.4,
+          "n10_a_only": 107,
+          "n01_b_only": 43,
+          "mcnemar_p": 1.7720068707586708e-07
+        },
+        "shifted": {
+          "n": 500,
+          "a_sr_pct": 31.8,
+          "b_sr_pct": 20.4,
+          "diff_pp": 11.4,
+          "ci95_lo": 7.0,
+          "ci95_hi": 15.6,
+          "n10_a_only": 92,
+          "n01_b_only": 35,
+          "mcnemar_p": 4.3609050114827153e-07
+        }
+      },
+      {
+        "comparison": "D5-Relation (Q16x16) vs D5-Base (Q16x16)",
+        "pooled": {
+          "n": 1000,
+          "a_sr_pct": 26.6,
+          "b_sr_pct": 20.7,
+          "diff_pp": 5.9,
+          "ci95_lo": 2.6,
+          "ci95_hi": 9.3,
+          "n10_a_only": 183,
+          "n01_b_only": 124,
+          "mcnemar_p": 0.0009024388250603484
+        },
+        "default": {
+          "n": 500,
+          "a_sr_pct": 26.8,
+          "b_sr_pct": 21.0,
+          "diff_pp": 5.8,
+          "ci95_lo": 1.0,
+          "ci95_hi": 10.6,
+          "n10_a_only": 95,
+          "n01_b_only": 66,
+          "mcnemar_p": 0.02702396051785464
+        },
+        "shifted": {
+          "n": 500,
+          "a_sr_pct": 26.4,
+          "b_sr_pct": 20.4,
+          "diff_pp": 6.0,
+          "ci95_lo": 1.2,
+          "ci95_hi": 10.6,
+          "n10_a_only": 88,
+          "n01_b_only": 58,
+          "mcnemar_p": 0.01609891910209909
+        }
+      },
+      {
+        "comparison": "D5-CellReuse (Q16x16) vs D5-E38B (Q16x16)",
+        "pooled": {
+          "n": 1000,
+          "a_sr_pct": 32.8,
+          "b_sr_pct": 29.1,
+          "diff_pp": 3.7,
+          "ci95_lo": 0.6,
+          "ci95_hi": 6.8,
+          "n10_a_only": 139,
+          "n01_b_only": 102,
+          "mcnemar_p": 0.02020603618276128
+        },
+        "default": {
+          "n": 500,
+          "a_sr_pct": 33.8,
+          "b_sr_pct": 28.0,
+          "diff_pp": 5.8,
+          "ci95_lo": 1.4,
+          "ci95_hi": 10.2,
+          "n10_a_only": 76,
+          "n01_b_only": 47,
+          "mcnemar_p": 0.011275812317410648
+        },
+        "shifted": {
+          "n": 500,
+          "a_sr_pct": 31.8,
+          "b_sr_pct": 30.2,
+          "diff_pp": 1.6,
+          "ci95_lo": -2.6,
+          "ci95_hi": 5.8,
+          "n10_a_only": 63,
+          "n01_b_only": 55,
+          "mcnemar_p": 0.5194908187566276
+        }
+      },
+      {
+        "comparison": "D5-Relation (Q16x16) vs D5-E38B (Q16x16)",
+        "pooled": {
+          "n": 1000,
+          "a_sr_pct": 26.6,
+          "b_sr_pct": 29.1,
+          "diff_pp": -2.5,
+          "ci95_lo": -5.7,
+          "ci95_hi": 0.7,
+          "n10_a_only": 129,
+          "n01_b_only": 154,
+          "mcnemar_p": 0.1535550400896381
+        },
+        "default": {
+          "n": 500,
+          "a_sr_pct": 26.8,
+          "b_sr_pct": 28.0,
+          "diff_pp": -1.2,
+          "ci95_lo": -5.8,
+          "ci95_hi": 3.6,
+          "n10_a_only": 69,
+          "n01_b_only": 75,
+          "mcnemar_p": 0.6770697943668327
+        },
+        "shifted": {
+          "n": 500,
+          "a_sr_pct": 26.4,
+          "b_sr_pct": 30.2,
+          "diff_pp": -3.8,
+          "ci95_lo": -8.4,
+          "ci95_hi": 0.8,
+          "n10_a_only": 60,
+          "n01_b_only": 79,
+          "mcnemar_p": 0.12652294497263591
+        }
+      },
+      {
+        "comparison": "D5-Relation (Q16x16) vs D5-CellReuse (Q16x16)",
+        "pooled": {
+          "n": 1000,
+          "a_sr_pct": 26.6,
+          "b_sr_pct": 32.8,
+          "diff_pp": -6.2,
+          "ci95_lo": -9.4,
+          "ci95_hi": -2.8,
+          "n10_a_only": 111,
+          "n01_b_only": 173,
+          "mcnemar_p": 0.0002804098742391142
+        },
+        "default": {
+          "n": 500,
+          "a_sr_pct": 26.8,
+          "b_sr_pct": 33.8,
+          "diff_pp": -7.0,
+          "ci95_lo": -11.6,
+          "ci95_hi": -2.4,
+          "n10_a_only": 55,
+          "n01_b_only": 90,
+          "mcnemar_p": 0.004581353958249255
+        },
+        "shifted": {
+          "n": 500,
+          "a_sr_pct": 26.4,
+          "b_sr_pct": 31.8,
+          "diff_pp": -5.4,
+          "ci95_lo": -10.0,
+          "ci95_hi": -0.8,
+          "n10_a_only": 56,
+          "n01_b_only": 83,
+          "mcnemar_p": 0.02707352909398976
+        }
+      },
+      {
+        "comparison": "D5-E38B (Q16x16) vs D4.3-Unified (Q4x4)",
+        "pooled": {
+          "n": 1000,
+          "a_sr_pct": 29.1,
+          "b_sr_pct": 45.9,
+          "diff_pp": -16.8,
+          "ci95_lo": -20.3,
+          "ci95_hi": -13.4,
+          "n10_a_only": 86,
+          "n01_b_only": 254,
+          "mcnemar_p": 2.1504024261150237e-20
+        },
+        "default": {
+          "n": 500,
+          "a_sr_pct": 28.0,
+          "b_sr_pct": 46.4,
+          "diff_pp": -18.4,
+          "ci95_lo": -23.4,
+          "ci95_hi": -13.4,
+          "n10_a_only": 40,
+          "n01_b_only": 132,
+          "mcnemar_p": 1.111440749332404e-12
+        },
+        "shifted": {
+          "n": 500,
+          "a_sr_pct": 30.2,
+          "b_sr_pct": 45.4,
+          "diff_pp": -15.2,
+          "ci95_lo": -20.2,
+          "ci95_hi": -10.2,
+          "n10_a_only": 46,
+          "n01_b_only": 122,
+          "mcnemar_p": 3.930443008498041e-09
+        }
+      },
+      {
+        "comparison": "D5-CellReuse (Q16x16) vs D4.3-Unified (Q4x4)",
+        "pooled": {
+          "n": 1000,
+          "a_sr_pct": 32.8,
+          "b_sr_pct": 45.9,
+          "diff_pp": -13.1,
+          "ci95_lo": -16.7,
+          "ci95_hi": -9.6,
+          "n10_a_only": 108,
+          "n01_b_only": 239,
+          "mcnemar_p": 1.6285421352930666e-12
+        },
+        "default": {
+          "n": 500,
+          "a_sr_pct": 33.8,
+          "b_sr_pct": 46.4,
+          "diff_pp": -12.6,
+          "ci95_lo": -17.8,
+          "ci95_hi": -7.4,
+          "n10_a_only": 55,
+          "n01_b_only": 118,
+          "mcnemar_p": 1.8946472095137548e-06
+        },
+        "shifted": {
+          "n": 500,
+          "a_sr_pct": 31.8,
+          "b_sr_pct": 45.4,
+          "diff_pp": -13.6,
+          "ci95_lo": -18.8,
+          "ci95_hi": -8.6,
+          "n10_a_only": 53,
+          "n01_b_only": 121,
+          "mcnemar_p": 2.7026679221018604e-07
+        }
+      },
+      {
+        "comparison": "D5-Relation (Q16x16) vs D4.3-Unified (Q4x4)",
+        "pooled": {
+          "n": 1000,
+          "a_sr_pct": 26.6,
+          "b_sr_pct": 45.9,
+          "diff_pp": -19.3,
+          "ci95_lo": -23.0,
+          "ci95_hi": -15.6,
+          "n10_a_only": 102,
+          "n01_b_only": 295,
+          "mcnemar_p": 7.584047124996897e-23
+        },
+        "default": {
+          "n": 500,
+          "a_sr_pct": 26.8,
+          "b_sr_pct": 46.4,
+          "diff_pp": -19.6,
+          "ci95_lo": -25.0,
+          "ci95_hi": -14.4,
+          "n10_a_only": 56,
+          "n01_b_only": 154,
+          "mcnemar_p": 9.0996298185105e-12
+        },
+        "shifted": {
+          "n": 500,
+          "a_sr_pct": 26.4,
+          "b_sr_pct": 45.4,
+          "diff_pp": -19.0,
+          "ci95_lo": -24.2,
+          "ci95_hi": -14.0,
+          "n10_a_only": 46,
+          "n01_b_only": 141,
+          "mcnemar_p": 2.0574896752025003e-12
+        }
+      }
+    ],
+    "chain": [
+      {
+        "comparison": "D5-CellReuse (Q16x16) vs D3-CellReuse (Q4x4)",
+        "pooled": {
+          "n": 1000,
+          "a_sr_pct": 44.8,
+          "b_sr_pct": 52.7,
+          "diff_pp": -7.9,
+          "ci95_lo": -11.5,
+          "ci95_hi": -4.3,
+          "n10_a_only": 129,
+          "n01_b_only": 208,
+          "mcnemar_p": 1.9793756457455572e-05
+        },
+        "default": {
+          "n": 500,
+          "a_sr_pct": 44.8,
+          "b_sr_pct": 53.4,
+          "diff_pp": -8.6,
+          "ci95_lo": -13.8,
+          "ci95_hi": -3.4,
+          "n10_a_only": 66,
+          "n01_b_only": 109,
+          "mcnemar_p": 0.0014280566629769791
+        },
+        "shifted": {
+          "n": 500,
+          "a_sr_pct": 44.8,
+          "b_sr_pct": 52.0,
+          "diff_pp": -7.2,
+          "ci95_lo": -12.2,
+          "ci95_hi": -2.2,
+          "n10_a_only": 63,
+          "n01_b_only": 99,
+          "mcnemar_p": 0.005792604049686933
+        }
+      },
+      {
+        "comparison": "D5-CellReuse (Q16x16) vs D4.3-Unified (Q4x4)",
+        "pooled": {
+          "n": 1000,
+          "a_sr_pct": 44.8,
+          "b_sr_pct": 43.3,
+          "diff_pp": 1.5,
+          "ci95_lo": -2.3,
+          "ci95_hi": 5.3,
+          "n10_a_only": 192,
+          "n01_b_only": 177,
+          "mcnemar_p": 0.4661649556298853
+        },
+        "default": {
+          "n": 500,
+          "a_sr_pct": 44.8,
+          "b_sr_pct": 44.8,
+          "diff_pp": 0.0,
+          "ci95_lo": -5.6,
+          "ci95_hi": 5.2,
+          "n10_a_only": 95,
+          "n01_b_only": 95,
+          "mcnemar_p": 1.0
+        },
+        "shifted": {
+          "n": 500,
+          "a_sr_pct": 44.8,
+          "b_sr_pct": 41.8,
+          "diff_pp": 3.0,
+          "ci95_lo": -2.2,
+          "ci95_hi": 8.2,
+          "n10_a_only": 97,
+          "n01_b_only": 82,
+          "mcnemar_p": 0.29535240587693534
+        }
+      }
+    ]
+  },
+  "combo_subset_comparisons": [
+    {
+      "comparison": "D5-E38B (Q16x16) vs D2 E38-B (Q4x4)",
+      "subset": "bowl_in_bowl",
+      "n": 300,
+      "a_sr_pct": 6.0,
+      "b_sr_pct": 6.67,
+      "diff_pp": -0.67,
+      "ci95_lo": -4.33,
+      "ci95_hi": 3.0,
+      "n10_a_only": 14,
+      "n01_b_only": 16,
+      "mcnemar_p": 0.8555355519056321
+    },
+    {
+      "comparison": "D5-E38B (Q16x16) vs D2 E38-B (Q4x4)",
+      "subset": "non_bowl_in_bowl",
+      "n": 700,
+      "a_sr_pct": 39.0,
+      "b_sr_pct": 58.57,
+      "diff_pp": -19.57,
+      "ci95_lo": -24.0,
+      "ci95_hi": -15.0,
+      "n10_a_only": 69,
+      "n01_b_only": 206,
+      "mcnemar_p": 5.185145271187013e-17
+    },
+    {
+      "comparison": "D5-CellReuse (Q16x16) vs D3-CellReuse (Q4x4)",
+      "subset": "bowl_in_bowl",
+      "n": 300,
+      "a_sr_pct": 14.67,
+      "b_sr_pct": 13.33,
+      "diff_pp": 1.33,
+      "ci95_lo": -3.67,
+      "ci95_hi": 6.67,
+      "n10_a_only": 33,
+      "n01_b_only": 29,
+      "mcnemar_p": 0.7035366713552733
+    },
+    {
+      "comparison": "D5-CellReuse (Q16x16) vs D3-CellReuse (Q4x4)",
+      "subset": "non_bowl_in_bowl",
+      "n": 700,
+      "a_sr_pct": 40.57,
+      "b_sr_pct": 58.0,
+      "diff_pp": -17.43,
+      "ci95_lo": -22.0,
+      "ci95_hi": -12.86,
+      "n10_a_only": 83,
+      "n01_b_only": 205,
+      "mcnemar_p": 4.4863336480549575e-13
+    },
+    {
+      "comparison": "D5-Relation (Q16x16) vs D4.4 Arm A (Q4x4)",
+      "subset": "bowl_in_bowl",
+      "n": 300,
+      "a_sr_pct": 10.33,
+      "b_sr_pct": 7.33,
+      "diff_pp": 3.0,
+      "ci95_lo": -1.0,
+      "ci95_hi": 7.0,
+      "n10_a_only": 23,
+      "n01_b_only": 14,
+      "mcnemar_p": 0.18774155899882317
+    },
+    {
+      "comparison": "D5-Relation (Q16x16) vs D4.4 Arm A (Q4x4)",
+      "subset": "non_bowl_in_bowl",
+      "n": 700,
+      "a_sr_pct": 33.57,
+      "b_sr_pct": 57.57,
+      "diff_pp": -24.0,
+      "ci95_lo": -28.71,
+      "ci95_hi": -19.29,
+      "n10_a_only": 77,
+      "n01_b_only": 245,
+      "mcnemar_p": 1.484389432854008e-21
+    },
+    {
+      "comparison": "D5-Base (Q16x16) vs D2 DINO-32 Base (Q4x4)",
+      "subset": "bowl_in_bowl",
+      "n": 300,
+      "a_sr_pct": 6.67,
+      "b_sr_pct": 21.0,
+      "diff_pp": -14.33,
+      "ci95_lo": -19.33,
+      "ci95_hi": -9.67,
+      "n10_a_only": 11,
+      "n01_b_only": 54,
+      "mcnemar_p": 6.027539034309403e-08
+    },
+    {
+      "comparison": "D5-Base (Q16x16) vs D2 DINO-32 Base (Q4x4)",
+      "subset": "non_bowl_in_bowl",
+      "n": 700,
+      "a_sr_pct": 26.71,
+      "b_sr_pct": 45.43,
+      "diff_pp": -18.71,
+      "ci95_lo": -23.29,
+      "ci95_hi": -13.86,
+      "n10_a_only": 87,
+      "n01_b_only": 218,
+      "mcnemar_p": 3.955747214549511e-14
+    },
+    {
+      "comparison": "D5-Base (Q16x16) vs D2 E38-B (Q4x4)",
+      "subset": "bowl_in_bowl",
+      "n": 300,
+      "a_sr_pct": 6.67,
+      "b_sr_pct": 6.67,
+      "diff_pp": 0.0,
+      "ci95_lo": -3.67,
+      "ci95_hi": 3.67,
+      "n10_a_only": 15,
+      "n01_b_only": 15,
+      "mcnemar_p": 1.0
+    },
+    {
+      "comparison": "D5-Base (Q16x16) vs D2 E38-B (Q4x4)",
+      "subset": "non_bowl_in_bowl",
+      "n": 700,
+      "a_sr_pct": 26.71,
+      "b_sr_pct": 58.57,
+      "diff_pp": -31.86,
+      "ci95_lo": -36.43,
+      "ci95_hi": -27.29,
+      "n10_a_only": 50,
+      "n01_b_only": 273,
+      "mcnemar_p": 2.477730410812761e-38
+    },
+    {
+      "comparison": "D5-E38B (Q16x16) vs D5-Base (Q16x16)",
+      "subset": "bowl_in_bowl",
+      "n": 300,
+      "a_sr_pct": 6.0,
+      "b_sr_pct": 6.67,
+      "diff_pp": -0.67,
+      "ci95_lo": -4.33,
+      "ci95_hi": 2.67,
+      "n10_a_only": 13,
+      "n01_b_only": 15,
+      "mcnemar_p": 0.8505540192127228
+    },
+    {
+      "comparison": "D5-E38B (Q16x16) vs D5-Base (Q16x16)",
+      "subset": "non_bowl_in_bowl",
+      "n": 700,
+      "a_sr_pct": 39.0,
+      "b_sr_pct": 26.71,
+      "diff_pp": 12.29,
+      "ci95_lo": 7.86,
+      "ci95_hi": 16.86,
+      "n10_a_only": 172,
+      "n01_b_only": 86,
+      "mcnemar_p": 9.297615955895468e-08
+    },
+    {
+      "comparison": "D5-CellReuse (Q16x16) vs D5-Base (Q16x16)",
+      "subset": "bowl_in_bowl",
+      "n": 300,
+      "a_sr_pct": 14.67,
+      "b_sr_pct": 6.67,
+      "diff_pp": 8.0,
+      "ci95_lo": 3.67,
+      "ci95_hi": 12.33,
+      "n10_a_only": 34,
+      "n01_b_only": 10,
+      "mcnemar_p": 0.00038813090293388086
+    },
+    {
+      "comparison": "D5-CellReuse (Q16x16) vs D5-Base (Q16x16)",
+      "subset": "non_bowl_in_bowl",
+      "n": 700,
+      "a_sr_pct": 40.57,
+      "b_sr_pct": 26.71,
+      "diff_pp": 13.86,
+      "ci95_lo": 9.71,
+      "ci95_hi": 18.14,
+      "n10_a_only": 165,
+      "n01_b_only": 68,
+      "mcnemar_p": 1.7511439505374214e-10
+    },
+    {
+      "comparison": "D5-Relation (Q16x16) vs D5-Base (Q16x16)",
+      "subset": "bowl_in_bowl",
+      "n": 300,
+      "a_sr_pct": 10.33,
+      "b_sr_pct": 6.67,
+      "diff_pp": 3.67,
+      "ci95_lo": 0.0,
+      "ci95_hi": 7.34,
+      "n10_a_only": 23,
+      "n01_b_only": 12,
+      "mcnemar_p": 0.08953107893466952
+    },
+    {
+      "comparison": "D5-Relation (Q16x16) vs D5-Base (Q16x16)",
+      "subset": "non_bowl_in_bowl",
+      "n": 700,
+      "a_sr_pct": 33.57,
+      "b_sr_pct": 26.71,
+      "diff_pp": 6.86,
+      "ci95_lo": 2.14,
+      "ci95_hi": 11.43,
+      "n10_a_only": 160,
+      "n01_b_only": 112,
+      "mcnemar_p": 0.004289106026909291
+    },
+    {
+      "comparison": "D5-CellReuse (Q16x16) vs D5-E38B (Q16x16)",
+      "subset": "bowl_in_bowl",
+      "n": 300,
+      "a_sr_pct": 14.67,
+      "b_sr_pct": 6.0,
+      "diff_pp": 8.67,
+      "ci95_lo": 4.67,
+      "ci95_hi": 12.67,
+      "n10_a_only": 33,
+      "n01_b_only": 7,
+      "mcnemar_p": 4.2277022657799534e-05
+    },
+    {
+      "comparison": "D5-CellReuse (Q16x16) vs D5-E38B (Q16x16)",
+      "subset": "non_bowl_in_bowl",
+      "n": 700,
+      "a_sr_pct": 40.57,
+      "b_sr_pct": 39.0,
+      "diff_pp": 1.57,
+      "ci95_lo": -2.29,
+      "ci95_hi": 5.43,
+      "n10_a_only": 106,
+      "n01_b_only": 95,
+      "mcnemar_p": 0.48068792263682203
+    },
+    {
+      "comparison": "D5-Relation (Q16x16) vs D5-E38B (Q16x16)",
+      "subset": "bowl_in_bowl",
+      "n": 300,
+      "a_sr_pct": 10.33,
+      "b_sr_pct": 6.0,
+      "diff_pp": 4.33,
+      "ci95_lo": 0.33,
+      "ci95_hi": 8.33,
+      "n10_a_only": 25,
+      "n01_b_only": 12,
+      "mcnemar_p": 0.04703102743951604
+    },
+    {
+      "comparison": "D5-Relation (Q16x16) vs D5-E38B (Q16x16)",
+      "subset": "non_bowl_in_bowl",
+      "n": 700,
+      "a_sr_pct": 33.57,
+      "b_sr_pct": 39.0,
+      "diff_pp": -5.43,
+      "ci95_lo": -9.71,
+      "ci95_hi": -1.0,
+      "n10_a_only": 104,
+      "n01_b_only": 142,
+      "mcnemar_p": 0.018141890385553663
+    },
+    {
+      "comparison": "D5-Relation (Q16x16) vs D5-CellReuse (Q16x16)",
+      "subset": "bowl_in_bowl",
+      "n": 300,
+      "a_sr_pct": 10.33,
+      "b_sr_pct": 14.67,
+      "diff_pp": -4.33,
+      "ci95_lo": -8.67,
+      "ci95_hi": -0.33,
+      "n10_a_only": 14,
+      "n01_b_only": 27,
+      "mcnemar_p": 0.05958388801809633
+    },
+    {
+      "comparison": "D5-Relation (Q16x16) vs D5-CellReuse (Q16x16)",
+      "subset": "non_bowl_in_bowl",
+      "n": 700,
+      "a_sr_pct": 33.57,
+      "b_sr_pct": 40.57,
+      "diff_pp": -7.0,
+      "ci95_lo": -11.15,
+      "ci95_hi": -2.71,
+      "n10_a_only": 97,
+      "n01_b_only": 146,
+      "mcnemar_p": 0.00201315835685639
+    },
+    {
+      "comparison": "D5-E38B (Q16x16) vs D4.3-Unified (Q4x4)",
+      "subset": "bowl_in_bowl",
+      "n": 300,
+      "a_sr_pct": 6.0,
+      "b_sr_pct": 9.33,
+      "diff_pp": -3.33,
+      "ci95_lo": -7.33,
+      "ci95_hi": 0.67,
+      "n10_a_only": 13,
+      "n01_b_only": 23,
+      "mcnemar_p": 0.13249816396273675
+    },
+    {
+      "comparison": "D5-E38B (Q16x16) vs D4.3-Unified (Q4x4)",
+      "subset": "non_bowl_in_bowl",
+      "n": 700,
+      "a_sr_pct": 39.0,
+      "b_sr_pct": 61.57,
+      "diff_pp": -22.57,
+      "ci95_lo": -27.14,
+      "ci95_hi": -17.71,
+      "n10_a_only": 73,
+      "n01_b_only": 231,
+      "mcnemar_p": 2.8535559337290427e-20
+    },
+    {
+      "comparison": "D5-CellReuse (Q16x16) vs D4.3-Unified (Q4x4)",
+      "subset": "bowl_in_bowl",
+      "n": 300,
+      "a_sr_pct": 14.67,
+      "b_sr_pct": 9.33,
+      "diff_pp": 5.33,
+      "ci95_lo": 0.33,
+      "ci95_hi": 10.33,
+      "n10_a_only": 37,
+      "n01_b_only": 21,
+      "mcnemar_p": 0.047940324071666984
+    },
+    {
+      "comparison": "D5-CellReuse (Q16x16) vs D4.3-Unified (Q4x4)",
+      "subset": "non_bowl_in_bowl",
+      "n": 700,
+      "a_sr_pct": 40.57,
+      "b_sr_pct": 61.57,
+      "diff_pp": -21.0,
+      "ci95_lo": -25.57,
+      "ci95_hi": -16.57,
+      "n10_a_only": 71,
+      "n01_b_only": 218,
+      "mcnemar_p": 1.5286735174529528e-18
+    },
+    {
+      "comparison": "D5-Relation (Q16x16) vs D4.3-Unified (Q4x4)",
+      "subset": "bowl_in_bowl",
+      "n": 300,
+      "a_sr_pct": 10.33,
+      "b_sr_pct": 9.33,
+      "diff_pp": 1.0,
+      "ci95_lo": -3.0,
+      "ci95_hi": 5.33,
+      "n10_a_only": 23,
+      "n01_b_only": 20,
+      "mcnemar_p": 0.7607916425613439
+    },
+    {
+      "comparison": "D5-Relation (Q16x16) vs D4.3-Unified (Q4x4)",
+      "subset": "non_bowl_in_bowl",
+      "n": 700,
+      "a_sr_pct": 33.57,
+      "b_sr_pct": 61.57,
+      "diff_pp": -28.0,
+      "ci95_lo": -32.86,
+      "ci95_hi": -23.14,
+      "n10_a_only": 79,
+      "n01_b_only": 275,
+      "mcnemar_p": 1.6081029544856098e-26
+    }
+  ]
+}

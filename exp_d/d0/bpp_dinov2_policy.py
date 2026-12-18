@@ -24,7 +24,15 @@ from typing import Any, Dict, Optional, Tuple
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+from torch.nn.attention import SDPBackend, sdpa_kernel
 from torch.utils.checkpoint import checkpoint as grad_checkpoint
+
+_FLASH_SDPA_PRIORITY = [
+    SDPBackend.FLASH_ATTENTION,
+    SDPBackend.CUDNN_ATTENTION,
+    SDPBackend.EFFICIENT_ATTENTION,
+    SDPBackend.MATH,
+]
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 EXP_ROOT = REPO_ROOT / "exp"
@@ -209,14 +217,22 @@ class PerceiverLayer(nn.Module):
         kv = self.ca_kv(self.ca_kv_norm(context)).view(B, L, 2, H, Dh)
         k = kv[:, :, 0].transpose(1, 2)
         v = kv[:, :, 1].transpose(1, 2)
-        ca = F.scaled_dot_product_attention(q, k, v, attn_mask=ctx_attn_mask, dropout_p=p_drop)
+        if q.is_cuda and q.dtype in (torch.bfloat16, torch.float16):
+            with sdpa_kernel(_FLASH_SDPA_PRIORITY, set_priority=True):
+                ca = F.scaled_dot_product_attention(q, k, v, attn_mask=ctx_attn_mask, dropout_p=p_drop)
+        else:
+            ca = F.scaled_dot_product_attention(q, k, v, attn_mask=ctx_attn_mask, dropout_p=p_drop)
         ca = ca.transpose(1, 2).contiguous().view(B, K, D)
         slots = slots + self.ca_drop(self.ca_out(ca))
 
         # 2. Pre-LN Slot Self-Attention (8x8)
         qkv = self.sa_qkv(self.sa_norm(slots)).view(B, K, 3, H, Dh)
         sq, sk, sv = qkv[:, :, 0].transpose(1, 2), qkv[:, :, 1].transpose(1, 2), qkv[:, :, 2].transpose(1, 2)
-        sa = F.scaled_dot_product_attention(sq, sk, sv, dropout_p=p_drop)
+        if sq.is_cuda and sq.dtype in (torch.bfloat16, torch.float16):
+            with sdpa_kernel(_FLASH_SDPA_PRIORITY, set_priority=True):
+                sa = F.scaled_dot_product_attention(sq, sk, sv, dropout_p=p_drop)
+        else:
+            sa = F.scaled_dot_product_attention(sq, sk, sv, dropout_p=p_drop)
         sa = sa.transpose(1, 2).contiguous().view(B, K, D)
         slots = slots + self.sa_drop(self.sa_out(sa))
 

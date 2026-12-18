@@ -121,14 +121,23 @@ def _compute_geom_metrics(Z: np.ndarray, device: torch.device, seed: int = 42) -
 def _classify_kinematic_stage_and_grip(
     dpos_xyz: np.ndarray,
     grip_seq: np.ndarray,
+    *,
+    closed_sign: int = -1,
 ) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Dataset-agnostic kinematic labels from `(N, 16, 3)` position deltas and `(N, 16)` signed gripper (+1 open, -1 closed).
+    """Dataset-agnostic kinematic labels from `(N, 16, 3)` position deltas and `(N, 16)` signed gripper.
+
+    Polarity note (audited in D4.4 Phase 0):
+      - RLBench uses `closed_sign=-1` (`+1 = open, -1 = closed`).
+      - LIBERO uses `closed_sign=+1` (`+1 = closed, -1 = open`).
+      Default stays `-1` for legacy cache backward compatibility; LIBERO callers should pass `closed_sign=+1`.
 
     Returns:
       - `grip_bin`: `(N,)` 0=closed, 1=open (at clip midpoint)
       - `grip_phase`: `(N,)` 5-class: 0=open_static, 1=open_move, 2=closing(grasp), 3=closed_move, 4=opening(release)
       - `manip_stage`: `(N,)` 6-class: 0=approach_down, 1=grasp, 2=lift_up, 3=transport_closed, 4=place_down, 5=release/retreat
     """
+    assert closed_sign in (-1, 1)
+    open_seq = (-float(closed_sign)) * np.asarray(grip_seq, dtype=np.float32)
     N = len(dpos_xyz)
     net = dpos_xyz.sum(axis=1)  # (N, 3)
     dz = net[:, 2]
@@ -136,9 +145,9 @@ def _classify_kinematic_stage_and_grip(
     spd = np.linalg.norm(net, axis=-1)
     spd_med = float(np.median(spd)) if N > 0 else 1e-3
 
-    g_start = grip_seq[:, :4].mean(axis=1)
-    g_end = grip_seq[:, -4:].mean(axis=1)
-    g_mid = grip_seq[:, 6:10].mean(axis=1)
+    g_start = open_seq[:, :4].mean(axis=1)
+    g_end = open_seq[:, -4:].mean(axis=1)
+    g_mid = open_seq[:, 6:10].mean(axis=1)
     grip_bin = (g_mid > 0.0).astype(np.int64)
 
     closing = (g_start > 0.0) & (g_end < 0.0)

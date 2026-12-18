@@ -23,6 +23,14 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+from torch.nn.attention import SDPBackend, sdpa_kernel
+
+_FLASH_SDPA_PRIORITY = [
+    SDPBackend.FLASH_ATTENTION,
+    SDPBackend.CUDNN_ATTENTION,
+    SDPBackend.EFFICIENT_ATTENTION,
+    SDPBackend.MATH,
+]
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 EXP_ROOT = REPO_ROOT / "exp"
@@ -155,13 +163,23 @@ class QKNormCrossAttention(nn.Module):
             if key_padding_mask is not None:
                 # PyTorch SDPA bool mask: True = attend, False = mask out
                 sdpa_mask = (~key_padding_mask)[:, None, None, :]
-            out = F.scaled_dot_product_attention(
-                q,
-                k,
-                v,
-                attn_mask=sdpa_mask,
-                dropout_p=self.attn_dropout if self.training else 0.0,
-            )
+            if q.is_cuda and q.dtype in (torch.bfloat16, torch.float16):
+                with sdpa_kernel(_FLASH_SDPA_PRIORITY, set_priority=True):
+                    out = F.scaled_dot_product_attention(
+                        q,
+                        k,
+                        v,
+                        attn_mask=sdpa_mask,
+                        dropout_p=self.attn_dropout if self.training else 0.0,
+                    )
+            else:
+                out = F.scaled_dot_product_attention(
+                    q,
+                    k,
+                    v,
+                    attn_mask=sdpa_mask,
+                    dropout_p=self.attn_dropout if self.training else 0.0,
+                )
             attn_weights = None
         else:
             scores = torch.matmul(q.float(), k.float().transpose(-2, -1)) * self.scale  # (B, H, L_q, L_m)
