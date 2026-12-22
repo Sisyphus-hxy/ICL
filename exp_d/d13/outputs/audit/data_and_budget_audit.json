@@ -1,0 +1,452 @@
+{
+  "historical_audit": {
+    "summary_verdict": "Historical LIBERO regression under DROID co-training (E37/E38 23.9% vs E41 3DS 27.9\u201329.4% on Combination Unseen-10) was NOT inherent proof that real-world video harms simulation; it was confounded by five concrete mechanism/protocol defects now fixed in D13.",
+    "historical_records": [
+      {
+        "exp": "E34 / E35 (CLIP, 3DS: Chain+Combo+RLBench, zero DROID)",
+        "data_mix": "Chain 13,995 + Combo 6,090 + RLBench 1,800 (21,885 eps); balanced 86/86/84 per B=256",
+        "steps": 32184,
+        "key_result": "Zero forgetting on Chain (65.4% Def / 62.4% Shf), massive cross-benchmark jump on Combo (28.4% -> 38.8% Def, 45.6% Shf) and RLBench (+7.0 pp vel R2). Proves balanced multi-source training with adequate steps yields strong positive transfer."
+      },
+      {
+        "exp": "E37 / E38-B (CLIP, 60K incl. 50K DROID)",
+        "data_mix": "DROID 50,000 (83.3%) + Chain 5,714 (9.5%) + Combo 2,486 (4.1%) + RLB 1,800 (3.0%); B=256 = 212/24/12/8",
+        "steps": 24000,
+        "key_result": "Within-E38 Reuse beat LAM (+4.6 pp Combo: 19.3% -> 23.9%), but trailed 3DS zero-DROID E41 Global-Router (27.9%) by -4.0 pp and E41 Group-Router (29.4%) by -5.5 pp."
+      },
+      {
+        "exp": "E41 (CLIP, 3DS zero-DROID control)",
+        "data_mix": "Chain 5,714 + Combo 2,486 + RLBench 1,800 (10,000 eps); B=256 = 144/64/48",
+        "steps": 24000,
+        "key_result": "LIBERO received 208 * 24,000 = 4.99M exposures (5.8x E38-B's 0.864M LIBERO exposures!) and 6x larger in-domain LIBERO donor pool; Combo SR jumped +4.0 to +5.5 pp over E38-B."
+      },
+      {
+        "exp": "E40 (CLIP, DROID Zero-Wrist CVC + CVR)",
+        "data_mix": "DROID 50K dual exterior views + 3DS",
+        "steps": 24000,
+        "key_result": "Revealed shared-wrist shortcut in E37/E38 DROID L-R retrieval (100% -> 11.5% without wrist) and proved cross-view DROID learning removes layout-shift drop (Def 21.2% -> Shf 21.4%)."
+      },
+      {
+        "exp": "D2 / D3 / D10 / D11 / D12 (DINOv2 4x4, LIBERO-only)",
+        "data_mix": "LIBERO Chain 13,995 + Combo 6,090 (20,085 eps); B=256 = 176/80",
+        "steps": 16000,
+        "key_result": "16K LIBERO-only gives 4.096M LIBERO exposures. D3-CellReuse achieves s42 44.6% Combo / 52.7% Chain (3-seed D12: 40.90 +/- 5.32% Combo, 51.20 +/- 2.60% Chain vs LAM_Base 37.63% / 44.43%). D10/D11 showed auxiliary losses on fixed LIBERO data hit a closed-loop plateau."
+      }
+    ],
+    "five_root_causes_and_d13_fixes": [
+      {
+        "factor": "1. Insufficient Training Budget & LIBERO Exposure Dilution",
+        "historical_issue": "E37/E38 scaled data 6x (10K -> 60K) while keeping steps fixed at 24K, starving LIBERO to 36 clips/batch (0.864M total exposures vs 4.99M in E41 and 4.10M in D3).",
+        "d13_fix": "Compute exact exposure-matched budget scaling: total_steps = ceil(16000 * max(1/p_libero, N_droid/(N_libero*p_droid))), synchronously scaling Stage 1, Stage 2, warmup/decay, Anchor calibration, and preserving step 16,000 checkpoint to separate data vs compute."
+      },
+      {
+        "factor": "2. Severe Sampling Imbalance & Cross-Domain Donor Pool Crowding",
+        "historical_issue": "E37/E38 put 82.8% DROID (212/256) in every batch, shrinking LIBERO's in-domain Reuse candidate pool to 35 clips and letting DROID dominate batch-level gradients & Metric loss.",
+        "d13_fix": "Balanced multi-source sampling with domain-alternating full B=256 batches (LIBERO batch = exact 176 Chain + 80 Combo; DROID batch = 256 distinct physical trajectories). Full B=256 (2,048 active cells) in-domain Reuse candidate pool per domain; zero forced sim<->real routing."
+      },
+      {
+        "factor": "3. Temporal Scale Mismatch (15 FPS vs 20 FPS)",
+        "historical_issue": "E37/E38/E40 used 16 raw frames identically on 20 FPS LIBERO (0.80s) and 15 FPS DROID (1.067s, 33.3% longer horizon), forcing shared Encoder dynamics across mismatched time scales.",
+        "d13_fix": "Enforce strict 0.80s window (4 sampled frames @ 5.0 Hz, dt=0.20s, 1.25 Hz chunks) on BOTH domains: LIBERO 20 FPS stride=4, DROID 15 FPS stride=3 (or frame_step=3 if stride=1), hard-asserted in DroidP4x4Index."
+      },
+      {
+        "factor": "4. Anchor E0 Domain Shift & Dynamic Target Scale Mismatch",
+        "historical_issue": "A LIBERO-only Anchor E0 is OOD on real-world DROID pixels; and a single pooled target_y_rms can let the higher-variance domain dominate Reuse MSE & Anchor gradients.",
+        "d13_fix": "Train shared multi-source Stage-1 LAM from step 0 mixing LIBERO+DROID, freeze multi-source Anchor E0 at stage1_steps, and calibrate target_y_rms per domain (monitoring both raw and normalized scales plus per-domain encoder gradient ratios)."
+      },
+      {
+        "factor": "5. Same-Trajectory Multi-View Leakage in DROID",
+        "historical_issue": "DROID has 2 exterior camera pairs (L,W) & (R,W) per physical trajectory sharing the same wrist camera; naive view-level ep IDs allow trivial self-matching shortcuts.",
+        "d13_fix": "Assign canonical ep_id = DROID_EP_ID_BASE + physical_ep_id shared across both camera pairs, draw 256 distinct physical trajectories per DROID batch, mask ep_query != ep_donor in Router, and explicitly audit zero-shared-wrist (L,0 vs R,0) consistency on held-out DROID."
+      }
+    ]
+  },
+  "libero_audit": {
+    "cache_dir": "/data2/huangxiangyun/project/icl/caches/dinov2_reg_b14_s4_p4x4_liberogen",
+    "fps": 20.0,
+    "stride": 4,
+    "frame_step": 1,
+    "effective_dt_sec": 0.2,
+    "effective_window_sec": 0.8,
+    "cameras": [
+      "agentview_rgb",
+      "eye_in_hand_rgb"
+    ],
+    "train_val_overlap": 0,
+    "train_test_overlap": 0,
+    "val_test_overlap": 0,
+    "isolation_pass": true,
+    "train_total_episodes": 20085,
+    "train_total_chunks_0p8s": 265671,
+    "train_chain_chunk_frac": 0.7538,
+    "benchmarks": {
+      "chain": {
+        "train": {
+          "num_episodes": 13995,
+          "num_valid_episodes": 13995,
+          "dropped_short": 0,
+          "total_s4_frames": 821935,
+          "num_chunks_0p8s": 200251,
+          "mean_s4_frames_per_ep": 58.73,
+          "mean_sec_per_ep": 11.75,
+          "disk_gb_fp16": 40.4
+        },
+        "val": {
+          "num_episodes": 1555,
+          "num_valid_episodes": 1555,
+          "dropped_short": 0,
+          "total_s4_frames": 91229,
+          "num_chunks_0p8s": 22227,
+          "mean_s4_frames_per_ep": 58.67,
+          "mean_sec_per_ep": 11.73,
+          "disk_gb_fp16": 4.484
+        },
+        "test": {
+          "num_episodes": 500,
+          "num_valid_episodes": 500,
+          "dropped_short": 0,
+          "total_s4_frames": 39966,
+          "num_chunks_0p8s": 9802,
+          "mean_s4_frames_per_ep": 79.93,
+          "mean_sec_per_ep": 15.99,
+          "disk_gb_fp16": 1.964
+        }
+      },
+      "combination": {
+        "train": {
+          "num_episodes": 6090,
+          "num_valid_episodes": 6090,
+          "dropped_short": 0,
+          "total_s4_frames": 270798,
+          "num_chunks_0p8s": 65420,
+          "mean_s4_frames_per_ep": 44.47,
+          "mean_sec_per_ep": 8.89,
+          "disk_gb_fp16": 13.31
+        },
+        "val": {
+          "num_episodes": 670,
+          "num_valid_episodes": 670,
+          "dropped_short": 0,
+          "total_s4_frames": 29819,
+          "num_chunks_0p8s": 7201,
+          "mean_s4_frames_per_ep": 44.51,
+          "mean_sec_per_ep": 8.9,
+          "disk_gb_fp16": 1.466
+        },
+        "test": {
+          "num_episodes": 500,
+          "num_valid_episodes": 500,
+          "dropped_short": 0,
+          "total_s4_frames": 24869,
+          "num_chunks_0p8s": 6018,
+          "mean_s4_frames_per_ep": 49.74,
+          "mean_sec_per_ep": 9.95,
+          "disk_gb_fp16": 1.222
+        }
+      }
+    },
+    "numeric_spot_checks": [
+      {
+        "file": "chain_shard_00_of_08_patches.npy",
+        "shape": [
+          119247,
+          2,
+          16,
+          768
+        ],
+        "dtype": "float16",
+        "all_finite": true,
+        "mean_l2_norm": 19.3277,
+        "std_mean": 0.7021
+      },
+      {
+        "file": "chain_shard_01_of_08_patches.npy",
+        "shape": [
+          118995,
+          2,
+          16,
+          768
+        ],
+        "dtype": "float16",
+        "all_finite": true,
+        "mean_l2_norm": 19.3354,
+        "std_mean": 0.7018
+      }
+    ],
+    "elapsed_sec": 1.34
+  },
+  "droid_audit": {
+    "cache_dir": "/data2/huangxiangyun/project/icl/caches/dinov2_reg_b14_s3_p4x4_droid",
+    "layout": "per_camera_shards",
+    "verification_status": "PASS",
+    "fps": 15.0,
+    "stride": 3,
+    "frame_step": 1,
+    "effective_dt_sec": 0.2,
+    "effective_window_sec": 0.8,
+    "num_stored_cams": 3,
+    "storage_dtype": "float16",
+    "cam_layout": {
+      "num_stored_cams": 3,
+      "cameras": [
+        "exterior_1_left",
+        "exterior_2_left",
+        "wrist_left"
+      ],
+      "wrist_idx": 2,
+      "ext_indices": [
+        0,
+        1
+      ],
+      "cam_pairs": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "pair_names": [
+        "left_wrist",
+        "right_wrist"
+      ]
+    },
+    "dropped_short_records": 0,
+    "val_split_source": "stratified_droid30k_curation(seed=13042, train=30000, val=1500, test=1500)",
+    "curation_stats": {
+      "total_raw_episodes": 95658,
+      "dropped_short": 1001,
+      "dropped_long": 263,
+      "dropped_invalid_task": 228,
+      "clean_pool": 94166,
+      "selected_train": 30000,
+      "selected_val": 1500,
+      "selected_test": 1500,
+      "min_clean_frames": 12,
+      "max_clean_frames": 500,
+      "curation_seed": 13042,
+      "train_ids_sha256": "1588bc2220ec70ed",
+      "val_ids_sha256": "82b544e3cd49bbab",
+      "test_ids_sha256": "38de3b75ca477d34"
+    },
+    "splits": {
+      "train": {
+        "split": "train",
+        "num_physical_episodes": 30000,
+        "num_stored_records": 30000,
+        "num_effective_view_trajectories": 60000,
+        "total_cached_frames": 2677491,
+        "physical_cached_frames": 2677491,
+        "num_physical_chunks_0p8s": 658139,
+        "num_view_chunks_0p8s": 1316278,
+        "mean_cached_frames_per_ep": 89.25,
+        "mean_sec_per_ep": 17.85,
+        "disk_gb_fp16": 197.406,
+        "phys_ids_sha256": "1588bc2220ec70ed"
+      },
+      "val": {
+        "split": "val",
+        "num_physical_episodes": 1500,
+        "num_stored_records": 1500,
+        "num_effective_view_trajectories": 3000,
+        "total_cached_frames": 136114,
+        "physical_cached_frames": 136114,
+        "num_physical_chunks_0p8s": 33479,
+        "num_view_chunks_0p8s": 66958,
+        "mean_cached_frames_per_ep": 90.74,
+        "mean_sec_per_ep": 18.15,
+        "disk_gb_fp16": 10.035,
+        "phys_ids_sha256": "82b544e3cd49bbab"
+      },
+      "test": {
+        "split": "test",
+        "num_physical_episodes": 1500,
+        "num_stored_records": 1500,
+        "num_effective_view_trajectories": 3000,
+        "total_cached_frames": 132222,
+        "physical_cached_frames": 132222,
+        "num_physical_chunks_0p8s": 32484,
+        "num_view_chunks_0p8s": 64968,
+        "mean_cached_frames_per_ep": 88.15,
+        "mean_sec_per_ep": 17.63,
+        "disk_gb_fp16": 9.748,
+        "phys_ids_sha256": "38de3b75ca477d34"
+      }
+    },
+    "split_manifest_path": "/data2/huangxiangyun/project/icl/exp_d/d13/outputs/audit/droid30k_split_manifest.json",
+    "isolation_pass": true,
+    "numeric_spot_checks": [
+      {
+        "file": "shards/exterior_1_left_shard_00_of_16_patches.npy",
+        "shape": [
+          554293,
+          16,
+          768
+        ],
+        "dtype": "float16",
+        "all_finite": true,
+        "mean_l2_norm": 18.7501,
+        "std_mean": 0.6794
+      },
+      {
+        "file": "shards/exterior_2_left_shard_00_of_16_patches.npy",
+        "shape": [
+          550203,
+          16,
+          768
+        ],
+        "dtype": "float16",
+        "all_finite": true,
+        "mean_l2_norm": 18.831,
+        "std_mean": 0.683
+      },
+      {
+        "file": "shards/wrist_left_shard_00_of_16_patches.npy",
+        "shape": [
+          562344,
+          16,
+          768
+        ],
+        "dtype": "float16",
+        "all_finite": true,
+        "mean_l2_norm": 19.0672,
+        "std_mean": 0.6909
+      }
+    ],
+    "elapsed_sec": 1.56
+  },
+  "budget_plans": {
+    "droid_chunk_count_mode": "physical",
+    "selected": {
+      "sampling_mode": "balanced",
+      "n_libero_chunks": 265671,
+      "n_droid_chunks": 658139,
+      "p_libero": 0.5,
+      "p_droid": 0.5,
+      "batch_size": 256,
+      "base_total_steps": 16000,
+      "base_stage1_steps": 4000,
+      "base_stage2_steps": 8000,
+      "scale": 4.9545,
+      "total_steps": 79273,
+      "stage1_steps": 19819,
+      "stage2_end": 39638,
+      "warmup_steps": 3964,
+      "ema_decay": 0.999,
+      "eval_every": 8000,
+      "log_every": 800,
+      "health_check_steps_after_s1": 2000,
+      "health_check_stop_step": 21819,
+      "anchor_calib_steps": [
+        21058,
+        24774,
+        42115
+      ],
+      "milestone_steps": [
+        16000,
+        19818,
+        19819,
+        39636,
+        39638,
+        59455,
+        79273
+      ],
+      "expected_libero_steps": 39637,
+      "expected_droid_steps": 39636,
+      "expected_libero_exposures": 10147072,
+      "expected_droid_exposures": 10146816,
+      "base_libero_exposures": 4096000,
+      "base_libero_equiv_epochs": 15.418,
+      "expected_libero_equiv_epochs": 38.194,
+      "expected_droid_equiv_epochs": 15.417
+    },
+    "balanced_50_50": {
+      "sampling_mode": "balanced",
+      "n_libero_chunks": 265671,
+      "n_droid_chunks": 658139,
+      "p_libero": 0.5,
+      "p_droid": 0.5,
+      "batch_size": 256,
+      "base_total_steps": 16000,
+      "base_stage1_steps": 4000,
+      "base_stage2_steps": 8000,
+      "scale": 4.9545,
+      "total_steps": 79273,
+      "stage1_steps": 19819,
+      "stage2_end": 39638,
+      "warmup_steps": 3964,
+      "ema_decay": 0.999,
+      "eval_every": 8000,
+      "log_every": 800,
+      "health_check_steps_after_s1": 2000,
+      "health_check_stop_step": 21819,
+      "anchor_calib_steps": [
+        21058,
+        24774,
+        42115
+      ],
+      "milestone_steps": [
+        16000,
+        19818,
+        19819,
+        39636,
+        39638,
+        59455,
+        79273
+      ],
+      "expected_libero_steps": 39637,
+      "expected_droid_steps": 39636,
+      "expected_libero_exposures": 10147072,
+      "expected_droid_exposures": 10146816,
+      "base_libero_exposures": 4096000,
+      "base_libero_equiv_epochs": 15.418,
+      "expected_libero_equiv_epochs": 38.194,
+      "expected_droid_equiv_epochs": 15.417
+    },
+    "proportional": {
+      "sampling_mode": "proportional",
+      "n_libero_chunks": 265671,
+      "n_droid_chunks": 658139,
+      "p_libero": 0.287582,
+      "p_droid": 0.712418,
+      "batch_size": 256,
+      "base_total_steps": 16000,
+      "base_stage1_steps": 4000,
+      "base_stage2_steps": 8000,
+      "scale": 3.4773,
+      "total_steps": 55637,
+      "stage1_steps": 13910,
+      "stage2_end": 27820,
+      "warmup_steps": 2782,
+      "ema_decay": 0.999,
+      "eval_every": 8000,
+      "log_every": 800,
+      "health_check_steps_after_s1": 2000,
+      "health_check_stop_step": 15910,
+      "anchor_calib_steps": [
+        14779,
+        17387,
+        29559
+      ],
+      "milestone_steps": [
+        13909,
+        13910,
+        16000,
+        27818,
+        27820,
+        41728,
+        55637
+      ],
+      "expected_libero_steps": 16000,
+      "expected_droid_steps": 39637,
+      "expected_libero_exposures": 4096000,
+      "expected_droid_exposures": 10147072,
+      "base_libero_exposures": 4096000,
+      "base_libero_equiv_epochs": 15.418,
+      "expected_libero_equiv_epochs": 15.418,
+      "expected_droid_equiv_epochs": 15.418
+    }
+  }
+}

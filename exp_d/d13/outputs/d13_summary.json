@@ -1,0 +1,915 @@
+{
+  "seed": 42,
+  "single_seed_disclaimer": "All D13 runs use single seed=42 (exploratory evidence; note D12 3-seed coherent policy training SD is +/-5.2\u20137.3 pp on Combination and +/-2.3\u20136.0 pp on Goal Chain).",
+  "audit": {
+    "historical_audit": {
+      "summary_verdict": "Historical LIBERO regression under DROID co-training (E37/E38 23.9% vs E41 3DS 27.9\u201329.4% on Combination Unseen-10) was NOT inherent proof that real-world video harms simulation; it was confounded by five concrete mechanism/protocol defects now fixed in D13.",
+      "historical_records": [
+        {
+          "exp": "E34 / E35 (CLIP, 3DS: Chain+Combo+RLBench, zero DROID)",
+          "data_mix": "Chain 13,995 + Combo 6,090 + RLBench 1,800 (21,885 eps); balanced 86/86/84 per B=256",
+          "steps": 32184,
+          "key_result": "Zero forgetting on Chain (65.4% Def / 62.4% Shf), massive cross-benchmark jump on Combo (28.4% -> 38.8% Def, 45.6% Shf) and RLBench (+7.0 pp vel R2). Proves balanced multi-source training with adequate steps yields strong positive transfer."
+        },
+        {
+          "exp": "E37 / E38-B (CLIP, 60K incl. 50K DROID)",
+          "data_mix": "DROID 50,000 (83.3%) + Chain 5,714 (9.5%) + Combo 2,486 (4.1%) + RLB 1,800 (3.0%); B=256 = 212/24/12/8",
+          "steps": 24000,
+          "key_result": "Within-E38 Reuse beat LAM (+4.6 pp Combo: 19.3% -> 23.9%), but trailed 3DS zero-DROID E41 Global-Router (27.9%) by -4.0 pp and E41 Group-Router (29.4%) by -5.5 pp."
+        },
+        {
+          "exp": "E41 (CLIP, 3DS zero-DROID control)",
+          "data_mix": "Chain 5,714 + Combo 2,486 + RLBench 1,800 (10,000 eps); B=256 = 144/64/48",
+          "steps": 24000,
+          "key_result": "LIBERO received 208 * 24,000 = 4.99M exposures (5.8x E38-B's 0.864M LIBERO exposures!) and 6x larger in-domain LIBERO donor pool; Combo SR jumped +4.0 to +5.5 pp over E38-B."
+        },
+        {
+          "exp": "E40 (CLIP, DROID Zero-Wrist CVC + CVR)",
+          "data_mix": "DROID 50K dual exterior views + 3DS",
+          "steps": 24000,
+          "key_result": "Revealed shared-wrist shortcut in E37/E38 DROID L-R retrieval (100% -> 11.5% without wrist) and proved cross-view DROID learning removes layout-shift drop (Def 21.2% -> Shf 21.4%)."
+        },
+        {
+          "exp": "D2 / D3 / D10 / D11 / D12 (DINOv2 4x4, LIBERO-only)",
+          "data_mix": "LIBERO Chain 13,995 + Combo 6,090 (20,085 eps); B=256 = 176/80",
+          "steps": 16000,
+          "key_result": "16K LIBERO-only gives 4.096M LIBERO exposures. D3-CellReuse achieves s42 44.6% Combo / 52.7% Chain (3-seed D12: 40.90 +/- 5.32% Combo, 51.20 +/- 2.60% Chain vs LAM_Base 37.63% / 44.43%). D10/D11 showed auxiliary losses on fixed LIBERO data hit a closed-loop plateau."
+        }
+      ],
+      "five_root_causes_and_d13_fixes": [
+        {
+          "factor": "1. Insufficient Training Budget & LIBERO Exposure Dilution",
+          "historical_issue": "E37/E38 scaled data 6x (10K -> 60K) while keeping steps fixed at 24K, starving LIBERO to 36 clips/batch (0.864M total exposures vs 4.99M in E41 and 4.10M in D3).",
+          "d13_fix": "Compute exact exposure-matched budget scaling: total_steps = ceil(16000 * max(1/p_libero, N_droid/(N_libero*p_droid))), synchronously scaling Stage 1, Stage 2, warmup/decay, Anchor calibration, and preserving step 16,000 checkpoint to separate data vs compute."
+        },
+        {
+          "factor": "2. Severe Sampling Imbalance & Cross-Domain Donor Pool Crowding",
+          "historical_issue": "E37/E38 put 82.8% DROID (212/256) in every batch, shrinking LIBERO's in-domain Reuse candidate pool to 35 clips and letting DROID dominate batch-level gradients & Metric loss.",
+          "d13_fix": "Balanced multi-source sampling with domain-alternating full B=256 batches (LIBERO batch = exact 176 Chain + 80 Combo; DROID batch = 256 distinct physical trajectories). Full B=256 (2,048 active cells) in-domain Reuse candidate pool per domain; zero forced sim<->real routing."
+        },
+        {
+          "factor": "3. Temporal Scale Mismatch (15 FPS vs 20 FPS)",
+          "historical_issue": "E37/E38/E40 used 16 raw frames identically on 20 FPS LIBERO (0.80s) and 15 FPS DROID (1.067s, 33.3% longer horizon), forcing shared Encoder dynamics across mismatched time scales.",
+          "d13_fix": "Enforce strict 0.80s window (4 sampled frames @ 5.0 Hz, dt=0.20s, 1.25 Hz chunks) on BOTH domains: LIBERO 20 FPS stride=4, DROID 15 FPS stride=3 (or frame_step=3 if stride=1), hard-asserted in DroidP4x4Index."
+        },
+        {
+          "factor": "4. Anchor E0 Domain Shift & Dynamic Target Scale Mismatch",
+          "historical_issue": "A LIBERO-only Anchor E0 is OOD on real-world DROID pixels; and a single pooled target_y_rms can let the higher-variance domain dominate Reuse MSE & Anchor gradients.",
+          "d13_fix": "Train shared multi-source Stage-1 LAM from step 0 mixing LIBERO+DROID, freeze multi-source Anchor E0 at stage1_steps, and calibrate target_y_rms per domain (monitoring both raw and normalized scales plus per-domain encoder gradient ratios)."
+        },
+        {
+          "factor": "5. Same-Trajectory Multi-View Leakage in DROID",
+          "historical_issue": "DROID has 2 exterior camera pairs (L,W) & (R,W) per physical trajectory sharing the same wrist camera; naive view-level ep IDs allow trivial self-matching shortcuts.",
+          "d13_fix": "Assign canonical ep_id = DROID_EP_ID_BASE + physical_ep_id shared across both camera pairs, draw 256 distinct physical trajectories per DROID batch, mask ep_query != ep_donor in Router, and explicitly audit zero-shared-wrist (L,0 vs R,0) consistency on held-out DROID."
+        }
+      ]
+    },
+    "libero_audit": {
+      "cache_dir": "/data2/huangxiangyun/project/icl/caches/dinov2_reg_b14_s4_p4x4_liberogen",
+      "fps": 20.0,
+      "stride": 4,
+      "frame_step": 1,
+      "effective_dt_sec": 0.2,
+      "effective_window_sec": 0.8,
+      "cameras": [
+        "agentview_rgb",
+        "eye_in_hand_rgb"
+      ],
+      "train_val_overlap": 0,
+      "train_test_overlap": 0,
+      "val_test_overlap": 0,
+      "isolation_pass": true,
+      "train_total_episodes": 20085,
+      "train_total_chunks_0p8s": 265671,
+      "train_chain_chunk_frac": 0.7538,
+      "benchmarks": {
+        "chain": {
+          "train": {
+            "num_episodes": 13995,
+            "num_valid_episodes": 13995,
+            "dropped_short": 0,
+            "total_s4_frames": 821935,
+            "num_chunks_0p8s": 200251,
+            "mean_s4_frames_per_ep": 58.73,
+            "mean_sec_per_ep": 11.75,
+            "disk_gb_fp16": 40.4
+          },
+          "val": {
+            "num_episodes": 1555,
+            "num_valid_episodes": 1555,
+            "dropped_short": 0,
+            "total_s4_frames": 91229,
+            "num_chunks_0p8s": 22227,
+            "mean_s4_frames_per_ep": 58.67,
+            "mean_sec_per_ep": 11.73,
+            "disk_gb_fp16": 4.484
+          },
+          "test": {
+            "num_episodes": 500,
+            "num_valid_episodes": 500,
+            "dropped_short": 0,
+            "total_s4_frames": 39966,
+            "num_chunks_0p8s": 9802,
+            "mean_s4_frames_per_ep": 79.93,
+            "mean_sec_per_ep": 15.99,
+            "disk_gb_fp16": 1.964
+          }
+        },
+        "combination": {
+          "train": {
+            "num_episodes": 6090,
+            "num_valid_episodes": 6090,
+            "dropped_short": 0,
+            "total_s4_frames": 270798,
+            "num_chunks_0p8s": 65420,
+            "mean_s4_frames_per_ep": 44.47,
+            "mean_sec_per_ep": 8.89,
+            "disk_gb_fp16": 13.31
+          },
+          "val": {
+            "num_episodes": 670,
+            "num_valid_episodes": 670,
+            "dropped_short": 0,
+            "total_s4_frames": 29819,
+            "num_chunks_0p8s": 7201,
+            "mean_s4_frames_per_ep": 44.51,
+            "mean_sec_per_ep": 8.9,
+            "disk_gb_fp16": 1.466
+          },
+          "test": {
+            "num_episodes": 500,
+            "num_valid_episodes": 500,
+            "dropped_short": 0,
+            "total_s4_frames": 24869,
+            "num_chunks_0p8s": 6018,
+            "mean_s4_frames_per_ep": 49.74,
+            "mean_sec_per_ep": 9.95,
+            "disk_gb_fp16": 1.222
+          }
+        }
+      },
+      "numeric_spot_checks": [
+        {
+          "file": "chain_shard_00_of_08_patches.npy",
+          "shape": [
+            119247,
+            2,
+            16,
+            768
+          ],
+          "dtype": "float16",
+          "all_finite": true,
+          "mean_l2_norm": 19.3277,
+          "std_mean": 0.7021
+        },
+        {
+          "file": "chain_shard_01_of_08_patches.npy",
+          "shape": [
+            118995,
+            2,
+            16,
+            768
+          ],
+          "dtype": "float16",
+          "all_finite": true,
+          "mean_l2_norm": 19.3354,
+          "std_mean": 0.7018
+        }
+      ],
+      "elapsed_sec": 1.27
+    },
+    "droid_audit": {
+      "status": "NOT_READY",
+      "expected_path": "/data2/huangxiangyun/project/icl/caches/dinov2_reg_b14_s3_p4x4_droid30k"
+    },
+    "budget_plans": {}
+  },
+  "health_gates": {
+    "d13_lam": null,
+    "d13_reuse": null
+  },
+  "pretrain_summary": {},
+  "closed_loop": {
+    "combination": {
+      "raw_125hz": {
+        "benchmark": "combination",
+        "eval_dir": "/data2/huangxiangyun/project/icl/exp_d/d5_2/outputs/dense_5hz/eval/h12/base_1_25hz/combination/seed42",
+        "n": 1000,
+        "sr_pct": 36.3,
+        "default_sr_pct": 35.4,
+        "shifted_sr_pct": 37.2,
+        "def_minus_shf_pp": -1.8,
+        "bib_sr_pct": 14.0,
+        "nonbib_sr_pct": 45.86,
+        "bib_succ": 42,
+        "nonbib_succ": 321,
+        "clean_grasp_pct": 89.0,
+        "post_grasp_csr_pct": 40.79,
+        "wb": 11,
+        "wp": 527,
+        "ng": 99,
+        "cf_sr_pct": 0.0,
+        "no_demo_sr_pct": 0.0,
+        "per_task": {
+          "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_cookie_box": {
+            "n": 100,
+            "succ": 38,
+            "sr_pct": 38.0,
+            "is_bib": false,
+            "wb": 1,
+            "wp": 41,
+            "ng": 20
+          },
+          "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate": {
+            "n": 100,
+            "succ": 40,
+            "sr_pct": 40.0,
+            "is_bib": false,
+            "wb": 9,
+            "wp": 39,
+            "ng": 12
+          },
+          "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_in_the_black_bowl_next_to_the_ramekin": {
+            "n": 100,
+            "succ": 2,
+            "sr_pct": 2.0,
+            "is_bib": true,
+            "wb": 0,
+            "wp": 98,
+            "ng": 0
+          },
+          "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_stove": {
+            "n": 100,
+            "succ": 43,
+            "sr_pct": 43.0,
+            "is_bib": false,
+            "wb": 1,
+            "wp": 12,
+            "ng": 44
+          },
+          "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_in_the_black_bowl_on_the_wooden_cabinet": {
+            "n": 100,
+            "succ": 30,
+            "sr_pct": 30.0,
+            "is_bib": true,
+            "wb": 0,
+            "wp": 70,
+            "ng": 0
+          },
+          "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_wooden_cabinet": {
+            "n": 100,
+            "succ": 81,
+            "sr_pct": 81.0,
+            "is_bib": false,
+            "wb": 0,
+            "wp": 5,
+            "ng": 14
+          },
+          "pick_up_the_black_bowl_on_the_plate_and_place_it_in_the_black_bowl_on_the_table_center": {
+            "n": 100,
+            "succ": 10,
+            "sr_pct": 10.0,
+            "is_bib": true,
+            "wb": 0,
+            "wp": 90,
+            "ng": 0
+          },
+          "pick_up_the_black_bowl_on_the_plate_and_place_it_on_the_table_center": {
+            "n": 100,
+            "succ": 23,
+            "sr_pct": 23.0,
+            "is_bib": false,
+            "wb": 0,
+            "wp": 74,
+            "ng": 3
+          },
+          "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_ramekin": {
+            "n": 100,
+            "succ": 48,
+            "sr_pct": 48.0,
+            "is_bib": false,
+            "wb": 0,
+            "wp": 46,
+            "ng": 6
+          },
+          "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_between_the_plate_and_the_ramekin": {
+            "n": 100,
+            "succ": 48,
+            "sr_pct": 48.0,
+            "is_bib": false,
+            "wb": 0,
+            "wp": 52,
+            "ng": 0
+          }
+        }
+      },
+      "lam_base": {
+        "benchmark": "combination",
+        "eval_dir": "/data2/huangxiangyun/project/icl/exp_d/d2/outputs/eval/dino32_base/combination/seed42",
+        "n": 1000,
+        "sr_pct": 38.1,
+        "default_sr_pct": 36.6,
+        "shifted_sr_pct": 39.6,
+        "def_minus_shf_pp": -3.0,
+        "bib_sr_pct": 21.0,
+        "nonbib_sr_pct": 45.43,
+        "bib_succ": 63,
+        "nonbib_succ": 318,
+        "clean_grasp_pct": 88.2,
+        "post_grasp_csr_pct": 43.2,
+        "wb": 17,
+        "wp": 501,
+        "ng": 101,
+        "cf_sr_pct": 1.5,
+        "no_demo_sr_pct": 0.0,
+        "per_task": {
+          "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_cookie_box": {
+            "n": 100,
+            "succ": 33,
+            "sr_pct": 33.0,
+            "is_bib": false,
+            "wb": 2,
+            "wp": 47,
+            "ng": 18
+          },
+          "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate": {
+            "n": 100,
+            "succ": 65,
+            "sr_pct": 65.0,
+            "is_bib": false,
+            "wb": 6,
+            "wp": 18,
+            "ng": 11
+          },
+          "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_in_the_black_bowl_next_to_the_ramekin": {
+            "n": 100,
+            "succ": 1,
+            "sr_pct": 1.0,
+            "is_bib": true,
+            "wb": 0,
+            "wp": 88,
+            "ng": 11
+          },
+          "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_stove": {
+            "n": 100,
+            "succ": 63,
+            "sr_pct": 63.0,
+            "is_bib": false,
+            "wb": 6,
+            "wp": 5,
+            "ng": 26
+          },
+          "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_in_the_black_bowl_on_the_wooden_cabinet": {
+            "n": 100,
+            "succ": 21,
+            "sr_pct": 21.0,
+            "is_bib": true,
+            "wb": 0,
+            "wp": 79,
+            "ng": 0
+          },
+          "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_wooden_cabinet": {
+            "n": 100,
+            "succ": 61,
+            "sr_pct": 61.0,
+            "is_bib": false,
+            "wb": 0,
+            "wp": 38,
+            "ng": 1
+          },
+          "pick_up_the_black_bowl_on_the_plate_and_place_it_in_the_black_bowl_on_the_table_center": {
+            "n": 100,
+            "succ": 41,
+            "sr_pct": 41.0,
+            "is_bib": true,
+            "wb": 0,
+            "wp": 59,
+            "ng": 0
+          },
+          "pick_up_the_black_bowl_on_the_plate_and_place_it_on_the_table_center": {
+            "n": 100,
+            "succ": 2,
+            "sr_pct": 2.0,
+            "is_bib": false,
+            "wb": 1,
+            "wp": 93,
+            "ng": 4
+          },
+          "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_ramekin": {
+            "n": 100,
+            "succ": 9,
+            "sr_pct": 9.0,
+            "is_bib": false,
+            "wb": 2,
+            "wp": 59,
+            "ng": 30
+          },
+          "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_between_the_plate_and_the_ramekin": {
+            "n": 100,
+            "succ": 85,
+            "sr_pct": 85.0,
+            "is_bib": false,
+            "wb": 0,
+            "wp": 15,
+            "ng": 0
+          }
+        }
+      },
+      "d3_cell_reuse": {
+        "benchmark": "combination",
+        "eval_dir": "/data2/huangxiangyun/project/icl/exp_d/d3/outputs/eval/d3_cell_reuse/combination/seed42",
+        "n": 1000,
+        "sr_pct": 44.6,
+        "default_sr_pct": 48.2,
+        "shifted_sr_pct": 41.0,
+        "def_minus_shf_pp": 7.2,
+        "bib_sr_pct": 13.33,
+        "nonbib_sr_pct": 58.0,
+        "bib_succ": 40,
+        "nonbib_succ": 406,
+        "clean_grasp_pct": 93.1,
+        "post_grasp_csr_pct": 47.91,
+        "wb": 14,
+        "wp": 485,
+        "ng": 55,
+        "cf_sr_pct": 1.0,
+        "no_demo_sr_pct": 0.0,
+        "per_task": {
+          "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_cookie_box": {
+            "n": 100,
+            "succ": 41,
+            "sr_pct": 41.0,
+            "is_bib": false,
+            "wb": 1,
+            "wp": 53,
+            "ng": 5
+          },
+          "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate": {
+            "n": 100,
+            "succ": 71,
+            "sr_pct": 71.0,
+            "is_bib": false,
+            "wb": 4,
+            "wp": 13,
+            "ng": 12
+          },
+          "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_in_the_black_bowl_next_to_the_ramekin": {
+            "n": 100,
+            "succ": 1,
+            "sr_pct": 1.0,
+            "is_bib": true,
+            "wb": 0,
+            "wp": 99,
+            "ng": 0
+          },
+          "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_stove": {
+            "n": 100,
+            "succ": 70,
+            "sr_pct": 70.0,
+            "is_bib": false,
+            "wb": 1,
+            "wp": 5,
+            "ng": 24
+          },
+          "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_in_the_black_bowl_on_the_wooden_cabinet": {
+            "n": 100,
+            "succ": 17,
+            "sr_pct": 17.0,
+            "is_bib": true,
+            "wb": 0,
+            "wp": 82,
+            "ng": 1
+          },
+          "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_wooden_cabinet": {
+            "n": 100,
+            "succ": 90,
+            "sr_pct": 90.0,
+            "is_bib": false,
+            "wb": 0,
+            "wp": 10,
+            "ng": 0
+          },
+          "pick_up_the_black_bowl_on_the_plate_and_place_it_in_the_black_bowl_on_the_table_center": {
+            "n": 100,
+            "succ": 22,
+            "sr_pct": 22.0,
+            "is_bib": true,
+            "wb": 0,
+            "wp": 76,
+            "ng": 2
+          },
+          "pick_up_the_black_bowl_on_the_plate_and_place_it_on_the_table_center": {
+            "n": 100,
+            "succ": 44,
+            "sr_pct": 44.0,
+            "is_bib": false,
+            "wb": 8,
+            "wp": 46,
+            "ng": 2
+          },
+          "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_ramekin": {
+            "n": 100,
+            "succ": 30,
+            "sr_pct": 30.0,
+            "is_bib": false,
+            "wb": 0,
+            "wp": 61,
+            "ng": 9
+          },
+          "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_between_the_plate_and_the_ramekin": {
+            "n": 100,
+            "succ": 60,
+            "sr_pct": 60.0,
+            "is_bib": false,
+            "wb": 0,
+            "wp": 40,
+            "ng": 0
+          }
+        }
+      }
+    },
+    "chain": {
+      "raw_125hz": {
+        "benchmark": "chain",
+        "eval_dir": "/data2/huangxiangyun/project/icl/exp_d/d5_2/outputs/dense_5hz/eval/h12/base_1_25hz/chain/seed42",
+        "n": 1000,
+        "sr_pct": 40.6,
+        "default_sr_pct": 40.6,
+        "shifted_sr_pct": 40.6,
+        "def_minus_shf_pp": 0.0,
+        "step1_ever_pct": 68.4,
+        "s2_given_s1_pct": 59.36,
+        "s1_to": 255,
+        "s1_reg": 23,
+        "grasp_no_sg": 302,
+        "ng": 14,
+        "cf_dfr_pct": 36.8,
+        "cf_orig_sr_pct": 0.0,
+        "no_demo_sr_pct": 0.0,
+        "per_task": {
+          "open_the_middle_drawer_of_the_cabinet_and_then_put_the_cream_cheese_on_the_stove": {
+            "n": 100,
+            "succ": 71,
+            "sr_pct": 71.0,
+            "step1_ever": 97,
+            "step1_pct": 97.0,
+            "s2_given_s1_pct": 73.2
+          },
+          "open_the_top_drawer_and_then_put_the_wine_bottle_on_top_of_the_cabinet": {
+            "n": 100,
+            "succ": 55,
+            "sr_pct": 55.0,
+            "step1_ever": 58,
+            "step1_pct": 58.0,
+            "s2_given_s1_pct": 94.83
+          },
+          "push_the_plate_to_the_front_of_the_stove_and_then_put_the_bowl_on_the_plate": {
+            "n": 100,
+            "succ": 0,
+            "sr_pct": 0.0,
+            "step1_ever": 28,
+            "step1_pct": 28.0,
+            "s2_given_s1_pct": 0.0
+          },
+          "put_the_bowl_on_the_plate_and_then_put_the_cream_cheese_in_the_bowl": {
+            "n": 100,
+            "succ": 1,
+            "sr_pct": 1.0,
+            "step1_ever": 78,
+            "step1_pct": 78.0,
+            "s2_given_s1_pct": 1.28
+          },
+          "put_the_bowl_on_top_of_the_cabinet_and_then_put_the_cream_cheese_on_the_plate": {
+            "n": 100,
+            "succ": 55,
+            "sr_pct": 55.0,
+            "step1_ever": 98,
+            "step1_pct": 98.0,
+            "s2_given_s1_pct": 56.12
+          },
+          "put_the_cream_cheese_on_the_plate_and_then_put_the_bowl_on_the_cream_cheese": {
+            "n": 100,
+            "succ": 58,
+            "sr_pct": 58.0,
+            "step1_ever": 76,
+            "step1_pct": 76.0,
+            "s2_given_s1_pct": 76.32
+          },
+          "put_the_cream_cheese_on_top_of_the_cabinet_and_then_put_the_wine_bottle_in_the_bowl": {
+            "n": 100,
+            "succ": 27,
+            "sr_pct": 27.0,
+            "step1_ever": 90,
+            "step1_pct": 90.0,
+            "s2_given_s1_pct": 30.0
+          },
+          "put_the_wine_bottle_in_front_of_the_stove_and_then_put_the_bowl_on_the_stove": {
+            "n": 100,
+            "succ": 11,
+            "sr_pct": 11.0,
+            "step1_ever": 14,
+            "step1_pct": 14.0,
+            "s2_given_s1_pct": 78.57
+          },
+          "put_the_wine_bottle_on_the_rack_and_then_put_the_bowl_on_top_of_the_cabinet": {
+            "n": 100,
+            "succ": 35,
+            "sr_pct": 35.0,
+            "step1_ever": 45,
+            "step1_pct": 45.0,
+            "s2_given_s1_pct": 77.78
+          },
+          "turn_on_the_stove_and_then_put_the_bowl_on_the_stove": {
+            "n": 100,
+            "succ": 93,
+            "sr_pct": 93.0,
+            "step1_ever": 100,
+            "step1_pct": 100.0,
+            "s2_given_s1_pct": 93.0
+          }
+        }
+      },
+      "lam_base": {
+        "benchmark": "chain",
+        "eval_dir": "/data2/huangxiangyun/project/icl/exp_d/d2/outputs/eval/dino32_base/chain/seed42",
+        "n": 1000,
+        "sr_pct": 50.2,
+        "default_sr_pct": 51.0,
+        "shifted_sr_pct": 49.4,
+        "def_minus_shf_pp": 1.6,
+        "step1_ever_pct": 79.0,
+        "s2_given_s1_pct": 63.54,
+        "s1_to": 253,
+        "s1_reg": 35,
+        "grasp_no_sg": 199,
+        "ng": 11,
+        "cf_dfr_pct": 50.8,
+        "cf_orig_sr_pct": 0.0,
+        "no_demo_sr_pct": 0.0,
+        "per_task": {
+          "open_the_middle_drawer_of_the_cabinet_and_then_put_the_cream_cheese_on_the_stove": {
+            "n": 100,
+            "succ": 77,
+            "sr_pct": 77.0,
+            "step1_ever": 95,
+            "step1_pct": 95.0,
+            "s2_given_s1_pct": 81.05
+          },
+          "open_the_top_drawer_and_then_put_the_wine_bottle_on_top_of_the_cabinet": {
+            "n": 100,
+            "succ": 58,
+            "sr_pct": 58.0,
+            "step1_ever": 60,
+            "step1_pct": 60.0,
+            "s2_given_s1_pct": 96.67
+          },
+          "push_the_plate_to_the_front_of_the_stove_and_then_put_the_bowl_on_the_plate": {
+            "n": 100,
+            "succ": 1,
+            "sr_pct": 1.0,
+            "step1_ever": 58,
+            "step1_pct": 58.0,
+            "s2_given_s1_pct": 1.72
+          },
+          "put_the_bowl_on_the_plate_and_then_put_the_cream_cheese_in_the_bowl": {
+            "n": 100,
+            "succ": 1,
+            "sr_pct": 1.0,
+            "step1_ever": 88,
+            "step1_pct": 88.0,
+            "s2_given_s1_pct": 1.14
+          },
+          "put_the_bowl_on_top_of_the_cabinet_and_then_put_the_cream_cheese_on_the_plate": {
+            "n": 100,
+            "succ": 69,
+            "sr_pct": 69.0,
+            "step1_ever": 91,
+            "step1_pct": 91.0,
+            "s2_given_s1_pct": 75.82
+          },
+          "put_the_cream_cheese_on_the_plate_and_then_put_the_bowl_on_the_cream_cheese": {
+            "n": 100,
+            "succ": 46,
+            "sr_pct": 46.0,
+            "step1_ever": 61,
+            "step1_pct": 61.0,
+            "s2_given_s1_pct": 75.41
+          },
+          "put_the_cream_cheese_on_top_of_the_cabinet_and_then_put_the_wine_bottle_in_the_bowl": {
+            "n": 100,
+            "succ": 58,
+            "sr_pct": 58.0,
+            "step1_ever": 87,
+            "step1_pct": 87.0,
+            "s2_given_s1_pct": 66.67
+          },
+          "put_the_wine_bottle_in_front_of_the_stove_and_then_put_the_bowl_on_the_stove": {
+            "n": 100,
+            "succ": 40,
+            "sr_pct": 40.0,
+            "step1_ever": 72,
+            "step1_pct": 72.0,
+            "s2_given_s1_pct": 55.56
+          },
+          "put_the_wine_bottle_on_the_rack_and_then_put_the_bowl_on_top_of_the_cabinet": {
+            "n": 100,
+            "succ": 67,
+            "sr_pct": 67.0,
+            "step1_ever": 78,
+            "step1_pct": 78.0,
+            "s2_given_s1_pct": 85.9
+          },
+          "turn_on_the_stove_and_then_put_the_bowl_on_the_stove": {
+            "n": 100,
+            "succ": 85,
+            "sr_pct": 85.0,
+            "step1_ever": 100,
+            "step1_pct": 100.0,
+            "s2_given_s1_pct": 85.0
+          }
+        }
+      },
+      "d3_cell_reuse": {
+        "benchmark": "chain",
+        "eval_dir": "/data2/huangxiangyun/project/icl/exp_d/d3/outputs/eval/d3_cell_reuse/chain/seed42",
+        "n": 1000,
+        "sr_pct": 52.7,
+        "default_sr_pct": 53.4,
+        "shifted_sr_pct": 52.0,
+        "def_minus_shf_pp": 1.4,
+        "step1_ever_pct": 76.7,
+        "s2_given_s1_pct": 68.71,
+        "s1_to": 206,
+        "s1_reg": 30,
+        "grasp_no_sg": 227,
+        "ng": 6,
+        "cf_dfr_pct": 53.8,
+        "cf_orig_sr_pct": 0.0,
+        "no_demo_sr_pct": 0.0,
+        "per_task": {
+          "open_the_middle_drawer_of_the_cabinet_and_then_put_the_cream_cheese_on_the_stove": {
+            "n": 100,
+            "succ": 68,
+            "sr_pct": 68.0,
+            "step1_ever": 93,
+            "step1_pct": 93.0,
+            "s2_given_s1_pct": 73.12
+          },
+          "open_the_top_drawer_and_then_put_the_wine_bottle_on_top_of_the_cabinet": {
+            "n": 100,
+            "succ": 66,
+            "sr_pct": 66.0,
+            "step1_ever": 68,
+            "step1_pct": 68.0,
+            "s2_given_s1_pct": 97.06
+          },
+          "push_the_plate_to_the_front_of_the_stove_and_then_put_the_bowl_on_the_plate": {
+            "n": 100,
+            "succ": 0,
+            "sr_pct": 0.0,
+            "step1_ever": 25,
+            "step1_pct": 25.0,
+            "s2_given_s1_pct": 0.0
+          },
+          "put_the_bowl_on_the_plate_and_then_put_the_cream_cheese_in_the_bowl": {
+            "n": 100,
+            "succ": 1,
+            "sr_pct": 1.0,
+            "step1_ever": 61,
+            "step1_pct": 61.0,
+            "s2_given_s1_pct": 1.64
+          },
+          "put_the_bowl_on_top_of_the_cabinet_and_then_put_the_cream_cheese_on_the_plate": {
+            "n": 100,
+            "succ": 30,
+            "sr_pct": 30.0,
+            "step1_ever": 70,
+            "step1_pct": 70.0,
+            "s2_given_s1_pct": 42.86
+          },
+          "put_the_cream_cheese_on_the_plate_and_then_put_the_bowl_on_the_cream_cheese": {
+            "n": 100,
+            "succ": 61,
+            "sr_pct": 61.0,
+            "step1_ever": 87,
+            "step1_pct": 87.0,
+            "s2_given_s1_pct": 70.11
+          },
+          "put_the_cream_cheese_on_top_of_the_cabinet_and_then_put_the_wine_bottle_in_the_bowl": {
+            "n": 100,
+            "succ": 60,
+            "sr_pct": 60.0,
+            "step1_ever": 89,
+            "step1_pct": 89.0,
+            "s2_given_s1_pct": 67.42
+          },
+          "put_the_wine_bottle_in_front_of_the_stove_and_then_put_the_bowl_on_the_stove": {
+            "n": 100,
+            "succ": 74,
+            "sr_pct": 74.0,
+            "step1_ever": 90,
+            "step1_pct": 90.0,
+            "s2_given_s1_pct": 82.22
+          },
+          "put_the_wine_bottle_on_the_rack_and_then_put_the_bowl_on_top_of_the_cabinet": {
+            "n": 100,
+            "succ": 72,
+            "sr_pct": 72.0,
+            "step1_ever": 84,
+            "step1_pct": 84.0,
+            "s2_given_s1_pct": 85.71
+          },
+          "turn_on_the_stove_and_then_put_the_bowl_on_the_stove": {
+            "n": 100,
+            "succ": 95,
+            "sr_pct": 95.0,
+            "step1_ever": 100,
+            "step1_pct": 100.0,
+            "s2_given_s1_pct": 95.0
+          }
+        }
+      }
+    }
+  },
+  "paired_tests": {
+    "combination": [
+      {
+        "benchmark": "combination",
+        "model_a": "d3_cell_reuse",
+        "model_b": "lam_base",
+        "n": 1000,
+        "a_pct": 44.6,
+        "b_pct": 38.1,
+        "diff_pp": 6.5,
+        "ci95_pp": [
+          3.1,
+          9.9
+        ],
+        "n10": 186,
+        "n01": 121,
+        "mcnemar_p": 0.000247,
+        "bib_diff_pp": -7.67,
+        "bib_p": 0.005152,
+        "nonbib_diff_pp": 12.57,
+        "nonbib_p": 0.0,
+        "bh_fdr_q": 0.000247
+      }
+    ],
+    "chain": [
+      {
+        "benchmark": "chain",
+        "model_a": "d3_cell_reuse",
+        "model_b": "lam_base",
+        "n": 1000,
+        "a_pct": 52.7,
+        "b_pct": 50.2,
+        "diff_pp": 2.5,
+        "ci95_pp": [
+          -1.0,
+          6.1
+        ],
+        "n10": 179,
+        "n01": 154,
+        "mcnemar_p": 0.188365,
+        "bh_fdr_q": 0.188365
+      }
+    ]
+  },
+  "interactions": {},
+  "chain_both_step1": {
+    "d3_cell_reuse_vs_lam_base": {
+      "both_s1": 642,
+      "a_only_s1": 148,
+      "b_only_s1": 125,
+      "neither_s1": 85,
+      "raw_s2_given_s1_a_pct": 63.54,
+      "raw_s2_given_s1_b_pct": 68.71,
+      "raw_s2_given_s1_diff_pp": 5.16,
+      "both_s1_paired": {
+        "n": 642,
+        "a_pct": 68.07,
+        "b_pct": 69.16,
+        "diff_pp": -1.09,
+        "ci95_pp": [
+          -5.14,
+          2.96
+        ],
+        "n10": 89,
+        "n01": 96,
+        "mcnemar_p": 0.659237
+      },
+      "selection_bias_pp": 6.25
+    }
+  },
+  "figures": [
+    "/data2/huangxiangyun/project/icl/exp_d/d13/outputs/figures/fig3_closed_loop_scaling_interaction.png"
+  ],
+  "diagnostics_present": {
+    "multi_domain": false,
+    "libero_repr": false,
+    "d61": false,
+    "d63": false,
+    "phase0e": false,
+    "phase0f": false
+  }
+}
