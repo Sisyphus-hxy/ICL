@@ -1,0 +1,174 @@
+{
+  "config": {
+    "experiment": "d12_phase4_smoke_own_lam0.0015",
+    "variant": "d3_cell_reuse",
+    "benchmark": "combination",
+    "chunk_cache_path": "/data2/huangxiangyun/project/icl/exp_d/d3/outputs/pretrain/d3_cell_reuse/seed42/chunk_cache_32x768.pt",
+    "encoder_ckpt_path": "/data2/huangxiangyun/project/icl/exp_d/d3/outputs/pretrain/d3_cell_reuse/seed42/encoder_ema.pt",
+    "arch_key": "D2_Compact32_d3_cell_reuse",
+    "latent_slots": 32,
+    "reader_dim": 384,
+    "reader_heads": 8,
+    "reader_layers": 4,
+    "cond_proj_dim": 12,
+    "global_cond_dim": 1536,
+    "use_query_in_norm": true,
+    "use_demo_in_norm": true,
+    "demo_alpha_init": 0.1,
+    "use_qk_rmsnorm": true,
+    "frozen_demo_encoder": true,
+    "unet_down_dims": [
+      128,
+      256,
+      512
+    ],
+    "policy_seed": 42,
+    "total_steps": 4000,
+    "val_every_steps": 2000,
+    "batch_size": 256,
+    "teacher_mode": "own_per_cell_op",
+    "lambda_corr": 0.0015,
+    "tau": 0.05,
+    "sup_layers": [
+      1,
+      2,
+      3
+    ],
+    "sup_heads": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "trainable_params": 37539051,
+    "device_name": "NVIDIA RTX 6000D"
+  },
+  "best_step": 4000,
+  "best_eval_idx": 2,
+  "best_val_cross_mse10": 0.03398590534925461,
+  "best_val": {
+    "n_samples": 1024,
+    "alpha_m": 0.1371,
+    "losses": {
+      "action_loss": 0.02648724988102913,
+      "max_w": 0.3539935275912285,
+      "sink_mass": 0.06483641173690557
+    },
+    "ddim": {
+      "cross": {
+        "action10_mse": 0.03398590534925461,
+        "pos_l2": 0.20081736147403717,
+        "grip_sign_acc": 0.9287109375
+      },
+      "self": {
+        "action10_mse": 0.032479219138622284,
+        "pos_l2": 0.19858762621879578,
+        "grip_sign_acc": 0.93243408203125
+      },
+      "wrong_demo": {
+        "action10_mse": 0.06020274758338928,
+        "pos_l2": 0.3395978510379791,
+        "grip_sign_acc": 0.8885498046875
+      },
+      "no_demo": {
+        "action10_mse": 0.21785013377666473,
+        "pos_l2": 0.7509106993675232,
+        "grip_sign_acc": 0.62335205078125
+      }
+    },
+    "wrong_demo_ratio": 1.7714033792749815,
+    "no_demo_ratio": 6.410014137859144
+  },
+  "peak_vram_gib": 13.25,
+  "elapsed_sec": 1424.2,
+  "history": [
+    {
+      "eval_idx": 1,
+      "global_step": 2000,
+      "pass_idx": 30,
+      "elapsed_sec": 721.1,
+      "it_per_sec": 2.82,
+      "peak_vram_gib": 13.11,
+      "train_diff_loss": 0.12410043301340193,
+      "train_corr_kl": 0.7282915876060724,
+      "is_best": true,
+      "val": {
+        "n_samples": 1024,
+        "alpha_m": 0.13174,
+        "losses": {
+          "action_loss": 0.028595952084288,
+          "max_w": 0.3422744497656822,
+          "sink_mass": 0.06320596300065517
+        },
+        "ddim": {
+          "cross": {
+            "action10_mse": 0.04630063846707344,
+            "pos_l2": 0.25748753547668457,
+            "grip_sign_acc": 0.903564453125
+          },
+          "self": {
+            "action10_mse": 0.04615896940231323,
+            "pos_l2": 0.2560308575630188,
+            "grip_sign_acc": 0.90399169921875
+          },
+          "wrong_demo": {
+            "action10_mse": 0.06713098287582397,
+            "pos_l2": 0.37131813168525696,
+            "grip_sign_acc": 0.8731689453125
+          },
+          "no_demo": {
+            "action10_mse": 0.24562911689281464,
+            "pos_l2": 0.7706244587898254,
+            "grip_sign_acc": 0.57366943359375
+          }
+        },
+        "wrong_demo_ratio": 1.4498932433418596,
+        "no_demo_ratio": 5.305091355651457
+      }
+    },
+    {
+      "eval_idx": 2,
+      "global_step": 4000,
+      "pass_idx": 61,
+      "elapsed_sec": 1424.2,
+      "it_per_sec": 2.87,
+      "peak_vram_gib": 13.25,
+      "train_diff_loss": 0.023636922298930586,
+      "train_corr_kl": 0.2940772447660565,
+      "is_best": true,
+      "val": {
+        "n_samples": 1024,
+        "alpha_m": 0.1371,
+        "losses": {
+          "action_loss": 0.02648724988102913,
+          "max_w": 0.3539935275912285,
+          "sink_mass": 0.06483641173690557
+        },
+        "ddim": {
+          "cross": {
+            "action10_mse": 0.03398590534925461,
+            "pos_l2": 0.20081736147403717,
+            "grip_sign_acc": 0.9287109375
+          },
+          "self": {
+            "action10_mse": 0.032479219138622284,
+            "pos_l2": 0.19858762621879578,
+            "grip_sign_acc": 0.93243408203125
+          },
+          "wrong_demo": {
+            "action10_mse": 0.06020274758338928,
+            "pos_l2": 0.3395978510379791,
+            "grip_sign_acc": 0.8885498046875
+          },
+          "no_demo": {
+            "action10_mse": 0.21785013377666473,
+            "pos_l2": 0.7509106993675232,
+            "grip_sign_acc": 0.62335205078125
+          }
+        },
+        "wrong_demo_ratio": 1.7714033792749815,
+        "no_demo_ratio": 6.410014137859144
+      }
+    }
+  ]
+}

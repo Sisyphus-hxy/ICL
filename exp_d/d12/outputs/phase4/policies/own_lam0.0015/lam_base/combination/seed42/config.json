@@ -1,0 +1,44 @@
+{
+  "experiment": "d12_phase4_own_lam0.0015",
+  "variant": "lam_base",
+  "benchmark": "combination",
+  "chunk_cache_path": "/data2/huangxiangyun/project/icl/exp_d/d2/outputs/pretrain/dino32_base/seed42/chunk_cache_32x768.pt",
+  "encoder_ckpt_path": "/data2/huangxiangyun/project/icl/exp_d/d2/outputs/pretrain/dino32_base/seed42/encoder_ema.pt",
+  "arch_key": "D2_Compact32_lam_base",
+  "latent_slots": 32,
+  "reader_dim": 384,
+  "reader_heads": 8,
+  "reader_layers": 4,
+  "cond_proj_dim": 12,
+  "global_cond_dim": 1536,
+  "use_query_in_norm": true,
+  "use_demo_in_norm": true,
+  "demo_alpha_init": 0.1,
+  "use_qk_rmsnorm": true,
+  "frozen_demo_encoder": true,
+  "unet_down_dims": [
+    128,
+    256,
+    512
+  ],
+  "policy_seed": 42,
+  "total_steps": 20000,
+  "val_every_steps": 2000,
+  "batch_size": 256,
+  "teacher_mode": "own_per_cell_op",
+  "lambda_corr": 0.0015,
+  "tau": 0.05,
+  "sup_layers": [
+    1,
+    2,
+    3
+  ],
+  "sup_heads": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "trainable_params": 37539051,
+  "device_name": "NVIDIA RTX 6000D"
+}

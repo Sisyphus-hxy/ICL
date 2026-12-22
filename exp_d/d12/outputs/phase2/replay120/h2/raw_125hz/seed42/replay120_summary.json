@@ -1,0 +1,130 @@
+{
+  "model": "raw_125hz",
+  "label": "Pure DINO 1.25Hz",
+  "exec_horizon": 2,
+  "n_episodes": 120,
+  "sr_pct": 34.17,
+  "csr_official_pct": 39.42,
+  "csr_clean_pct": 41.41,
+  "bib_sr_pct": 16.67,
+  "bib_csr_pct": 16.67,
+  "nonbib_sr_pct": 41.67,
+  "nonbib_csr_pct": 51.47,
+  "counts": {
+    "succ": 41,
+    "wp": 63,
+    "wb": 3,
+    "ng": 13,
+    "grasped": 104
+  },
+  "wp_breakdown_refined": {
+    "wrong_target_approach": {
+      "count": 2,
+      "pct_of_wp": 3.17
+    },
+    "drop_in_transit": {
+      "count": 0,
+      "pct_of_wp": 0.0
+    },
+    "near_goal_offset": {
+      "count": 18,
+      "pct_of_wp": 28.57
+    },
+    "release_or_collision_fail": {
+      "count": 37,
+      "pct_of_wp": 58.73
+    },
+    "timeout_stall": {
+      "count": 6,
+      "pct_of_wp": 9.52
+    },
+    "undetermined": {
+      "count": 0,
+      "pct_of_wp": 0.0
+    }
+  },
+  "local_exec_count": 55,
+  "local_exec_pct_of_wp": 87.3,
+  "local_exec_pct_of_all": 45.83,
+  "wp_fine_reasons": {
+    "clean_lateral_offset_near_goal": 18,
+    "knocked_goal_container": 16,
+    "center_release_rim_perch_or_snag": 8,
+    "still_held_at_timeout": 6,
+    "bounced_or_rolled_off_rim": 6,
+    "bowl_tipped_on_rim": 4,
+    "released_too_high": 3,
+    "far_wrong_target:cookies_1": 1,
+    "far_wrong_target:akita_black_bowl_2": 1
+  },
+  "release_kinematics_grasped": {
+    "n_grasped": 104,
+    "n_released": 76,
+    "d_goal_rel_xy_cm_mean": 6.54,
+    "d_goal_rel_xy_cm_med": 5.35,
+    "z_excess_rel_cm_mean": 6.051,
+    "abs_z_excess_rel_cm_mean": 6.071,
+    "bowl_descent_vz_cms_mean": -4.663,
+    "ee_descent_vz_cms_mean": -5.47
+  },
+  "smoothness_and_jitter": {
+    "boundary_pos3_jump": 0.0733,
+    "intra_pos3_step": 0.0307,
+    "boundary_over_intra_ratio": 2.388,
+    "boundary_all7_jump": 0.1222,
+    "boundary_grip_jump": 0.0545,
+    "grip_flips_total_mean": 8.075,
+    "grip_flips_per_100_steps": 1.7731,
+    "grip_flips_near_release_mean": 1.4583
+  },
+  "compute_overhead": {
+    "mean_steps": 436.8333,
+    "mean_replans": 218.5167,
+    "total_replans": 26222,
+    "mean_ep_wall_sec": 55.3333,
+    "server_diags": {
+      "default": {
+        "benchmark": "combination",
+        "variant": "raw_125hz",
+        "prompt_mode": "default",
+        "checkpoint": "/data2/huangxiangyun/project/icl/exp_d/d5_2/outputs/dense_5hz/policies/base_1_25hz/combination/seed42/best.pt",
+        "encoder_ckpt": "none_pure_dino_1_25hz",
+        "cache_parity_max_diff": 0.0,
+        "total_batches": 4500,
+        "total_requests": 13131,
+        "mean_batch_size": 2.92,
+        "mean_max_w": 0.22683,
+        "mean_sink_mass": 0.02406,
+        "avg_batch_dinov2_ms": 8.593,
+        "avg_batch_policy_ms": 110.583,
+        "avg_batch_total_ms": 119.176,
+        "avg_per_req_total_ms": 40.842,
+        "b1_median_ms": 115.842
+      },
+      "shifted": {
+        "benchmark": "combination",
+        "variant": "raw_125hz",
+        "prompt_mode": "shifted",
+        "checkpoint": "/data2/huangxiangyun/project/icl/exp_d/d5_2/outputs/dense_5hz/policies/base_1_25hz/combination/seed42/best.pt",
+        "encoder_ckpt": "none_pure_dino_1_25hz",
+        "cache_parity_max_diff": 0.0,
+        "total_batches": 3950,
+        "total_requests": 13033,
+        "mean_batch_size": 3.3,
+        "mean_max_w": 0.24004,
+        "mean_sink_mass": 0.02869,
+        "avg_batch_dinov2_ms": 8.76,
+        "avg_batch_policy_ms": 115.385,
+        "avg_batch_total_ms": 124.145,
+        "avg_per_req_total_ms": 37.625,
+        "b1_median_ms": 119.958
+      }
+    }
+  },
+  "parity_vs_s42_full1000": {
+    "matched_n": 120,
+    "orig_subsample_sr_pct": 39.17,
+    "replay_sr_pct": 34.17,
+    "exact_agreement_pct": 68.33
+  }
+}
