@@ -14,15 +14,12 @@
 #   --with-libero-cache    Also sync LIBERO 4x4 patch cache (~59 GB, excludes unused *_cls.npy).
 #                          Use this if the remote does NOT yet have caches/dinov2_reg_b14_s4_p4x4_liberogen.
 #   --with-milestones      Also sync intermediate encoder_ema.pt milestones (~2.0 GB; skips 1.2 GB optimizer ckpts).
-#   --results-only         Sync ONLY completed downstream diagnostics JSONs, policy best.pt/meta,
-#                          and completed eval/ results (~305 MB; skips 1.3 GB d63 model caches & last_ema.pt).
 #   --dry-run              Preview exact files & transfer size without sending anything.
 #   --dest USER@HOST:PATH  Override remote destination.
 #
 # Examples:
 #   bash exp_d/d13/scripts/rsync_d13_to_remote.sh --dry-run
 #   bash exp_d/d13/scripts/rsync_d13_to_remote.sh
-#   bash exp_d/d13/scripts/rsync_d13_to_remote.sh --results-only
 #   bash exp_d/d13/scripts/rsync_d13_to_remote.sh --with-libero-cache
 #   bash exp_d/d13/scripts/rsync_d13_to_remote.sh --d13-only
 
@@ -38,7 +35,6 @@ DEST="${REMOTE_HOST}:${REMOTE_ROOT}"
 D13_ONLY=0
 WITH_LIBERO_CACHE=0
 WITH_MILESTONES=0
-RESULTS_ONLY=0
 DRY_RUN=0
 
 while [[ $# -gt 0 ]]; do
@@ -46,7 +42,6 @@ while [[ $# -gt 0 ]]; do
     --d13-only)          D13_ONLY=1; shift ;;
     --with-libero-cache) WITH_LIBERO_CACHE=1; shift ;;
     --with-milestones)   WITH_MILESTONES=1; shift ;;
-    --results-only)      RESULTS_ONLY=1; shift ;;
     --dry-run|-n)        DRY_RUN=1; shift ;;
     --dest)              DEST="$2"; REMOTE_HOST="${DEST%%:*}"; REMOTE_ROOT="${DEST#*:}"; shift 2 ;;
     -h|--help)
@@ -99,24 +94,6 @@ if [[ "${DRY_RUN}" -eq 1 ]]; then
 else
   echo "=== Syncing D13 necessary files -> ${DEST} ==="
   ssh "${REMOTE_HOST}" "mkdir -p '${REMOTE_ROOT}'"
-fi
-
-if [[ "${RESULTS_ONLY}" -eq 1 ]]; then
-  echo ""
-  echo "[Results-Only] Syncing completed diagnostics JSONs, policy best.pt/meta & eval/ (~305 MB)"
-  RES_PATHS=()
-  for p in exp_d/d13/outputs/diagnostics exp_d/d13/outputs/policies exp_d/d13/outputs/eval; do
-    [[ -d "$p" ]] && RES_PATHS+=("$p")
-  done
-  rsync "${RSYNC_COMMON[@]}" \
-    --exclude='d63/model_*.pt' \
-    --exclude='last_ema.pt' \
-    --exclude='*.sock' \
-    "${RES_PATHS[@]}" \
-    "${DEST}/"
-  echo ""
-  echo "=== DONE (--results-only) ==="
-  exit 0
 fi
 
 # ---------------------------------------------------------------------------
@@ -180,22 +157,6 @@ for p in "${D13_FILES[@]}"; do
   [[ -e "$p" ]] && EXISTING_D13+=("$p")
 done
 rsync "${RSYNC_COMMON[@]}" "${EXISTING_D13[@]}" "${DEST}/"
-
-# Also sync any completed lightweight downstream diagnostics JSONs, policy best.pt/meta & eval/
-RES_PATHS=()
-for p in exp_d/d13/outputs/diagnostics exp_d/d13/outputs/policies exp_d/d13/outputs/eval; do
-  [[ -d "$p" ]] && RES_PATHS+=("$p")
-done
-if [[ "${#RES_PATHS[@]}" -gt 0 ]]; then
-  echo ""
-  echo "[2b/4] Completed downstream diagnostics JSONs, policy best.pt/meta & eval/"
-  rsync "${RSYNC_COMMON[@]}" \
-    --exclude='d63/model_*.pt' \
-    --exclude='last_ema.pt' \
-    --exclude='*.sock' \
-    "${RES_PATHS[@]}" \
-    "${DEST}/"
-fi
 
 # ---------------------------------------------------------------------------
 # 3. Strictly Necessary Historical s42 Baselines, S5 Actions & Diagnostic Metadata (~5.7 GB)
