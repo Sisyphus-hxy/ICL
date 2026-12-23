@@ -1,0 +1,69 @@
+{
+  "anchor_e0_sha256": "7da3f4dfc0de06bb",
+  "anchor_bitwise_equal_to_d3": true,
+  "target_y_rms": 0.7252914905548096,
+  "total_episodes": 4294,
+  "bm_counts": {
+    "combination": 1539,
+    "chain": 2755
+  },
+  "total_chunks": 62583,
+  "total_cells": 2002656,
+  "noreuse_off_vs_on_zctx_bit_exact": true,
+  "parity_vs_d3_on": {
+    "max_abs_diff_fp16": 4.6572265625,
+    "exact_chunks": 0,
+    "exact_chunk_frac": 0.0,
+    "exact_cells": 62563,
+    "exact_cell_frac": 0.03124
+  },
+  "parity_vs_lam_on_arm_b": {
+    "max_abs_diff_fp16": 5.65185546875,
+    "exact_chunks": 28461,
+    "exact_chunk_frac": 0.454772,
+    "exact_cells": 953349,
+    "exact_cell_frac": 0.476042
+  },
+  "online_encoder_parity_10ep": {
+    "max_abs_err_off": 0.0,
+    "max_abs_err_on": 0.0
+  },
+  "noreuse_zop_norm_stats": {
+    "ungated_top8_norm": 17.295,
+    "ungated_bot24_norm": 16.5693,
+    "ungated_bot24_over_top8": 0.958,
+    "gated_top8_norm": 15.6709,
+    "gated_bot24_norm": 0.6363,
+    "gated_bot24_over_top8": 0.0406
+  },
+  "gate_means": {
+    "interior_top8": 0.8998,
+    "interior_bot24": 0.0376,
+    "end_chunk_top8": 0.9891,
+    "end_chunk_bot24": 0.047
+  },
+  "elapsed_sec": 298.6,
+  "full_62583_chunk_mask_agreement_cross_gpu_bf16": {
+    "total_chunks": 62583,
+    "total_cells": 2002656,
+    "vs_d3_on": {
+      "mean_max_cell_diff": 0.001725,
+      "cells_gt_0p01": 862,
+      "cells_gt_0p1": 862,
+      "mask_match_cells": 2001794,
+      "mask_match_cell_pct": 99.95696,
+      "mask_match_chunks": 62152,
+      "mask_match_chunk_pct": 99.3113
+    },
+    "vs_lam_on_arm_b": {
+      "mean_max_cell_diff": 0.002309,
+      "cells_gt_0p01": 869,
+      "cells_gt_0p1": 862,
+      "mask_match_cells": 2001794,
+      "mask_match_cell_pct": 99.95696,
+      "mask_match_chunks": 62152,
+      "mask_match_chunk_pct": 99.3113
+    },
+    "note": "Identical 862 cells (431 rank-8/9 boundary ties, 0.043%) swapped between RTX 6000D (historical D12.1 B/D export) and RTX PRO 6000 Blackwell (D12.2 export) due to bf16 matmul reduction rounding. All remaining 99.957% of cells match identically."
+  }
+}
