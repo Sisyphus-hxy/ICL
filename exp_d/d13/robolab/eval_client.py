@@ -56,6 +56,9 @@ def parse_args():
     p.add_argument("--init-yaw-deg", type=float, default=30.0)
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--seed-base", type=int, default=5000)
+    p.add_argument("--renderer", type=str, default="realtime", choices=("realtime", "pathtracing"))
+    p.add_argument("--pt-spp", type=int, default=2, help="PathTracing spp/totalSpp when --renderer=pathtracing")
+    p.add_argument("--pt-max-bounces", type=int, default=2, help="PathTracing maxBounces when --renderer=pathtracing")
     p.add_argument("--output-dir", type=Path, default=None)
     p.add_argument("--save-sample-video", action="store_true")
     p.add_argument("--overwrite", action="store_true")
@@ -106,8 +109,11 @@ class D13RoboLabWSClient(InferenceClient):
 
     def __init__(self, uri: str, *, open_loop_horizon: int = 12):
         super().__init__()
+        import inspect
+        import websockets.sync.client as _ws_cli
         self.open_loop_horizon = int(open_loop_horizon)
-        self.transport = MsgPackWebSocketTransport(uri, connect_kwargs={"proxy": None}, metadata_timeout=60.0)
+        ckw = {"proxy": None} if "proxy" in inspect.signature(_ws_cli.connect).parameters else {}
+        self.transport = MsgPackWebSocketTransport(uri, connect_kwargs=ckw, metadata_timeout=60.0)
         self.metadata = self.transport.connect()
         print(f"[D13WSClient] Connected to {uri} | metadata={self.metadata}", flush=True)
 
@@ -244,6 +250,7 @@ def main() -> None:
 
     num_envs = max(1, min(int(args_cli.num_envs), 12))  # strictly <= 12!
     H_exec = int(args_cli.exec_horizon)
+    robolab.constants.set_output_dir(str(out_root / "_robolab_tmp"))
     uri = f"ws://{args_cli.host}:{args_cli.port}"
     client = D13RoboLabWSClient(uri, open_loop_horizon=H_exec)
 
@@ -278,7 +285,22 @@ def main() -> None:
                 num_envs=num_envs,
                 use_fabric=True,
                 events=init_events,
+                renderer=args_cli.renderer,
             )
+            if args_cli.renderer == "pathtracing":
+                import carb
+                _cs = carb.settings.get_settings()
+                _cs.set("/rtx/pathtracing/spp", int(args_cli.pt_spp))
+                _cs.set("/rtx/pathtracing/totalSpp", int(args_cli.pt_spp))
+                _cs.set("/rtx/pathtracing/maxBounces", int(args_cli.pt_max_bounces))
+                _cs.set("/rtx/pathtracing/optixDenoiser/enabled", True)
+            # Disable StreamingHDF5 episode export during eval (avoids h5py/Isaac Sim 6.0.1 SIGSEGV
+            # and wasted disk IO; eval_client writes rollout_results.csv / test_summary.json directly).
+            if getattr(env, "recorder_manager", None) is not None:
+                env.recorder_manager.export_episodes = lambda *a, **kw: None
+                for _rm_fn in ("record_pre_step", "record_post_step", "record_pre_reset", "record_post_reset"):
+                    if hasattr(env.recorder_manager, _rm_fn):
+                        setattr(env.recorder_manager, _rm_fn, lambda *a, **kw: None)
 
             task_succ = 0
             task_dfr = 0
@@ -428,7 +450,11 @@ def main() -> None:
                             }
                         )
             finally:
-                end_episode(env)
+                if getattr(env, "recorder_manager", None) is not None and hasattr(env.recorder_manager, "clear"):
+                    try:
+                        env.recorder_manager.clear()
+                    except Exception:
+                        pass
                 env.close()
                 clear_world_cache()
 
