@@ -1,0 +1,1840 @@
+{
+  "elapsed_sec": 113.26,
+  "checks": {
+    "stage1_lam_reuse_anchor_exact_equal": true,
+    "target_y_rms_buffers_exact_equal": true,
+    "step16k_milestone_matches_stage1": true,
+    "all_runs_ema_shadow_matches_saved": true,
+    "all_runs_monotonic_steps": true,
+    "all_runs_no_lr_jumps": true,
+    "zero_real_droid_prompt_overlap_with_d13_train": true,
+    "chunk_cache_parity_ok": true
+  },
+  "stage1_sharing": {
+    "stage1_step": 19819,
+    "num_anchor_tensors": 82,
+    "anchor_max_diff_stage1_vs_lam": 0.0,
+    "anchor_max_diff_stage1_vs_reuse": 0.0,
+    "anchor_max_diff_lam_vs_reuse": 0.0,
+    "anchor_max_diff_stage1_vs_reuse_encoder_ema": 0.0,
+    "target_y_rms_buffers": {
+      "target_y_rms": {
+        "stage1": [
+          0.5707334280014038
+        ],
+        "d13_lam": [
+          0.5707334280014038
+        ],
+        "d13_reuse": [
+          0.5707334280014038
+        ],
+        "exact_equal": true
+      },
+      "target_y_rms_libero": {
+        "stage1": [
+          0.5707334280014038
+        ],
+        "d13_lam": [
+          0.5707334280014038
+        ],
+        "d13_reuse": [
+          0.5707334280014038
+        ],
+        "exact_equal": true
+      },
+      "target_y_rms_droid": {
+        "stage1": [
+          0.6823012232780457
+        ],
+        "d13_lam": [
+          0.6823012232780457
+        ],
+        "d13_reuse": [
+          0.6823012232780457
+        ],
+        "exact_equal": true
+      },
+      "target_y_rms_pooled": {
+        "stage1": [
+          0.6289958357810974
+        ],
+        "d13_lam": [
+          0.6289958357810974
+        ],
+        "d13_reuse": [
+          0.6289958357810974
+        ],
+        "exact_equal": true
+      },
+      "use_per_domain_y_rms": {
+        "stage1": [
+          true
+        ],
+        "d13_lam": [
+          true
+        ],
+        "d13_reuse": [
+          true
+        ],
+        "exact_equal": true
+      }
+    },
+    "step16k_stage1_vs_lam_milestone_max_diff": 0.0,
+    "step16k_config_step": 16000,
+    "d13_lam_16k_config_step": 16000,
+    "stage1_has_anchor_in_encoder_ema": true,
+    "reuse_target_y_rms_in_encoder_ema": 0.5707334280014038,
+    "reuse_target_y_rms_by_domain": {
+      "libero": 0.5707334280014038,
+      "droid": 0.6823012232780457,
+      "pooled": 0.6289958357810974,
+      "use_per_domain": true
+    }
+  },
+  "runs": {
+    "stage1_shared": {
+      "run_name": "stage1_shared",
+      "config_start_step": 0,
+      "config_stop_step": 19819,
+      "config_eff_total_steps": 79273,
+      "config_device_name": "1x NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "ckpt_step": 19819,
+      "ema_optimization_step": 19819,
+      "ema_decay": 0.999,
+      "lr_scheduler_last_epoch": 19819,
+      "optimizer_step_min": 19819,
+      "optimizer_step_max": 19819,
+      "optimizer_num_states": 163,
+      "train_hist_len": 0,
+      "train_hist_first_step": null,
+      "train_hist_last_step": null,
+      "non_monotonic_steps": [],
+      "large_step_gaps": [],
+      "lr_jumps": [],
+      "ema_saved_vs_shadow_max_abs_diff": 0.0,
+      "ema_saved_vs_shadow_mismatched_tensors": 0,
+      "anchor_sha_config": "6b22c7bad65ec171",
+      "anchor_sha_encoder_ema": "6b22c7bad65ec171",
+      "anchor_sha_latest_full": "6b22c7bad65ec171",
+      "target_y_rms_config": {
+        "libero": 0.570733,
+        "droid": 0.682301
+      },
+      "droid_train_ids_sha256": "1588bc2220ec70ed",
+      "milestones": [
+        "step_016000",
+        "step_019818",
+        "step_019819"
+      ],
+      "convergence": {
+        "converged": false,
+        "metric_key": "lam_val_loss",
+        "prev_step": 16000,
+        "prev_val": -2.88031,
+        "last_step": 19819,
+        "last_val": -2.85308,
+        "tail_delta": 0.02723,
+        "gain_threshold": 0.008,
+        "recommended_extra_steps": 4955
+      },
+      "exposure": {
+        "steps": {
+          "libero": 9910,
+          "droid": 9909
+        },
+        "clips": {
+          "libero": 2536960,
+          "droid": 2536704,
+          "chain": 1744160,
+          "combination": 792800
+        }
+      },
+      "metrics_keys": [
+        "config",
+        "peak_vram_gib",
+        "elapsed_sec",
+        "exposure_final",
+        "coverage",
+        "convergence",
+        "grad_audit_history",
+        "history"
+      ],
+      "sample_train_keys": [],
+      "last_train_entry": {},
+      "val_curve": [],
+      "train_curve": []
+    },
+    "d13_lam": {
+      "run_name": "d13_lam",
+      "config_start_step": 21819,
+      "config_stop_step": 79273,
+      "config_eff_total_steps": 79273,
+      "config_device_name": "1x NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "ckpt_step": 79273,
+      "ema_optimization_step": 79273,
+      "ema_decay": 0.999,
+      "lr_scheduler_last_epoch": 79273,
+      "optimizer_step_min": 79273,
+      "optimizer_step_max": 79273,
+      "optimizer_num_states": 163,
+      "train_hist_len": 0,
+      "train_hist_first_step": null,
+      "train_hist_last_step": null,
+      "non_monotonic_steps": [],
+      "large_step_gaps": [],
+      "lr_jumps": [],
+      "ema_saved_vs_shadow_max_abs_diff": 0.0,
+      "ema_saved_vs_shadow_mismatched_tensors": 0,
+      "anchor_sha_config": "6b22c7bad65ec171",
+      "anchor_sha_encoder_ema": "6b22c7bad65ec171",
+      "anchor_sha_latest_full": "6b22c7bad65ec171",
+      "target_y_rms_config": {
+        "libero": 0.570733,
+        "droid": 0.682301
+      },
+      "droid_train_ids_sha256": "1588bc2220ec70ed",
+      "milestones": [
+        "step_016000",
+        "step_039636",
+        "step_039638",
+        "step_059455",
+        "step_079273"
+      ],
+      "convergence": {
+        "converged": false,
+        "metric_key": "lam_val_loss",
+        "prev_step": 59455,
+        "prev_val": -2.32146,
+        "last_step": 79273,
+        "last_val": -2.03888,
+        "tail_delta": 0.28258,
+        "gain_threshold": 0.008,
+        "recommended_extra_steps": 19819
+      },
+      "exposure": {
+        "steps": {
+          "libero": 39637,
+          "droid": 39636
+        },
+        "clips": {
+          "libero": 10147072,
+          "droid": 10146816,
+          "chain": 6976112,
+          "combination": 3170960
+        }
+      },
+      "metrics_keys": [
+        "config",
+        "peak_vram_gib",
+        "elapsed_sec",
+        "exposure_final",
+        "coverage",
+        "convergence",
+        "grad_audit_history",
+        "history",
+        "export_info"
+      ],
+      "sample_train_keys": [],
+      "last_train_entry": {},
+      "val_curve": [],
+      "train_curve": []
+    },
+    "d13_reuse": {
+      "run_name": "d13_reuse",
+      "config_start_step": 21819,
+      "config_stop_step": 79273,
+      "config_eff_total_steps": 79273,
+      "config_device_name": "1x NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "ckpt_step": 79273,
+      "ema_optimization_step": 79273,
+      "ema_decay": 0.999,
+      "lr_scheduler_last_epoch": 79273,
+      "optimizer_step_min": 59454,
+      "optimizer_step_max": 79273,
+      "optimizer_num_states": 202,
+      "train_hist_len": 0,
+      "train_hist_first_step": null,
+      "train_hist_last_step": null,
+      "non_monotonic_steps": [],
+      "large_step_gaps": [],
+      "lr_jumps": [],
+      "ema_saved_vs_shadow_max_abs_diff": 0.0,
+      "ema_saved_vs_shadow_mismatched_tensors": 0,
+      "anchor_sha_config": "6b22c7bad65ec171",
+      "anchor_sha_encoder_ema": "6b22c7bad65ec171",
+      "anchor_sha_latest_full": "6b22c7bad65ec171",
+      "target_y_rms_config": {
+        "libero": 0.570733,
+        "droid": 0.682301
+      },
+      "droid_train_ids_sha256": "1588bc2220ec70ed",
+      "milestones": [
+        "step_039636",
+        "step_039638",
+        "step_059455",
+        "step_079273"
+      ],
+      "convergence": {
+        "converged": true,
+        "metric_key": "mean_reuse_soft_r2",
+        "prev_step": 59455,
+        "prev_val": 0.3613,
+        "last_step": 79273,
+        "last_val": 0.366,
+        "tail_delta": 0.0047,
+        "gain_threshold": 0.008,
+        "recommended_extra_steps": 0
+      },
+      "exposure": {
+        "steps": {
+          "libero": 39637,
+          "droid": 39636
+        },
+        "clips": {
+          "libero": 10147072,
+          "droid": 10146816,
+          "chain": 6976112,
+          "combination": 3170960
+        }
+      },
+      "metrics_keys": [
+        "config",
+        "peak_vram_gib",
+        "elapsed_sec",
+        "exposure_final",
+        "coverage",
+        "convergence",
+        "grad_audit_history",
+        "history",
+        "export_info"
+      ],
+      "sample_train_keys": [],
+      "last_train_entry": {},
+      "val_curve": [],
+      "train_curve": []
+    }
+  },
+  "chunk_cache_parity": {
+    "d3_cell_reuse": {
+      "encoder_ckpt": "/data2/huangxiangyun/project/icl/exp_d/d3/outputs/pretrain/d3_cell_reuse/seed42/encoder_ema.pt",
+      "chunk_cache": "/data2/huangxiangyun/project/icl/exp_d/d3/outputs/pretrain/d3_cell_reuse/seed42/chunk_cache_32x768.pt",
+      "active_cell_reuse_in_cfg": true,
+      "has_anchor_in_ema": true,
+      "target_y_rms": 0.7252914905548096,
+      "checked_eps": 6,
+      "max_abs_diff": 0.014043,
+      "max_rel_l2_diff": 0.003292,
+      "min_chunk_cosine": 0.999994
+    },
+    "d13_lam": {
+      "encoder_ckpt": "/data2/huangxiangyun/project/icl/exp_d/d13/outputs/pretrain/d13_lam/seed42/encoder_ema.pt",
+      "chunk_cache": "/data2/huangxiangyun/project/icl/exp_d/d13/outputs/pretrain/d13_lam/seed42/chunk_cache_32x768.pt",
+      "active_cell_reuse_in_cfg": false,
+      "has_anchor_in_ema": false,
+      "target_y_rms": 0.5707334280014038,
+      "checked_eps": 6,
+      "max_abs_diff": 0.001953,
+      "max_rel_l2_diff": 0.000214,
+      "min_chunk_cosine": 0.999999
+    },
+    "d13_reuse": {
+      "encoder_ckpt": "/data2/huangxiangyun/project/icl/exp_d/d13/outputs/pretrain/d13_reuse/seed42/encoder_ema.pt",
+      "chunk_cache": "/data2/huangxiangyun/project/icl/exp_d/d13/outputs/pretrain/d13_reuse/seed42/chunk_cache_32x768.pt",
+      "active_cell_reuse_in_cfg": true,
+      "has_anchor_in_ema": true,
+      "target_y_rms": 0.5707334280014038,
+      "checked_eps": 6,
+      "max_abs_diff": 0.001902,
+      "max_rel_l2_diff": 0.000207,
+      "min_chunk_cosine": 1.0
+    }
+  },
+  "robolab_audit": {
+    "robolab_policy_configs": {
+      "raw_125hz": {
+        "model": "raw_125hz",
+        "seed": 42,
+        "total_steps": 20000,
+        "batch_size": 256,
+        "lr": 0.00015,
+        "trainable_params": 38472425,
+        "action_dim": 8,
+        "proprio_dim": 8,
+        "action_horizon": 16,
+        "tasks": [
+          "FoodPacking1BoxesTask",
+          "FoodPacking1CansTask",
+          "FruitsOnionTask",
+          "FruitsOnionToPlateTask",
+          "LargerObjectRaisinBoxInBinTask",
+          "MustardInLeftBinTask",
+          "MustardInRightBinTask",
+          "RubiksCubeTask",
+          "SauceBottlesCrateTask",
+          "SmallerObjectButterInBinTask"
+        ],
+        "p4x4_bank": "/data4/buaahuangxiangyun/project/icl/exp_d/d13/robolab/outputs/chunk_caches/robolab_p4x4_s3_bank.pt",
+        "chunk_cache": "/data4/buaahuangxiangyun/project/icl/exp_d/d13/robolab/outputs/chunk_caches/raw_125hz_s42_chunks_32x768.pt"
+      },
+      "lam_base": {
+        "model": "lam_base",
+        "seed": 42,
+        "total_steps": 20000,
+        "batch_size": 256,
+        "lr": 0.00015,
+        "trainable_params": 38472425,
+        "action_dim": 8,
+        "proprio_dim": 8,
+        "action_horizon": 16,
+        "tasks": [
+          "FoodPacking1BoxesTask",
+          "FoodPacking1CansTask",
+          "FruitsOnionTask",
+          "FruitsOnionToPlateTask",
+          "LargerObjectRaisinBoxInBinTask",
+          "MustardInLeftBinTask",
+          "MustardInRightBinTask",
+          "RubiksCubeTask",
+          "SauceBottlesCrateTask",
+          "SmallerObjectButterInBinTask"
+        ],
+        "p4x4_bank": "/data4/buaahuangxiangyun/project/icl/exp_d/d13/robolab/outputs/chunk_caches/robolab_p4x4_s3_bank.pt",
+        "chunk_cache": "/data4/buaahuangxiangyun/project/icl/exp_d/d13/robolab/outputs/chunk_caches/lam_base_s42_chunks_32x768.pt"
+      },
+      "d3_cell_reuse": {
+        "model": "d3_cell_reuse",
+        "seed": 42,
+        "total_steps": 20000,
+        "batch_size": 256,
+        "lr": 0.00015,
+        "trainable_params": 38472425,
+        "action_dim": 8,
+        "proprio_dim": 8,
+        "action_horizon": 16,
+        "tasks": [
+          "FoodPacking1BoxesTask",
+          "FoodPacking1CansTask",
+          "FruitsOnionTask",
+          "FruitsOnionToPlateTask",
+          "LargerObjectRaisinBoxInBinTask",
+          "MustardInLeftBinTask",
+          "MustardInRightBinTask",
+          "RubiksCubeTask",
+          "SauceBottlesCrateTask",
+          "SmallerObjectButterInBinTask"
+        ],
+        "p4x4_bank": "/data4/buaahuangxiangyun/project/icl/exp_d/d13/robolab/outputs/chunk_caches/robolab_p4x4_s3_bank.pt",
+        "chunk_cache": "/data4/buaahuangxiangyun/project/icl/exp_d/d13/robolab/outputs/chunk_caches/d3_cell_reuse_s42_chunks_32x768.pt"
+      },
+      "d13_lam": {
+        "model": "d13_lam",
+        "seed": 42,
+        "total_steps": 20000,
+        "batch_size": 256,
+        "lr": 0.00015,
+        "trainable_params": 38472425,
+        "action_dim": 8,
+        "proprio_dim": 8,
+        "action_horizon": 16,
+        "tasks": [
+          "FoodPacking1BoxesTask",
+          "FoodPacking1CansTask",
+          "FruitsOnionTask",
+          "FruitsOnionToPlateTask",
+          "LargerObjectRaisinBoxInBinTask",
+          "MustardInLeftBinTask",
+          "MustardInRightBinTask",
+          "RubiksCubeTask",
+          "SauceBottlesCrateTask",
+          "SmallerObjectButterInBinTask"
+        ],
+        "p4x4_bank": "/data4/buaahuangxiangyun/project/icl/exp_d/d13/robolab/outputs/chunk_caches/robolab_p4x4_s3_bank.pt",
+        "chunk_cache": "/data4/buaahuangxiangyun/project/icl/exp_d/d13/robolab/outputs/chunk_caches/d13_lam_s42_chunks_32x768.pt"
+      },
+      "d13_reuse": {
+        "model": "d13_reuse",
+        "seed": 42,
+        "total_steps": 20000,
+        "batch_size": 256,
+        "lr": 0.00015,
+        "trainable_params": 38472425,
+        "action_dim": 8,
+        "proprio_dim": 8,
+        "action_horizon": 16,
+        "tasks": [
+          "FoodPacking1BoxesTask",
+          "FoodPacking1CansTask",
+          "FruitsOnionTask",
+          "FruitsOnionToPlateTask",
+          "LargerObjectRaisinBoxInBinTask",
+          "MustardInLeftBinTask",
+          "MustardInRightBinTask",
+          "RubiksCubeTask",
+          "SauceBottlesCrateTask",
+          "SmallerObjectButterInBinTask"
+        ],
+        "p4x4_bank": "/data4/buaahuangxiangyun/project/icl/exp_d/d13/robolab/outputs/chunk_caches/robolab_p4x4_s3_bank.pt",
+        "chunk_cache": "/data4/buaahuangxiangyun/project/icl/exp_d/d13/robolab/outputs/chunk_caches/d13_reuse_s42_chunks_32x768.pt"
+      }
+    },
+    "robolab_eval_consistency": {
+      "raw_125hz": {
+        "default": {
+          "dfr_pct": 75.42,
+          "seed": 42
+        },
+        "shifted": {
+          "dfr_pct": 27.5,
+          "seed": 42
+        },
+        "counterfactual": {
+          "dfr_pct": 23.44,
+          "seed": 42
+        },
+        "no_demo": {
+          "dfr_pct": 0.0,
+          "seed": 42
+        },
+        "real_demo": {
+          "dfr_pct": 13.75,
+          "seed": 42
+        }
+      },
+      "lam_base": {
+        "default": {
+          "dfr_pct": 73.75,
+          "seed": 42
+        },
+        "shifted": {
+          "dfr_pct": 29.17,
+          "seed": 42
+        },
+        "counterfactual": {
+          "dfr_pct": 26.04,
+          "seed": 42
+        },
+        "no_demo": {
+          "dfr_pct": 0.0,
+          "seed": 42
+        },
+        "real_demo": {
+          "dfr_pct": 15.0,
+          "seed": 42
+        }
+      },
+      "d3_cell_reuse": {
+        "default": {
+          "dfr_pct": 76.67,
+          "seed": 42
+        },
+        "shifted": {
+          "dfr_pct": 25.83,
+          "seed": 42
+        },
+        "counterfactual": {
+          "dfr_pct": 24.48,
+          "seed": 42
+        },
+        "no_demo": {
+          "dfr_pct": 0.0,
+          "seed": 42
+        },
+        "real_demo": {
+          "dfr_pct": 15.62,
+          "seed": 42
+        }
+      },
+      "d13_lam": {
+        "default": {
+          "dfr_pct": 75.83,
+          "seed": 42
+        },
+        "shifted": {
+          "dfr_pct": 24.17,
+          "seed": 42
+        },
+        "counterfactual": {
+          "dfr_pct": 21.88,
+          "seed": 42
+        },
+        "no_demo": {
+          "dfr_pct": 0.0,
+          "seed": 42
+        },
+        "real_demo": {
+          "dfr_pct": 14.38,
+          "seed": 42
+        }
+      },
+      "d13_reuse": {
+        "default": {
+          "dfr_pct": 65.42,
+          "seed": 42
+        },
+        "shifted": {
+          "dfr_pct": 21.25,
+          "seed": 42
+        },
+        "counterfactual": {
+          "dfr_pct": 20.31,
+          "seed": 42
+        },
+        "no_demo": {
+          "dfr_pct": 0.0,
+          "seed": 42
+        },
+        "real_demo": {
+          "dfr_pct": 18.75,
+          "seed": 42
+        }
+      }
+    },
+    "robolab_dataset_manifest_summary": {
+      "num_tasks": 10,
+      "tasks": [
+        "FoodPacking1BoxesTask",
+        "FoodPacking1CansTask",
+        "FruitsOnionTask",
+        "FruitsOnionToPlateTask",
+        "LargerObjectRaisinBoxInBinTask",
+        "MustardInLeftBinTask",
+        "MustardInRightBinTask",
+        "RubiksCubeTask",
+        "SauceBottlesCrateTask",
+        "SmallerObjectButterInBinTask"
+      ],
+      "split_counts": {
+        "train": 300,
+        "val": 90,
+        "test_prompt": 110
+      },
+      "stride_5hz": 3
+    },
+    "real_droid_prompt_overlap": {
+      "total_task_prompt_slots": 50,
+      "unique_physical_ep_ids": 36,
+      "in_d13_train_30k_slots": 0,
+      "in_d13_train_30k_unique": 0,
+      "in_d13_val_1500_slots": 0,
+      "in_d13_test_1500_slots": 0,
+      "outside_33k_pool_slots": 50,
+      "heldout_flag_mismatches": 0,
+      "per_prompt": [
+        {
+          "task": "FoodPacking1BoxesTask",
+          "ep_id": 9196,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 20.0,
+          "task_text": "Put the napkin box on the cabinet on the right"
+        },
+        {
+          "task": "FoodPacking1BoxesTask",
+          "ep_id": 36039,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 20.0,
+          "task_text": "Put the bottle at the left of the box in the top cabinet"
+        },
+        {
+          "task": "FoodPacking1BoxesTask",
+          "ep_id": 43897,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 20.0,
+          "task_text": "Put the box in the black bin"
+        },
+        {
+          "task": "FoodPacking1BoxesTask",
+          "ep_id": 45610,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 20.0,
+          "task_text": "Put the tissue box on the left side of the bin"
+        },
+        {
+          "task": "FoodPacking1BoxesTask",
+          "ep_id": 65339,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 20.0,
+          "task_text": "Pick up the white box on the cabinet and put it in an upright position"
+        },
+        {
+          "task": "FoodPacking1CansTask",
+          "ep_id": 4190,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 20.0,
+          "task_text": "Put the cola can inside the open cabinet"
+        },
+        {
+          "task": "FoodPacking1CansTask",
+          "ep_id": 5261,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 20.0,
+          "task_text": "Put the can in the top cabinet"
+        },
+        {
+          "task": "FoodPacking1CansTask",
+          "ep_id": 7244,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 20.0,
+          "task_text": "Put the white spray can on the upper cabinet."
+        },
+        {
+          "task": "FoodPacking1CansTask",
+          "ep_id": 12505,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 20.0,
+          "task_text": "Put the red can inside the cabinet"
+        },
+        {
+          "task": "FoodPacking1CansTask",
+          "ep_id": 13527,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 20.0,
+          "task_text": "Put the green can inside the cabinet"
+        },
+        {
+          "task": "FruitsOnionTask",
+          "ep_id": 53473,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 8.0,
+          "task_text": "Put the onion in the vegetable drawer"
+        },
+        {
+          "task": "FruitsOnionTask",
+          "ep_id": 1,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 7.0,
+          "task_text": "Put the blue block in the green bowl"
+        },
+        {
+          "task": "FruitsOnionTask",
+          "ep_id": 10,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 7.0,
+          "task_text": "Put the purple plush toy in the white bowl."
+        },
+        {
+          "task": "FruitsOnionTask",
+          "ep_id": 14,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 7.0,
+          "task_text": "Put the towel in the bowl"
+        },
+        {
+          "task": "FruitsOnionTask",
+          "ep_id": 25,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 7.0,
+          "task_text": "Pick the pen on the table and put it in the bowl"
+        },
+        {
+          "task": "FruitsOnionToPlateTask",
+          "ep_id": 53473,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 8.0,
+          "task_text": "Put the onion in the vegetable drawer"
+        },
+        {
+          "task": "FruitsOnionToPlateTask",
+          "ep_id": 302,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 7.0,
+          "task_text": "Put the white plate in the oven"
+        },
+        {
+          "task": "FruitsOnionToPlateTask",
+          "ep_id": 421,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 7.0,
+          "task_text": "Put the plate on top of the bowl"
+        },
+        {
+          "task": "FruitsOnionToPlateTask",
+          "ep_id": 616,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 7.0,
+          "task_text": "Put the plastic plates on the white cloth"
+        },
+        {
+          "task": "FruitsOnionToPlateTask",
+          "ep_id": 632,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 7.0,
+          "task_text": "Put the left plate on the right plate"
+        },
+        {
+          "task": "LargerObjectRaisinBoxInBinTask",
+          "ep_id": 9196,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 20.0,
+          "task_text": "Put the napkin box on the cabinet on the right"
+        },
+        {
+          "task": "LargerObjectRaisinBoxInBinTask",
+          "ep_id": 36039,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 20.0,
+          "task_text": "Put the bottle at the left of the box in the top cabinet"
+        },
+        {
+          "task": "LargerObjectRaisinBoxInBinTask",
+          "ep_id": 43897,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 20.0,
+          "task_text": "Put the box in the black bin"
+        },
+        {
+          "task": "LargerObjectRaisinBoxInBinTask",
+          "ep_id": 45610,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 20.0,
+          "task_text": "Put the tissue box on the left side of the bin"
+        },
+        {
+          "task": "LargerObjectRaisinBoxInBinTask",
+          "ep_id": 65339,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 20.0,
+          "task_text": "Pick up the white box on the cabinet and put it in an upright position"
+        },
+        {
+          "task": "MustardInLeftBinTask",
+          "ep_id": 36039,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 9.0,
+          "task_text": "Put the bottle at the left of the box in the top cabinet"
+        },
+        {
+          "task": "MustardInLeftBinTask",
+          "ep_id": 16332,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 8.5,
+          "task_text": "Open the left cabinet door then take out the bottle at the left and put it on the counter top"
+        },
+        {
+          "task": "MustardInLeftBinTask",
+          "ep_id": 895,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 8.0,
+          "task_text": "Pick the bottle and put it on the left on the table"
+        },
+        {
+          "task": "MustardInLeftBinTask",
+          "ep_id": 959,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 8.0,
+          "task_text": "Pick up the bottle and put it on the left of the counter"
+        },
+        {
+          "task": "MustardInLeftBinTask",
+          "ep_id": 3480,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 8.0,
+          "task_text": "Take the brown bottle and put it in the top cabinet"
+        },
+        {
+          "task": "MustardInRightBinTask",
+          "ep_id": 24461,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 9.0,
+          "task_text": "Pick up the open water bottle on the right and put it in the bin"
+        },
+        {
+          "task": "MustardInRightBinTask",
+          "ep_id": 68714,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 9.0,
+          "task_text": "Pick up the water bottle on the right and put it in the bin then close the bin."
+        },
+        {
+          "task": "MustardInRightBinTask",
+          "ep_id": 546,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 8.0,
+          "task_text": "Put the soap bottle upright"
+        },
+        {
+          "task": "MustardInRightBinTask",
+          "ep_id": 1002,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 8.0,
+          "task_text": "Put the spice bottle upright on the towel"
+        },
+        {
+          "task": "MustardInRightBinTask",
+          "ep_id": 1350,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 8.0,
+          "task_text": "Put the blue bottle inside the plastic container on the right"
+        },
+        {
+          "task": "RubiksCubeTask",
+          "ep_id": 22439,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 20.0,
+          "task_text": "Put the triangular cube on the table on top of the cylindrical block"
+        },
+        {
+          "task": "RubiksCubeTask",
+          "ep_id": 23794,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 20.0,
+          "task_text": "Put the rubik's cube on the top of the yellow block"
+        },
+        {
+          "task": "RubiksCubeTask",
+          "ep_id": 28147,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 20.0,
+          "task_text": "Put the cube on the smaller rectangular block"
+        },
+        {
+          "task": "RubiksCubeTask",
+          "ep_id": 37886,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 20.0,
+          "task_text": "Pick up the yellow cube from on top of the green cylindrical block and put it on the table"
+        },
+        {
+          "task": "RubiksCubeTask",
+          "ep_id": 40030,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 20.0,
+          "task_text": "Put the grey cube on top of the stacked blocks"
+        },
+        {
+          "task": "SauceBottlesCrateTask",
+          "ep_id": 3480,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 20.0,
+          "task_text": "Take the brown bottle and put it in the top cabinet"
+        },
+        {
+          "task": "SauceBottlesCrateTask",
+          "ep_id": 17357,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 20.0,
+          "task_text": "Put the green bottle in the black bin"
+        },
+        {
+          "task": "SauceBottlesCrateTask",
+          "ep_id": 18149,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 20.0,
+          "task_text": "Put the empty clear bottle on the TV cabinet."
+        },
+        {
+          "task": "SauceBottlesCrateTask",
+          "ep_id": 22043,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 20.0,
+          "task_text": "Pick up the bottle and put it in the cabinet"
+        },
+        {
+          "task": "SauceBottlesCrateTask",
+          "ep_id": 24461,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 20.0,
+          "task_text": "Pick up the open water bottle on the right and put it in the bin"
+        },
+        {
+          "task": "SmallerObjectButterInBinTask",
+          "ep_id": 9196,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 20.0,
+          "task_text": "Put the napkin box on the cabinet on the right"
+        },
+        {
+          "task": "SmallerObjectButterInBinTask",
+          "ep_id": 36039,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 20.0,
+          "task_text": "Put the bottle at the left of the box in the top cabinet"
+        },
+        {
+          "task": "SmallerObjectButterInBinTask",
+          "ep_id": 43897,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 20.0,
+          "task_text": "Put the box in the black bin"
+        },
+        {
+          "task": "SmallerObjectButterInBinTask",
+          "ep_id": 45610,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 20.0,
+          "task_text": "Put the tissue box on the left side of the bin"
+        },
+        {
+          "task": "SmallerObjectButterInBinTask",
+          "ep_id": 65339,
+          "in_d13_train_30k": false,
+          "in_d13_val_1500": false,
+          "in_d13_test_1500": false,
+          "outside_33k_pool": true,
+          "claimed_heldout_flag": true,
+          "score": 20.0,
+          "task_text": "Pick up the white box on the cabinet and put it in an upright position"
+        }
+      ]
+    }
+  },
+  "downstream_libero_audit": {
+    "d13_lam": {
+      "combination": {
+        "experiment": "d2_d13_lam",
+        "variant": "d13_lam",
+        "benchmark": "combination",
+        "chunk_cache_path": "/data4/buaahuangxiangyun/project/icl/exp_d/d13/outputs/pretrain/d13_lam/seed42/chunk_cache_32x768.pt",
+        "encoder_ckpt_path": "/data4/buaahuangxiangyun/project/icl/exp_d/d13/outputs/pretrain/d13_lam/seed42/encoder_ema.pt",
+        "arch_key": "D2_Compact32_d13_lam",
+        "latent_slots": 32,
+        "reader_dim": 384,
+        "reader_heads": 8,
+        "reader_layers": 4,
+        "cond_proj_dim": 12,
+        "global_cond_dim": 1536,
+        "use_query_in_norm": true,
+        "use_demo_in_norm": true,
+        "demo_alpha_init": 0.1,
+        "use_qk_rmsnorm": true,
+        "frozen_demo_encoder": true,
+        "factorized_chunk_pos_emb": true,
+        "unbound_query_pos_emb": true,
+        "pure_diff_loss_only": true,
+        "unet_down_dims": [
+          128,
+          256,
+          512
+        ],
+        "policy_seed": 42,
+        "action_budget_pct": 5,
+        "temporal_stride": 4,
+        "num_train_episodes": 369,
+        "num_train_starts_s4": 16852,
+        "num_val_episodes": 670,
+        "num_val_starts": 29637,
+        "total_steps": 20000,
+        "val_every_steps": 2000,
+        "batch_size": 256,
+        "lr": 0.00015,
+        "min_lr": 1e-05,
+        "warmup_steps": 500,
+        "betas": [
+          0.9,
+          0.95
+        ],
+        "weight_decay": 0.01,
+        "grad_clip": 1.0,
+        "ema_decay": 0.999,
+        "self_ratio": 0.025,
+        "dropout": 0.1,
+        "trainable_params": 37539051,
+        "parameter_summary": {
+          "query_and_slot_pos_emb": 39936,
+          "demo_pos_emb": 0,
+          "pos_embeddings": 39936,
+          "prompt_pooler": 0,
+          "reader_in_proj": 593665,
+          "reference_reader": 9512064,
+          "visual_skip_cond": 56928,
+          "action_decoder": 27336458,
+          "total_trainable": 37539051
+        },
+        "parity_gate": {
+          "skipped": true
+        },
+        "device_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+      },
+      "combination_eval_default_keys": [
+        "benchmark",
+        "cell",
+        "seed",
+        "checkpoint",
+        "prompt_mode",
+        "trials",
+        "successes",
+        "success_rate",
+        "macro_task_sr",
+        "mean_max_w",
+        "failure_types",
+        "by_category",
+        "per_task",
+        "wall_seconds"
+      ],
+      "chain": {
+        "experiment": "d2_d13_lam",
+        "variant": "d13_lam",
+        "benchmark": "chain",
+        "chunk_cache_path": "/data4/buaahuangxiangyun/project/icl/exp_d/d13/outputs/pretrain/d13_lam/seed42/chunk_cache_32x768.pt",
+        "encoder_ckpt_path": "/data4/buaahuangxiangyun/project/icl/exp_d/d13/outputs/pretrain/d13_lam/seed42/encoder_ema.pt",
+        "arch_key": "D2_Compact32_d13_lam",
+        "latent_slots": 32,
+        "reader_dim": 384,
+        "reader_heads": 8,
+        "reader_layers": 4,
+        "cond_proj_dim": 12,
+        "global_cond_dim": 1536,
+        "use_query_in_norm": true,
+        "use_demo_in_norm": true,
+        "demo_alpha_init": 0.1,
+        "use_qk_rmsnorm": true,
+        "frozen_demo_encoder": true,
+        "factorized_chunk_pos_emb": true,
+        "unbound_query_pos_emb": true,
+        "pure_diff_loss_only": true,
+        "unet_down_dims": [
+          128,
+          256,
+          512
+        ],
+        "policy_seed": 42,
+        "action_budget_pct": 5,
+        "temporal_stride": 4,
+        "num_train_episodes": 700,
+        "num_train_starts_s4": 40766,
+        "num_val_episodes": 1555,
+        "num_val_starts": 90827,
+        "total_steps": 32178,
+        "val_every_steps": 2681,
+        "batch_size": 256,
+        "lr": 0.00015,
+        "min_lr": 1e-05,
+        "warmup_steps": 500,
+        "betas": [
+          0.9,
+          0.95
+        ],
+        "weight_decay": 0.01,
+        "grad_clip": 1.0,
+        "ema_decay": 0.999,
+        "self_ratio": 0.025,
+        "dropout": 0.1,
+        "trainable_params": 37539051,
+        "parameter_summary": {
+          "query_and_slot_pos_emb": 39936,
+          "demo_pos_emb": 0,
+          "pos_embeddings": 39936,
+          "prompt_pooler": 0,
+          "reader_in_proj": 593665,
+          "reference_reader": 9512064,
+          "visual_skip_cond": 56928,
+          "action_decoder": 27336458,
+          "total_trainable": 37539051
+        },
+        "parity_gate": {
+          "skipped": true
+        },
+        "device_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+      },
+      "chain_eval_default_keys": [
+        "arch_key",
+        "model_key",
+        "seed",
+        "checkpoint",
+        "split",
+        "prompt_mode",
+        "trials",
+        "successes",
+        "success_rate",
+        "demo_following_successes",
+        "demo_following_rate",
+        "orig_task_successes",
+        "orig_task_rate",
+        "step1_ever_rate",
+        "step1_final_rate",
+        "mean_max_w",
+        "failure_types",
+        "wall_seconds",
+        "per_task"
+      ]
+    },
+    "d13_reuse": {
+      "combination": {
+        "experiment": "d2_d13_reuse",
+        "variant": "d13_reuse",
+        "benchmark": "combination",
+        "chunk_cache_path": "/data2/huangxiangyun/project/icl/exp_d/d13/outputs/pretrain/d13_reuse/seed42/chunk_cache_32x768.pt",
+        "encoder_ckpt_path": "/data2/huangxiangyun/project/icl/exp_d/d13/outputs/pretrain/d13_reuse/seed42/encoder_ema.pt",
+        "arch_key": "D2_Compact32_d13_reuse",
+        "latent_slots": 32,
+        "reader_dim": 384,
+        "reader_heads": 8,
+        "reader_layers": 4,
+        "cond_proj_dim": 12,
+        "global_cond_dim": 1536,
+        "use_query_in_norm": true,
+        "use_demo_in_norm": true,
+        "demo_alpha_init": 0.1,
+        "use_qk_rmsnorm": true,
+        "frozen_demo_encoder": true,
+        "factorized_chunk_pos_emb": true,
+        "unbound_query_pos_emb": true,
+        "pure_diff_loss_only": true,
+        "unet_down_dims": [
+          128,
+          256,
+          512
+        ],
+        "policy_seed": 42,
+        "action_budget_pct": 5,
+        "temporal_stride": 4,
+        "num_train_episodes": 369,
+        "num_train_starts_s4": 16852,
+        "num_val_episodes": 670,
+        "num_val_starts": 29637,
+        "total_steps": 20000,
+        "val_every_steps": 2000,
+        "batch_size": 256,
+        "lr": 0.00015,
+        "min_lr": 1e-05,
+        "warmup_steps": 500,
+        "betas": [
+          0.9,
+          0.95
+        ],
+        "weight_decay": 0.01,
+        "grad_clip": 1.0,
+        "ema_decay": 0.999,
+        "self_ratio": 0.025,
+        "dropout": 0.1,
+        "trainable_params": 37539051,
+        "parameter_summary": {
+          "query_and_slot_pos_emb": 39936,
+          "demo_pos_emb": 0,
+          "pos_embeddings": 39936,
+          "prompt_pooler": 0,
+          "reader_in_proj": 593665,
+          "reference_reader": 9512064,
+          "visual_skip_cond": 56928,
+          "action_decoder": 27336458,
+          "total_trainable": 37539051
+        },
+        "parity_gate": {
+          "skipped": true
+        },
+        "device_name": "NVIDIA RTX 6000D"
+      },
+      "combination_eval_default_keys": [
+        "benchmark",
+        "cell",
+        "seed",
+        "checkpoint",
+        "prompt_mode",
+        "trials",
+        "successes",
+        "success_rate",
+        "macro_task_sr",
+        "mean_max_w",
+        "failure_types",
+        "by_category",
+        "per_task",
+        "wall_seconds"
+      ],
+      "chain": {
+        "experiment": "d2_d13_reuse",
+        "variant": "d13_reuse",
+        "benchmark": "chain",
+        "chunk_cache_path": "/data2/huangxiangyun/project/icl/exp_d/d13/outputs/pretrain/d13_reuse/seed42/chunk_cache_32x768.pt",
+        "encoder_ckpt_path": "/data2/huangxiangyun/project/icl/exp_d/d13/outputs/pretrain/d13_reuse/seed42/encoder_ema.pt",
+        "arch_key": "D2_Compact32_d13_reuse",
+        "latent_slots": 32,
+        "reader_dim": 384,
+        "reader_heads": 8,
+        "reader_layers": 4,
+        "cond_proj_dim": 12,
+        "global_cond_dim": 1536,
+        "use_query_in_norm": true,
+        "use_demo_in_norm": true,
+        "demo_alpha_init": 0.1,
+        "use_qk_rmsnorm": true,
+        "frozen_demo_encoder": true,
+        "factorized_chunk_pos_emb": true,
+        "unbound_query_pos_emb": true,
+        "pure_diff_loss_only": true,
+        "unet_down_dims": [
+          128,
+          256,
+          512
+        ],
+        "policy_seed": 42,
+        "action_budget_pct": 5,
+        "temporal_stride": 4,
+        "num_train_episodes": 700,
+        "num_train_starts_s4": 40766,
+        "num_val_episodes": 1555,
+        "num_val_starts": 90827,
+        "total_steps": 32178,
+        "val_every_steps": 2681,
+        "batch_size": 256,
+        "lr": 0.00015,
+        "min_lr": 1e-05,
+        "warmup_steps": 500,
+        "betas": [
+          0.9,
+          0.95
+        ],
+        "weight_decay": 0.01,
+        "grad_clip": 1.0,
+        "ema_decay": 0.999,
+        "self_ratio": 0.025,
+        "dropout": 0.1,
+        "trainable_params": 37539051,
+        "parameter_summary": {
+          "query_and_slot_pos_emb": 39936,
+          "demo_pos_emb": 0,
+          "pos_embeddings": 39936,
+          "prompt_pooler": 0,
+          "reader_in_proj": 593665,
+          "reference_reader": 9512064,
+          "visual_skip_cond": 56928,
+          "action_decoder": 27336458,
+          "total_trainable": 37539051
+        },
+        "parity_gate": {
+          "skipped": true
+        },
+        "device_name": "NVIDIA RTX 6000D"
+      },
+      "chain_eval_default_keys": [
+        "arch_key",
+        "model_key",
+        "seed",
+        "checkpoint",
+        "split",
+        "prompt_mode",
+        "trials",
+        "successes",
+        "success_rate",
+        "demo_following_successes",
+        "demo_following_rate",
+        "orig_task_successes",
+        "orig_task_rate",
+        "step1_ever_rate",
+        "step1_final_rate",
+        "mean_max_w",
+        "failure_types",
+        "wall_seconds",
+        "per_task"
+      ]
+    },
+    "d13_lam_step_016000": {
+      "combination": {
+        "experiment": "d2_d13_lam",
+        "variant": "d13_lam",
+        "benchmark": "combination",
+        "chunk_cache_path": "/data4/buaahuangxiangyun/project/icl/exp_d/d13/outputs/pretrain/d13_lam/seed42/milestones/step_016000/chunk_cache_32x768.pt",
+        "encoder_ckpt_path": "/data4/buaahuangxiangyun/project/icl/exp_d/d13/outputs/pretrain/stage1_shared/seed42/milestones/step_016000/encoder_ema.pt",
+        "arch_key": "D2_Compact32_d13_lam",
+        "latent_slots": 32,
+        "reader_dim": 384,
+        "reader_heads": 8,
+        "reader_layers": 4,
+        "cond_proj_dim": 12,
+        "global_cond_dim": 1536,
+        "use_query_in_norm": true,
+        "use_demo_in_norm": true,
+        "demo_alpha_init": 0.1,
+        "use_qk_rmsnorm": true,
+        "frozen_demo_encoder": true,
+        "factorized_chunk_pos_emb": true,
+        "unbound_query_pos_emb": true,
+        "pure_diff_loss_only": true,
+        "unet_down_dims": [
+          128,
+          256,
+          512
+        ],
+        "policy_seed": 42,
+        "action_budget_pct": 5,
+        "temporal_stride": 4,
+        "num_train_episodes": 369,
+        "num_train_starts_s4": 16852,
+        "num_val_episodes": 670,
+        "num_val_starts": 29637,
+        "total_steps": 20000,
+        "val_every_steps": 2000,
+        "batch_size": 256,
+        "lr": 0.00015,
+        "min_lr": 1e-05,
+        "warmup_steps": 500,
+        "betas": [
+          0.9,
+          0.95
+        ],
+        "weight_decay": 0.01,
+        "grad_clip": 1.0,
+        "ema_decay": 0.999,
+        "self_ratio": 0.025,
+        "dropout": 0.1,
+        "trainable_params": 37539051,
+        "parameter_summary": {
+          "query_and_slot_pos_emb": 39936,
+          "demo_pos_emb": 0,
+          "pos_embeddings": 39936,
+          "prompt_pooler": 0,
+          "reader_in_proj": 593665,
+          "reference_reader": 9512064,
+          "visual_skip_cond": 56928,
+          "action_decoder": 27336458,
+          "total_trainable": 37539051
+        },
+        "parity_gate": {
+          "skipped": true
+        },
+        "device_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+      },
+      "combination_eval_default_keys": [
+        "benchmark",
+        "cell",
+        "seed",
+        "checkpoint",
+        "prompt_mode",
+        "trials",
+        "successes",
+        "success_rate",
+        "macro_task_sr",
+        "mean_max_w",
+        "failure_types",
+        "by_category",
+        "per_task",
+        "wall_seconds"
+      ],
+      "chain": {
+        "experiment": "d2_d13_lam",
+        "variant": "d13_lam",
+        "benchmark": "chain",
+        "chunk_cache_path": "/data4/buaahuangxiangyun/project/icl/exp_d/d13/outputs/pretrain/d13_lam/seed42/milestones/step_016000/chunk_cache_32x768.pt",
+        "encoder_ckpt_path": "/data4/buaahuangxiangyun/project/icl/exp_d/d13/outputs/pretrain/stage1_shared/seed42/milestones/step_016000/encoder_ema.pt",
+        "arch_key": "D2_Compact32_d13_lam",
+        "latent_slots": 32,
+        "reader_dim": 384,
+        "reader_heads": 8,
+        "reader_layers": 4,
+        "cond_proj_dim": 12,
+        "global_cond_dim": 1536,
+        "use_query_in_norm": true,
+        "use_demo_in_norm": true,
+        "demo_alpha_init": 0.1,
+        "use_qk_rmsnorm": true,
+        "frozen_demo_encoder": true,
+        "factorized_chunk_pos_emb": true,
+        "unbound_query_pos_emb": true,
+        "pure_diff_loss_only": true,
+        "unet_down_dims": [
+          128,
+          256,
+          512
+        ],
+        "policy_seed": 42,
+        "action_budget_pct": 5,
+        "temporal_stride": 4,
+        "num_train_episodes": 700,
+        "num_train_starts_s4": 40766,
+        "num_val_episodes": 1555,
+        "num_val_starts": 90827,
+        "total_steps": 32178,
+        "val_every_steps": 2681,
+        "batch_size": 256,
+        "lr": 0.00015,
+        "min_lr": 1e-05,
+        "warmup_steps": 500,
+        "betas": [
+          0.9,
+          0.95
+        ],
+        "weight_decay": 0.01,
+        "grad_clip": 1.0,
+        "ema_decay": 0.999,
+        "self_ratio": 0.025,
+        "dropout": 0.1,
+        "trainable_params": 37539051,
+        "parameter_summary": {
+          "query_and_slot_pos_emb": 39936,
+          "demo_pos_emb": 0,
+          "pos_embeddings": 39936,
+          "prompt_pooler": 0,
+          "reader_in_proj": 593665,
+          "reference_reader": 9512064,
+          "visual_skip_cond": 56928,
+          "action_decoder": 27336458,
+          "total_trainable": 37539051
+        },
+        "parity_gate": {
+          "skipped": true
+        },
+        "device_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+      },
+      "chain_eval_default_keys": [
+        "arch_key",
+        "model_key",
+        "seed",
+        "checkpoint",
+        "split",
+        "prompt_mode",
+        "trials",
+        "successes",
+        "success_rate",
+        "demo_following_successes",
+        "demo_following_rate",
+        "orig_task_successes",
+        "orig_task_rate",
+        "step1_ever_rate",
+        "step1_final_rate",
+        "mean_max_w",
+        "failure_types",
+        "wall_seconds",
+        "per_task"
+      ]
+    }
+  },
+  "logs_audit": {
+    "step2_stage1.log": {
+      "exists": true,
+      "num_lines": 32,
+      "resumes": [],
+      "calibs": [
+        "[D13:stage1] Froze multi-source Anchor E0 sha=6b22c7bad65ec171 | {'y_rms_mode': 'per_domain', 'use_per_domain_y_rms': True, 'target_y_rms_libero': 0.570733, 'target_y_rms_droid': 0.682301, 'target_y_rms_pooled': 0.628996, 'droid_over_libero_ratio': 1.1955}"
+      ],
+      "errors": [],
+      "exits": [
+        "STAGE1_EXIT_CODE=0"
+      ],
+      "exports": []
+    },
+    "step3_health_d13_lam.log": {
+      "exists": true,
+      "num_lines": 10,
+      "resumes": [],
+      "calibs": [],
+      "errors": [],
+      "exits": [
+        "HEALTH_EXIT_CODE=0"
+      ],
+      "exports": []
+    },
+    "step3_health_d13_reuse.log": {
+      "exists": true,
+      "num_lines": 10,
+      "resumes": [],
+      "calibs": [
+        "[D13:d13_reuse] GradCalib @step=21058: dro/lib=0.630 cos=+0.041 -> lambda_anchor=0.1100"
+      ],
+      "errors": [],
+      "exits": [],
+      "exports": []
+    },
+    "step4_full_d13_lam.log": {
+      "exists": true,
+      "num_lines": 83,
+      "resumes": [
+        "[D13:d13_lam] Resumed cleanly from /data2/huangxiangyun/project/icl/exp_d/d13/outputs/pretrain/d13_lam/seed42/latest_full.pt @ step=21819"
+      ],
+      "calibs": [],
+      "errors": [],
+      "exits": [
+        "FULL_LAM_EXIT_CODE=0"
+      ],
+      "exports": [
+        "[D3Export] Saved chunk_cache_32x768.pt (62,583 chunks, 3.08 GB FP16, eps={'combination': 1539, 'chain': 2755}) in 420.8s"
+      ]
+    },
+    "step4_full_d13_reuse.log": {
+      "exists": true,
+      "num_lines": 85,
+      "resumes": [
+        "[D13:d13_reuse] Resumed cleanly from /data2/huangxiangyun/project/icl/exp_d/d13/outputs/pretrain/d13_reuse/seed42/latest_full.pt @ step=21819"
+      ],
+      "calibs": [
+        "[D13:d13_reuse] GradCalib @step=24774: dro/lib=0.643 cos=+0.030 -> lambda_anchor=0.2091",
+        "[D13:d13_reuse] GradCalib @step=42115: dro/lib=0.641 cos=+0.002 -> lambda_anchor=0.4725"
+      ],
+      "errors": [],
+      "exits": [
+        "FULL_REUSE_EXIT_CODE=0"
+      ],
+      "exports": [
+        "[D3Export] Saved chunk_cache_32x768.pt (62,583 chunks, 3.08 GB FP16, eps={'combination': 1539, 'chain': 2755}) in 457.7s"
+      ]
+    }
+  },
+  "data_and_budget_audit_summary": {
+    "libero_fps": 20.0,
+    "libero_stride": 4,
+    "libero_window_sec": 0.8,
+    "libero_cameras": [
+      "agentview_rgb",
+      "eye_in_hand_rgb"
+    ],
+    "libero_isolation_pass": true,
+    "droid_fps": 15.0,
+    "droid_stride": 3,
+    "droid_window_sec": 0.8,
+    "droid_cam_layout": {
+      "num_stored_cams": 3,
+      "cameras": [
+        "exterior_1_left",
+        "exterior_2_left",
+        "wrist_left"
+      ],
+      "wrist_idx": 2,
+      "ext_indices": [
+        0,
+        1
+      ],
+      "cam_pairs": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "pair_names": [
+        "left_wrist",
+        "right_wrist"
+      ]
+    },
+    "droid_isolation_pass": true,
+    "droid_train_ids_sha256": "1588bc2220ec70ed",
+    "budget_selected": {
+      "sampling_mode": "balanced",
+      "n_libero_chunks": 265671,
+      "n_droid_chunks": 658139,
+      "p_libero": 0.5,
+      "p_droid": 0.5,
+      "batch_size": 256,
+      "base_total_steps": 16000,
+      "base_stage1_steps": 4000,
+      "base_stage2_steps": 8000,
+      "scale": 4.9545,
+      "total_steps": 79273,
+      "stage1_steps": 19819,
+      "stage2_end": 39638,
+      "warmup_steps": 3964,
+      "ema_decay": 0.999,
+      "eval_every": 8000,
+      "log_every": 800,
+      "health_check_steps_after_s1": 2000,
+      "health_check_stop_step": 21819,
+      "anchor_calib_steps": [
+        21058,
+        24774,
+        42115
+      ],
+      "milestone_steps": [
+        16000,
+        19818,
+        19819,
+        39636,
+        39638,
+        59455,
+        79273
+      ],
+      "expected_libero_steps": 39637,
+      "expected_droid_steps": 39636,
+      "expected_libero_exposures": 10147072,
+      "expected_droid_exposures": 10146816,
+      "base_libero_exposures": 4096000,
+      "base_libero_equiv_epochs": 15.418,
+      "expected_libero_equiv_epochs": 38.194,
+      "expected_droid_equiv_epochs": 15.417
+    }
+  }
+}
